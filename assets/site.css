@@ -195,6 +195,11 @@ h2{text-wrap:balance}.hero h1{max-width:12.5em}
 .chat-opts{max-height:42%;overflow-y:auto;flex:none}.chat-log{min-height:140px}
 @media (max-width:560px){.chat-opts button{font-size:.84rem;padding:6px 10px;min-height:34px}}
 .hero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:none}
+.hero .season{margin:0 0 2px;font-size:.98rem;color:#D5E4DF}
+.hero .season a{color:#fff;text-decoration:underline;text-underline-offset:.18em}
+.hero .season a:hover{color:var(--mint)}
+.hero .season a:focus-visible{outline-color:#fff}
+.hero .season + .hero-ctas{margin-top:16px}
 @media (min-width:901px){.hero .wrap{grid-template-columns:1.35fr .8fr;gap:40px}}
 
 .quote-card{transform:none!important}
