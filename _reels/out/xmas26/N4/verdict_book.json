@@ -30,7 +30,8 @@
       "frame": "endcard_v2_book.png",
       "ok": true,
       "offending_pixels": 0,
-      "max_vertical_empty_band_px": 430
+      "max_vertical_empty_band_px": 430,
+      "transition": false
     }
   ],
   "bounds": {

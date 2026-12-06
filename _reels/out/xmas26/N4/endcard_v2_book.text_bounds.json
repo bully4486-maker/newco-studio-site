@@ -14,11 +14,20 @@
     {
       "scene": 1,
       "name": "logo",
-      "y_top": 338,
-      "y_bottom": 737,
-      "x_left": 340,
-      "x_right": 739,
+      "y_top": 360,
+      "y_bottom": 559,
+      "x_left": 359,
+      "x_right": 720,
       "size": 0
+    },
+    {
+      "scene": 1,
+      "name": "end_name",
+      "y_top": 590,
+      "y_bottom": 644,
+      "x_left": 284,
+      "x_right": 795,
+      "size": 72
     },
     {
       "scene": 1,

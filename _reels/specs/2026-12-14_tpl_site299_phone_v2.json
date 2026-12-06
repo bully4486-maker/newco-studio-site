@@ -22,9 +22,11 @@
     "Live by working day 5 after the deposit clears",
     "1 revision round",
     "Online only",
-    "Domain not included",
+    "A domain name is not included",
     "NewCo Studio",
-    "Websites £299 · One page £99 · Fixes from £19",
+    "Websites £299",
+    "One page £99",
+    "Fixes from £19",
     "Shop link in bio",
     "studio.newcopacks.co.uk"
   ],
@@ -69,8 +71,8 @@
       "hold_s": 3.9,
       "layout": "poster",
       "lines": [
-        {"text": "Online only", "size": 96, "fill": "white", "weight": 800},
-        {"text": "Domain not included", "size": 72, "fill": "mint", "weight": 800}
+        {"text": "Online only", "size": 88, "fill": "white", "weight": 800},
+        {"text": "A domain name is not included", "size": 56, "fill": "white", "weight": 800}
       ]
     },
     {

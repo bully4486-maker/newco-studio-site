@@ -20,7 +20,9 @@
     "Online only",
     "We don't sell hosting or domains",
     "NewCo Studio",
-    "Websites £299 · One page £99 · Fixes from £19",
+    "Websites £299",
+    "One page £99",
+    "Fixes from £19",
     "Shop link in bio",
     "studio.newcopacks.co.uk"
   ],
@@ -60,9 +62,10 @@
       "id": "hosting",
       "hold_s": 3.0,
       "layout": "poster",
+      "split": false,
       "lines": [
-        {"text": "We don't sell", "size": 84, "fill": "white", "weight": 800},
-        {"text": "hosting or domains", "size": 72, "fill": "mint", "weight": 800}
+        {"text": "We don't sell", "size": 80, "fill": "white", "weight": 800},
+        {"text": "hosting or domains", "size": 72, "fill": "white", "weight": 800}
       ]
     },
     {

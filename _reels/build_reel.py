@@ -241,6 +241,64 @@ def wordmark_layer(jk, delay=0.0) -> Layer:
     return centred('wordmark', 'NEWCO STUDIO', 308, 30, MINT, 800, jk, delay)
 
 
+def mark_image() -> Image.Image:
+    """The original <N> ink, with the white square and the teal tile removed.
+
+    The tile is the same teal as the end-card panel, so keeping it draws a box.
+    Light pixels outside the tile (the white canvas) are flooded away. The
+    strokes themselves are the original file, not a redraw.
+    """
+    src = Image.open(LOGO).convert('RGBA')
+    crop = np.array(src.crop((167, 79, 635, 543)))
+    h, w = crop.shape[:2]
+    r = crop[:, :, 0].astype(np.int16)
+    g = crop[:, :, 1].astype(np.int16)
+    b = crop[:, :, 2].astype(np.int16)
+    dark = (r < 140) & (g < 150) & (b < 170) & (g > 30)
+    outside = np.zeros((h, w), dtype=bool)
+    stack = []
+    for x in range(w):
+        for y in (0, h - 1):
+            if not dark[y, x]:
+                outside[y, x] = True
+                stack.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if not dark[y, x] and not outside[y, x]:
+                outside[y, x] = True
+                stack.append((y, x))
+    while stack:
+        y, x = stack.pop()
+        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= ny < h and 0 <= nx < w and not outside[ny, nx] and not dark[ny, nx]:
+                outside[ny, nx] = True
+                stack.append((ny, nx))
+    light = (r.astype(np.int16) + g + b)
+    # Interior ink only. The tile and the white canvas stay transparent.
+    alpha = np.where(outside | dark, 0, np.clip((light - 280) * 2, 0, 255)).astype(np.uint8)
+    out = np.zeros_like(crop)
+    out[:, :, 0] = 255
+    out[:, :, 1] = 255
+    out[:, :, 2] = 255
+    out[:, :, 3] = alpha
+    im = Image.fromarray(out, 'RGBA')
+    box = im.getbbox()
+    if box is None:
+        raise SystemExit('logo mark has no light ink')
+    return im.crop(box)
+
+
+def mark_layer(y, height, delay=0.05) -> Layer:
+    src = mark_image()
+    width = max(1, int(round(src.width * height / src.height)))
+    im = src.resize((width, height), Image.Resampling.LANCZOS)
+    x = (W - width) // 2
+    yb, xr = y + height - 1, x + width - 1
+    if y < SAFE_TOP or yb > INK_BOT or x < SIDE or xr > W - 1 - SIDE:
+        raise SystemExit(f'mark outside safe box {x,y,xr,yb}')
+    return Layer('logo', im, x, y, delay, False, y, yb, x, xr)
+
+
 def logo_layer(y=360, size=200, delay=0.06) -> Layer:
     src = Image.open(LOGO).convert('RGBA')
     # Scale only. The white square and the mark are not redrawn.
@@ -685,19 +743,33 @@ def _place_lines(layers, measured, y0, y1, name, overrides, jk, inn):
         yy += th + gap
 
 
+def _solid_card(pw: int, ph: int) -> Image.Image:
+    paint = Image.new('RGBA', (pw, ph), PANEL)
+    mask = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=40, fill=255)
+    paint.putalpha(mask)
+    return paint
+
+
 def layout_poster(scene, jk, inn):
-    """Full card in the v2 safe band. Two or more lines split light on dark, then dark on mint."""
+    """Full card in the v2 safe band.
+
+    split true (the default when there are two or more lines): earlier lines on
+    the dark half, the last line on the mint half. Use split false when every
+    line is one sentence and must stay on one colour.
+    """
     x, y, pw, ph = 72, 290, 936, 1200
-    card = _split_card(pw, ph)
-    yb, xr = y + ph - 1, x + pw - 1
-    layers = [Layer('poster_panel', card, x, y, 0.0, False, y, yb, x, xr)]
     measured = []
     for raw in scene['lines']:
         text, size, fill, weight, face_name = line_spec(raw, 72, 'white', 800, 'jakarta')
         fnt = font(face(face_name, jk, inn), size, weight)
         _, _tw, th = _measure(text, fnt)
         measured.append((text, size, fill, weight, face_name, th))
-    if len(measured) >= 2:
+    split = bool(scene.get('split', len(measured) >= 2)) and len(measured) >= 2
+    card = _split_card(pw, ph) if split else _solid_card(pw, ph)
+    yb, xr = y + ph - 1, x + pw - 1
+    layers = [Layer('poster_panel', card, x, y, 0.0, False, y, yb, x, xr)]
+    if split:
         _place_lines(layers, measured[:-1], y + 36, y + ph // 2 - 16, 'poster', {}, jk, inn)
         # The lower half is mint, so the last line is the dark brand colour.
         _place_lines(
@@ -838,37 +910,75 @@ def layout_phone_pages(scene, jk, inn):
     return background(), layers, extra
 
 
+def layout_cover_rows(scene, jk, inn):
+    """One real cover beside its name, four rows, filling the safe band."""
+    images = list(scene.get('images') or [])
+    labels = []
+    for raw in scene.get('lines', []):
+        text, size, fill, weight, face_name = line_spec(raw, 48, 'white', 800, 'jakarta')
+        labels.append((text, size, fill, weight, face_name))
+    if len(images) != len(labels) or not images:
+        raise SystemExit('cover rows need one line per image')
+    top, bot = 290, 1490
+    gap = 16
+    n = len(images)
+    card_h = (bot - top - gap * (n - 1)) // n
+    layers = []
+    slot_w, slot_h = 248, card_h - 28
+    for i, (rel, (text, size, fill, weight, face_name)) in enumerate(zip(images, labels)):
+        cy = top + i * (card_h + gap)
+        layers.append(rect_layer(f'cover_card_{i+1}', 72, cy, 936, card_h, PANEL, 28, 0.04 + i * 0.04))
+        art = book_image(rel, slot_w, slot_h)
+        ax = 92
+        ay = cy + (card_h - art.height) // 2
+        layers.append(Layer(
+            f'cover_{i+1}', art, ax, ay, 0.08 + i * 0.04, False,
+            ay, ay + art.height - 1, ax, ax + art.width - 1,
+        ))
+        fnt = font(face(face_name, jk, inn), size, weight)
+        _, tw, th = _measure(text, fnt)
+        tx = ax + slot_w + 28
+        if tx + tw - 1 > W - 1 - SIDE:
+            raise SystemExit(f'cover label does not fit at {size}px: {text!r} ({tw}px)')
+        ty = cy + (card_h - th) // 2
+        layers.append(make_text(
+            f'cover_label_{i+1}', text, tx, ty, size, fill_of(fill), weight,
+            face(face_name, jk, inn), 0.1 + i * 0.04,
+        ))
+    return background(), layers, []
+
+
 def layout_endcard_v2(scene, jk, inn):
     """Shared end card. variant service | book. One scene, both wordings.
 
-    Service: NewCo Studio / Websites £299 · One page £99 · Fixes from £19 /
+    Service: NewCo Studio / Websites £299 / One page £99 / Fixes from £19 /
     Shop link in bio / studio.newcopacks.co.uk
     Book: NewCo Studio / Shop link in bio. No price line and no studio URL.
-    The VAT line stays off the card.
+    The VAT line stays off the card. The mark is the original <N>, with no white box.
     """
     variant = scene.get('variant', 'service')
     if variant not in ('service', 'book'):
         raise SystemExit(f'end card variant must be service or book, got {variant!r}')
     x, y, pw, ph = 72, 290, 936, 1200
-    # 400px keeps the original logo wordmark at about 44px. The file is scaled, not redrawn.
-    # The lockup already says NewCo Studio, so the card does not typeset the name a second time.
     if variant == 'book':
         card = _split_card(pw, ph)
         layers = [Layer('end_panel', card, x, y, 0.0, False, y, y + ph - 1, x, x + pw - 1)]
-        layers.append(logo_layer(y + 48, 400, 0.05))
+        layers.append(mark_layer(y + 70, 200, 0.05))
+        layers.append(centred('end_name', 'NewCo Studio', y + 300, 72, WHITE, 800, jk, 0.1))
         band_top, band_bot = y + ph // 2 + 20, y + ph - 40
         _, _, th = _measure('Shop link in bio', font(jk, 72, 800))
         cta_y = band_top + (band_bot - band_top - th) // 2
         layers.append(centred('end_cta', 'Shop link in bio', cta_y, 72, BG, 800, jk, 0.16))
         return background(), layers, []
     layers = [rect_layer('end_panel', x, y, pw, ph, PANEL, 40, 0.0)]
-    layers.append(logo_layer(y + 36, 400, 0.04))
+    layers.append(mark_layer(y + 36, 210, 0.04))
     rows = [
-        ('end_price_1', 'Websites £299 ·', 52, MINT, 800, jk, 0.12, y + 470),
-        ('end_price_2', 'One page £99 ·', 52, MINT, 800, jk, 0.16, y + 548),
-        ('end_price_3', 'Fixes from £19', 52, MINT, 800, jk, 0.20, y + 626),
-        ('end_cta', 'Shop link in bio', 60, WHITE, 800, jk, 0.26, y + 820),
-        ('end_url', 'studio.newcopacks.co.uk', 46, WHITE, 700, inn, 0.30, y + 980),
+        ('end_name', 'NewCo Studio', 64, WHITE, 800, jk, 0.08, y + 270),
+        ('end_price_1', 'Websites £299', 52, MINT, 800, jk, 0.12, y + 390),
+        ('end_price_2', 'One page £99', 52, MINT, 800, jk, 0.16, y + 470),
+        ('end_price_3', 'Fixes from £19', 52, MINT, 800, jk, 0.20, y + 550),
+        ('end_cta', 'Shop link in bio', 56, WHITE, 800, jk, 0.26, y + 860),
+        ('end_url', 'studio.newcopacks.co.uk', 46, WHITE, 700, inn, 0.30, y + 1000),
     ]
     for name, text, size, col, weight, path, delay, yy in rows:
         layers.append(centred(name, text, yy, size, col, weight, path, delay))
@@ -887,6 +997,7 @@ LAYOUTS = {
     'poster': layout_poster,
     'cards': layout_cards,
     'phone_pages': layout_phone_pages,
+    'cover_rows': layout_cover_rows,
     'endcard_v2': layout_endcard_v2,
 }
 
@@ -921,8 +1032,8 @@ def on_screen_strings(spec) -> list[str]:
         elif scene['layout'] == 'endcard_v2':
             found += [
                 'NewCo Studio',
-                'Websites £299 ·',
-                'One page £99 ·',
+                'Websites £299',
+                'One page £99',
                 'Fixes from £19',
                 'Shop link in bio',
                 'studio.newcopacks.co.uk',
@@ -1384,6 +1495,57 @@ def extract_frames(mp4: Path, count: int, dest: Path) -> list[Path]:
     return paths
 
 
+def render_p6() -> None:
+    """Drop 'Every' from the EP5 title band. The rest of the pin is unchanged."""
+    src_path = HERE / 'assets' / 'pins' / 'EP5.png'
+    if not src_path.is_file():
+        raise SystemExit(f'missing pin {src_path}')
+    original = Image.open(src_path).convert('RGB')
+    if original.size != (1000, 1500):
+        raise SystemExit(f'EP5 is {original.size}, expected 1000x1500')
+    im = original.copy()
+    d = ImageDraw.Draw(im)
+    # Title ink sits between the ETSY FEES pill and the mint subtitle.
+    d.rectangle((40, 165, 960, 348), fill=BG)
+    jk, _inn = ensure_fonts()
+    lines = ('Etsy fees worked', 'out per order')
+    size = 72
+    fnt = font(jk, size, 800)
+    gap = 18
+    heights = []
+    for line in lines:
+        _b, _tw, th = _measure(line, fnt)
+        heights.append(th)
+    block = sum(heights) + gap
+    yy = 165 + (348 - 165 - block) // 2
+    for line, th in zip(lines, heights):
+        b, tw, _th = _measure(line, fnt)
+        x = (1000 - tw) // 2
+        d.text((x - b[0], yy - b[1]), line, font=fnt, fill=WHITE)
+        yy += th + gap
+    out = HERE / 'out' / 'xmas26' / 'P6'
+    out.mkdir(parents=True, exist_ok=True)
+    dest = out / 'EP5_fees_worked_out.png'
+    im.save(dest)
+    before = np.array(original)
+    after = np.array(im)
+    mask = np.ones(before.shape[:2], dtype=bool)
+    mask[165:349, 40:961] = False
+    changed = int(np.any(before[mask] != after[mask], axis=-1).sum())
+    if changed:
+        raise SystemExit(f'P6 changed {changed} pixels outside the title band')
+    preview = im.resize((340, 510), Image.Resampling.LANCZOS)
+    preview.save(out / 'EP5_fees_worked_out.340.png')
+    (out / 'P6_check.json').write_text(json.dumps({
+        'source': 'assets/pins/EP5.png',
+        'output': 'out/xmas26/P6/EP5_fees_worked_out.png',
+        'size': [1000, 1500],
+        'title': 'Etsy fees worked out per order',
+        'pixels_changed_outside_title_band': changed,
+    }, indent=2) + '\n')
+    print(f'wrote {dest.name} title band only, outside pixels changed {changed}')
+
+
 def render_endcard_proofs(jk: str, inn: str) -> None:
     """Settled frames of the shared end card, service and book."""
     out = HERE / 'out' / 'xmas26' / 'N4'
@@ -1656,8 +1818,13 @@ def write_batch_contact(rows: list[dict]):
 def main(argv: list[str]):
     stills_only = '--stills' in argv
     proof = '--endcard-v2-proof' in argv
-    args = [a for a in argv if a not in ('--stills', '--endcard-v2-proof')]
+    p6 = '--p6' in argv
+    args = [a for a in argv if a not in ('--stills', '--endcard-v2-proof', '--p6')]
     jk, inn = ensure_fonts()
+    if p6:
+        render_p6()
+        if not args and not proof:
+            return
     if proof:
         render_endcard_proofs(jk, inn)
         if not args:
