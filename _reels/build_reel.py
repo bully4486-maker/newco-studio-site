@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -51,6 +52,8 @@ SAFE_TOP, SAFE_BOT = 269, 1248
 POP_PX = 28
 INK_BOT = SAFE_BOT - POP_PX
 SIDE = 65
+# v2 reels (Christmas 2026) raise this to 42. The end-card URL may be smaller.
+MIN_TEXT_PX = 0
 FPS = 30
 POP_S = 0.25
 FADE_OUT = 5
@@ -69,7 +72,14 @@ ALLOWED_PRICES = {
     'tpl_maker_pricing_v1': {'99', '19', '7.19'},
     # Payhip books show their own price. They do not use the studio end card.
     'tpl_book_payhip_v1': {'4.99', '3.59'},
+    # Christmas 2026. Service end card v2 also prints the £299 line.
+    'tpl_site299_phone_v2': {'299', '99', '19'},
+    'tpl_newyear99_phone_v1': {'299', '99', '19'},
+    'tpl_book_bundle_v1': {'11.99'},
 }
+
+SERVICE_V2 = {'tpl_site299_phone_v2', 'tpl_newyear99_phone_v1'}
+BOOK_V2 = {'tpl_book_bundle_v1'}
 
 # Product price that must actually appear, in addition to the studio end card.
 MUST_SHOW_PRICE = {
@@ -164,6 +174,7 @@ class Layer:
     y_ink_bottom: int = 0
     x_ink_left: int = 0
     x_ink_right: int = 0
+    size: int = 0
 
 
 def _measure(text, fnt):
@@ -172,7 +183,32 @@ def _measure(text, fnt):
     return b, b[2] - b[0], b[3] - b[1]
 
 
+def apply_safe_zone(spec) -> str:
+    """v1 keeps the original y 269–1248 box. v2 is top 14% and bottom 20%."""
+    global SAFE_TOP, SAFE_BOT, INK_BOT, SIDE, MIN_TEXT_PX
+    mode = spec.get('safe_zone') or 'v1'
+    if mode == 'v2':
+        # 14% of 1920 is 268.8, so the first open row is 269.
+        # Bottom 20% starts at 1536, so the last open row is 1535.
+        SAFE_TOP = 269
+        SAFE_BOT = 1535
+        SIDE = 65
+        INK_BOT = SAFE_BOT - POP_PX
+        MIN_TEXT_PX = 42
+    elif mode == 'v1':
+        SAFE_TOP = 269
+        SAFE_BOT = 1248
+        SIDE = 65
+        INK_BOT = SAFE_BOT - POP_PX
+        MIN_TEXT_PX = 0
+    else:
+        raise SystemExit(f'unknown safe_zone {mode}')
+    return mode
+
+
 def make_text(name, text, x, y_top, size, fill, weight, path, delay, centre=False) -> Layer:
+    if MIN_TEXT_PX and size < MIN_TEXT_PX and not str(name).startswith('end_url'):
+        raise SystemExit(f'{name!r} is {size}px, minimum {MIN_TEXT_PX}: {text!r}')
     fnt = font(path, size, weight)
     b, tw, th = _measure(text, fnt)
     if centre:
@@ -186,7 +222,7 @@ def make_text(name, text, x, y_top, size, fill, weight, path, delay, centre=Fals
         raise SystemExit(f'{name!r} y {y_top}–{y_bot} outside {SAFE_TOP}–{INK_BOT}: {text!r}')
     if x < SIDE or x + tw - 1 > W - 1 - SIDE:
         raise SystemExit(f'{name!r} x {x}–{x + tw - 1} outside side margins: {text!r}')
-    return Layer(name, im, x, y_top, delay, True, y_top, y_bot, x, x + tw - 1)
+    return Layer(name, im, x, y_top, delay, True, y_top, y_bot, x, x + tw - 1, size)
 
 
 def centred(name, text, y, size, fill, weight, path, delay) -> Layer:
@@ -608,6 +644,237 @@ def layout_endcard_payhip(scene, jk, inn):
     return background(), layers, []
 
 
+def rect_layer(name, x, y, w, h, fill, radius, delay) -> Layer:
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), radius=radius, fill=fill)
+    yb, xr = y + h - 1, x + w - 1
+    if y < SAFE_TOP or yb > SAFE_BOT or x < SIDE or xr > W - 1 - SIDE:
+        raise SystemExit(f'{name} outside safe box x {x}–{xr} y {y}–{yb}')
+    return Layer(name, im, x, y, delay, False, y, yb, x, xr)
+
+
+def _as_lines(raw):
+    if isinstance(raw, list):
+        return [str(part) for part in raw]
+    return [str(raw)]
+
+
+def _split_card(pw: int, ph: int) -> Image.Image:
+    """Dark panel with a mint lower half. Corners stay rounded. Nothing is redrawn type."""
+    paint = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+    d = ImageDraw.Draw(paint)
+    d.rectangle((0, 0, pw - 1, ph - 1), fill=PANEL)
+    d.rectangle((0, ph // 2, pw - 1, ph - 1), fill=MINT)
+    mask = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=40, fill=255)
+    paint.putalpha(mask)
+    return paint
+
+
+def _place_lines(layers, measured, y0, y1, name, overrides, jk, inn):
+    gap = 18
+    block = sum(m[5] for m in measured) + gap * (len(measured) - 1)
+    if block > y1 - y0:
+        raise SystemExit(f'{name} does not fit in its half of the card')
+    yy = y0 + (y1 - y0 - block) // 2
+    for i, (text, size, fill, weight, face_name, th) in enumerate(measured):
+        layers.append(centred(
+            f'{name}_{i+1}', text, yy, size, fill_of(overrides.get(i, fill)), weight,
+            face(face_name, jk, inn), 0.06 + i * 0.05,
+        ))
+        yy += th + gap
+
+
+def layout_poster(scene, jk, inn):
+    """Full card in the v2 safe band. Two or more lines split light on dark, then dark on mint."""
+    x, y, pw, ph = 72, 290, 936, 1200
+    card = _split_card(pw, ph)
+    yb, xr = y + ph - 1, x + pw - 1
+    layers = [Layer('poster_panel', card, x, y, 0.0, False, y, yb, x, xr)]
+    measured = []
+    for raw in scene['lines']:
+        text, size, fill, weight, face_name = line_spec(raw, 72, 'white', 800, 'jakarta')
+        fnt = font(face(face_name, jk, inn), size, weight)
+        _, _tw, th = _measure(text, fnt)
+        measured.append((text, size, fill, weight, face_name, th))
+    if len(measured) >= 2:
+        _place_lines(layers, measured[:-1], y + 36, y + ph // 2 - 16, 'poster', {}, jk, inn)
+        # The lower half is mint, so the last line is the dark brand colour.
+        _place_lines(
+            layers, measured[-1:], y + ph // 2 + 16, y + ph - 36, 'poster_mint',
+            {0: BG}, jk, inn,
+        )
+    else:
+        _place_lines(layers, measured, y + 48, y + ph - 48, 'poster', {}, jk, inn)
+    return background(), layers, []
+
+
+def layout_cards(scene, jk, inn):
+    """Full-width rows. Each item is one string or a list of wrapped lines."""
+    layers = []
+    items = [_as_lines(item) for item in scene['items']]
+    size = scene.get('item_size', 60)
+    if size < MIN_TEXT_PX:
+        raise SystemExit(f'card text {size}px is under {MIN_TEXT_PX}px')
+    top, bot = 290, 1490
+    gap = 20
+    n = len(items)
+    card_h = (bot - top - gap * (n - 1)) // n
+    if card_h < 160:
+        raise SystemExit('cards do not fit in the safe band')
+    fnt = font(jk, size, 800)
+    for i, lines in enumerate(items):
+        cy = top + i * (card_h + gap)
+        layers.append(rect_layer(f'card_{i+1}', 72, cy, 936, card_h, PANEL, 32, 0.04 + i * 0.04))
+        heights = []
+        for line in lines:
+            _, tw, th = _measure(line, fnt)
+            if tw > 760:
+                raise SystemExit(f'card line is too wide at {size}px: {line!r} ({tw}px)')
+            heights.append(th)
+        text_gap = 8
+        block = sum(heights) + text_gap * (len(lines) - 1)
+        circle = 64
+        if block > card_h - 36:
+            raise SystemExit(f'card text does not fit: {lines}')
+        circ = Image.new('RGBA', (circle, circle), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(circ)
+        cd.ellipse((0, 0, circle - 1, circle - 1), fill=MINT)
+        draw_check(cd, circle // 2 - 2, circle // 2 - 2, 14, BG)
+        tick_y = cy + (card_h - circle) // 2
+        layers.append(Layer(
+            f'card_tick_{i+1}', circ, 108, tick_y, 0.08 + i * 0.04, False,
+            tick_y, tick_y + circle - 1, 108, 108 + circle - 1,
+        ))
+        yy = cy + (card_h - block) // 2
+        for j, (line, th) in enumerate(zip(lines, heights)):
+            layers.append(make_text(
+                f'card_label_{i+1}_{j+1}', line, 196, yy, size, WHITE, 800, jk,
+                0.08 + i * 0.04,
+            ))
+            yy += th + text_gap
+    return background(), layers, []
+
+
+def layout_phone_pages(scene, jk, inn):
+    """A tall phone. Page names are at least 42px. No extra marketing lines."""
+    ui = scene['phone']
+    pw, ph = 740, 1200
+    px, py = (W - pw) // 2, 290
+    im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, pw - 1, ph - 1), radius=68, fill=PHONE_CHROME)
+    pad = 16
+    d.rounded_rectangle((pad, pad, pw - 1 - pad, ph - 1 - pad), radius=54, fill=PHONE_SCREEN)
+    notch = 128
+    d.rounded_rectangle((pw // 2 - notch // 2, 12, pw // 2 + notch // 2, 34), radius=12, fill=PHONE_CHROME)
+    header_top, header_bot = 52, 168
+    d.rectangle((pad, header_top, pw - 1 - pad, header_bot), fill=PANEL)
+    d.rectangle((pad, header_bot, pw - 1 - pad, header_bot + 8), fill=MINT)
+
+    extra = []
+
+    def paint(name, text, size, fill, weight, box, cy):
+        fnt = font(jk, size, weight)
+        b, tw, th = _measure(text, fnt)
+        x0, x1 = box
+        if tw > x1 - x0:
+            raise SystemExit(f'{name} does not fit in the phone at {size}px: {text!r} ({tw}px)')
+        lx = x0 + (x1 - x0 - tw) // 2
+        ly = cy - th // 2
+        d.text((lx - b[0], ly - b[1]), text, font=fnt, fill=fill)
+        abs_l, abs_r = px + lx, px + lx + tw - 1
+        abs_t, abs_b = py + ly, py + ly + th - 1
+        if abs_l < SIDE or abs_r > W - 1 - SIDE or abs_t < SAFE_TOP or abs_b > INK_BOT:
+            raise SystemExit(f'{name} outside safe box: {text!r}')
+        extra.append({
+            'name': name, 'text': text, 'size': size,
+            'y_top': abs_t, 'y_bottom': abs_b,
+            'x_left': abs_l, 'x_right': abs_r,
+            'inside_safe': True,
+        })
+
+    title = ui['title']
+    title_size = 52
+    paint('phone_title', title, title_size, WHITE, 800, (pad + 24, pw - pad - 24), (header_top + header_bot) // 2)
+
+    rows = [_as_lines(row) for row in ui['rows']]
+    row_size = 48
+    inner_left, inner_right = pad + 22, pw - pad - 22
+    text_left, text_right = inner_left + 16, inner_right - 16
+    widest = 0
+    for lines in rows:
+        for line in lines:
+            _b, tw, _th = _measure(line, font(jk, row_size, 800))
+            widest = max(widest, tw)
+    while widest > (text_right - text_left) and row_size > 42:
+        row_size -= 2
+        widest = 0
+        for lines in rows:
+            for line in lines:
+                _b, tw, _th = _measure(line, font(jk, row_size, 800))
+                widest = max(widest, tw)
+    if widest > (text_right - text_left):
+        raise SystemExit(f'phone rows do not fit at 42px (widest {widest}px)')
+
+    area_top = header_bot + 28
+    area_bot = ph - pad - 20
+    gap = 14
+    row_h = (area_bot - area_top - gap * (len(rows) - 1)) // len(rows)
+    yy = area_top
+    for i, lines in enumerate(rows):
+        d.rounded_rectangle((inner_left, yy, inner_right, yy + row_h), radius=18, fill=WHITE)
+        heights = [_measure(line, font(jk, row_size, 800))[2] for line in lines]
+        block = sum(heights) + 6 * (len(lines) - 1)
+        cy = yy + (row_h - block) // 2
+        for j, (line, th) in enumerate(zip(lines, heights)):
+            paint(f'phone_row_{i+1}_{j+1}', line, row_size, BG, 800, (text_left, text_right), cy + th // 2)
+            cy += th + 6
+        yy += row_h + gap
+    yb, xr = py + ph - 1, px + pw - 1
+    if py < SAFE_TOP or yb > INK_BOT or px < SIDE or xr > W - 1 - SIDE:
+        raise SystemExit(f'phone outside safe box {px,py,xr,yb}')
+    layers = [Layer('phone', im, px, py, 0.08, False, py, yb, px, xr)]
+    return background(), layers, extra
+
+
+def layout_endcard_v2(scene, jk, inn):
+    """Shared end card. variant service | book. One scene, both wordings.
+
+    Service: NewCo Studio / Websites £299 · One page £99 · Fixes from £19 /
+    Shop link in bio / studio.newcopacks.co.uk
+    Book: NewCo Studio / Shop link in bio. No price line and no studio URL.
+    The VAT line stays off the card.
+    """
+    variant = scene.get('variant', 'service')
+    if variant not in ('service', 'book'):
+        raise SystemExit(f'end card variant must be service or book, got {variant!r}')
+    x, y, pw, ph = 72, 290, 936, 1200
+    # 400px keeps the original logo wordmark at about 44px. The file is scaled, not redrawn.
+    # The lockup already says NewCo Studio, so the card does not typeset the name a second time.
+    if variant == 'book':
+        card = _split_card(pw, ph)
+        layers = [Layer('end_panel', card, x, y, 0.0, False, y, y + ph - 1, x, x + pw - 1)]
+        layers.append(logo_layer(y + 48, 400, 0.05))
+        band_top, band_bot = y + ph // 2 + 20, y + ph - 40
+        _, _, th = _measure('Shop link in bio', font(jk, 72, 800))
+        cta_y = band_top + (band_bot - band_top - th) // 2
+        layers.append(centred('end_cta', 'Shop link in bio', cta_y, 72, BG, 800, jk, 0.16))
+        return background(), layers, []
+    layers = [rect_layer('end_panel', x, y, pw, ph, PANEL, 40, 0.0)]
+    layers.append(logo_layer(y + 36, 400, 0.04))
+    rows = [
+        ('end_price_1', 'Websites £299 ·', 52, MINT, 800, jk, 0.12, y + 470),
+        ('end_price_2', 'One page £99 ·', 52, MINT, 800, jk, 0.16, y + 548),
+        ('end_price_3', 'Fixes from £19', 52, MINT, 800, jk, 0.20, y + 626),
+        ('end_cta', 'Shop link in bio', 60, WHITE, 800, jk, 0.26, y + 820),
+        ('end_url', 'studio.newcopacks.co.uk', 46, WHITE, 700, inn, 0.30, y + 980),
+    ]
+    for name, text, size, col, weight, path, delay, yy in rows:
+        layers.append(centred(name, text, yy, size, col, weight, path, delay))
+    return background(), layers, []
+
+
 LAYOUTS = {
     'hook_phone': layout_hook_phone,
     'hook_type': layout_hook_type,
@@ -617,12 +884,28 @@ LAYOUTS = {
     'endcard': layout_endcard,
     'book_page': layout_book_page,
     'endcard_payhip': layout_endcard_payhip,
+    'poster': layout_poster,
+    'cards': layout_cards,
+    'phone_pages': layout_phone_pages,
+    'endcard_v2': layout_endcard_v2,
 }
+
+
+def _texts(value) -> list[str]:
+    if isinstance(value, dict):
+        return [str(value['text'])]
+    if isinstance(value, list):
+        out = []
+        for part in value:
+            out.extend(_texts(part))
+        return out
+    return [str(value)]
 
 
 def on_screen_strings(spec) -> list[str]:
     layouts = [s['layout'] for s in spec['scenes']]
-    found = ['NEWCO STUDIO']
+    # The small all-caps wordmark is only drawn on the original layouts.
+    found = [] if spec.get('safe_zone') == 'v2' else ['NEWCO STUDIO']
     if 'endcard' in layouts:
         found += [
             'NewCo Studio', 'Websites from £99', 'Fixes from £19',
@@ -633,20 +916,33 @@ def on_screen_strings(spec) -> list[str]:
             found.append(scene['cta'])
         elif scene['layout'] == 'endcard':
             found.append('Message us · link in bio')
+        if scene['layout'] == 'endcard_v2' and scene.get('variant') == 'book':
+            found += ['NewCo Studio', 'Shop link in bio']
+        elif scene['layout'] == 'endcard_v2':
+            found += [
+                'NewCo Studio',
+                'Websites £299 ·',
+                'One page £99 ·',
+                'Fixes from £19',
+                'Shop link in bio',
+                'studio.newcopacks.co.uk',
+            ]
         if scene.get('url'):
             found.append(scene['url'])
         for key in ('title', 'footnote', 'col_left', 'col_right'):
             if scene.get(key):
                 found.append(scene[key])
         for raw in scene.get('lines', []):
-            found.append(raw['text'] if isinstance(raw, dict) else raw)
+            found.extend(_texts(raw))
         for key in ('panel', 'items', 'rows'):
-            found.extend(scene.get(key, []))
+            for item in scene.get(key, []):
+                found.extend(_texts(item))
         phone = scene.get('phone') or {}
         for key in ('title', 'subtitle', 'button'):
             if phone.get(key):
                 found.append(phone[key])
-        found.extend(phone.get('rows', []))
+        for row in phone.get('rows', []):
+            found.extend(_texts(row))
     return found
 
 
@@ -666,7 +962,37 @@ def lint_spec(spec):
     if extra:
         raise SystemExit(f'unexpected price {extra} on {tid}')
     layouts = [s['layout'] for s in spec['scenes']]
-    if tid == 'tpl_book_payhip_v1':
+    if tid in BOOK_V2:
+        if spec.get('safe_zone') != 'v2':
+            raise SystemExit(f'{tid} must set safe_zone v2')
+        variants = [s.get('variant') for s in spec['scenes'] if s['layout'] == 'endcard_v2']
+        if variants != ['book']:
+            raise SystemExit('bundle reel needs one book end card v2')
+        if 'endcard' in layouts or 'endcard_payhip' in layouts:
+            raise SystemExit('bundle reel does not use the old end card')
+        captions = '\n'.join(spec.get('captions', {}).values())
+        # The live Payhip line names VAT. The other book bans still apply.
+        for pat in BOOK_BANNED:
+            if pat == r'\bvat\b':
+                continue
+            if re.search(pat, blob, flags=re.IGNORECASE) or re.search(pat, captions, flags=re.IGNORECASE):
+                raise SystemExit(f'book wording {pat!r} in {spec.get("asset_id")}')
+        if prices != {'11.99'}:
+            raise SystemExit(f'bundle price shown {prices}, expected 11.99')
+        if 'studio.newcopacks.co.uk' in blob:
+            raise SystemExit('book end card must not show the studio URL')
+    elif tid in SERVICE_V2:
+        if spec.get('safe_zone') != 'v2':
+            raise SystemExit(f'{tid} must set safe_zone v2')
+        variants = [s.get('variant', 'service') for s in spec['scenes'] if s['layout'] == 'endcard_v2']
+        if variants != ['service']:
+            raise SystemExit('service reel needs one service end card v2')
+        if 'endcard' in layouts or 'endcard_payhip' in layouts:
+            raise SystemExit('service v2 reel does not use the old end card')
+        for price in ('299', '99', '19'):
+            if price not in prices:
+                raise SystemExit(f'{tid} must show £{price}')
+    elif tid == 'tpl_book_payhip_v1':
         if 'endcard' in layouts:
             raise SystemExit('book reel uses the Payhip end card, not the studio end card')
         if layouts.count('endcard_payhip') != 1:
@@ -714,6 +1040,7 @@ def build_scenes(spec, jk, inn):
                 'y_bottom': layer.y_ink_bottom,
                 'x_left': layer.x_ink_left,
                 'x_right': layer.x_ink_right,
+                'size': layer.size,
                 'inside_safe': SAFE_TOP <= layer.y_ink_top and layer.y_ink_bottom <= SAFE_BOT,
             })
         for row in extra:
@@ -724,6 +1051,16 @@ def build_scenes(spec, jk, inn):
     bad = [b for b in bounds if not b.get('inside_safe', b.get('inside_269_1248', False))]
     if bad:
         raise SystemExit(f'safe-zone failed: {bad}')
+    if spec.get('safe_zone') == 'v2':
+        crop_h = (W * 4) // 3
+        crop_top = (H - crop_h) // 2
+        crop_bot = crop_top + crop_h - 1
+        outside = [
+            b for b in bounds
+            if b.get('y_top', crop_top) < crop_top or b.get('y_bottom', crop_bot) > crop_bot
+        ]
+        if outside:
+            raise SystemExit(f'outside the centre 3:4 crop: {outside[:4]}')
     n_scenes = len(scenes)
     total = sum(s['frames'] for s in scenes) + (n_scenes - 1) * (FADE_OUT + FADE_IN)
     duration = total / FPS
@@ -907,7 +1244,8 @@ def encode(spec, scenes, duration, out_mp4: Path):
         ),
         '-map', '0:v', '-map', '[aout]',
         '-t', f'{duration:.4f}',
-        '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+        '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-level', '4.2',
+        '-crf', '18', '-pix_fmt', 'yuv420p',
         '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000',
         '-movflags', '+faststart', '-map_metadata', '-1',
         str(out_mp4),
@@ -961,7 +1299,7 @@ def encode(spec, scenes, duration, out_mp4: Path):
 def probe(path: Path) -> dict:
     raw = subprocess.check_output([
         'ffprobe', '-v', 'error', '-show_entries',
-        'format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels',
+        'format=duration:stream=codec_type,codec_name,profile,width,height,pix_fmt,avg_frame_rate,sample_rate,channels',
         '-of', 'json', str(path),
     ], text=True)
     return json.loads(raw)
@@ -1000,26 +1338,99 @@ This Reel uses one music bed. No other track, voiceover, or TTS.
 - Download date: {downloaded}
 - File duration: {duration} seconds
 - SHA-256: `{digest}`
-- Reference proof: ../licence/CITY_LOOP_LICENCE_PROOF.md
+- Reference proof: {Path(os.path.relpath(HERE / 'licence' / 'CITY_LOOP_LICENCE_PROOF.md', start=path.parent)).as_posix()}
 
 No attribution is required under CC0. The uploader's authorship claim is not independently verified.
 '''
     )
 
 
-def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict:
+def deliver_dir(spec, spec_path: Path) -> tuple[Path, str]:
+    deliver = spec.get('deliver') or {}
+    if deliver.get('dir'):
+        return HERE / deliver['dir'], deliver.get('stem') or spec_path.stem
+    return OUT_DIR, spec_path.stem
+
+
+def write_frame_strip(paths: list[Path], dest: Path, width: int = 340) -> None:
+    frames = []
+    height = round(width * H / W)
+    for path in paths:
+        frames.append(Image.open(path).convert('RGB').resize((width, height), Image.Resampling.LANCZOS))
+    sheet = Image.new('RGB', (width * len(frames), height), BG)
+    for i, frame in enumerate(frames):
+        sheet.paste(frame, (i * width, 0))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(dest)
+
+
+def extract_frames(mp4: Path, count: int, dest: Path) -> list[Path]:
+    dest.mkdir(parents=True, exist_ok=True)
+    raw = subprocess.check_output([
+        'ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+        '-of', 'default=nw=1:nk=1', str(mp4),
+    ], text=True).strip()
+    duration = float(raw)
+    paths = []
+    for i in range(count):
+        # Sit inside each slice so a fade does not dominate the sheet.
+        timestamp = (i + 0.35) * duration / count
+        path = dest / f'frame_{i+1:02d}.png'
+        subprocess.run([
+            'ffmpeg', '-v', 'error', '-y', '-ss', f'{timestamp:.3f}',
+            '-i', str(mp4), '-frames:v', '1', str(path),
+        ], check=True)
+        paths.append(path)
+    return paths
+
+
+def render_endcard_proofs(jk: str, inn: str) -> None:
+    """Settled frames of the shared end card, service and book."""
+    out = HERE / 'out' / 'xmas26' / 'N4'
+    out.mkdir(parents=True, exist_ok=True)
+    apply_safe_zone({'safe_zone': 'v2'})
+    for variant in ('service', 'book'):
+        base, layers, _extra = layout_endcard_v2({'variant': variant}, jk, inn)
+        frame = compose(base, layers, 2.0)
+        assert_text_contrast(frame, layers, 1)
+        path = out / f'endcard_v2_{variant}.png'
+        frame.save(path)
+        bounds = [{
+            'scene': 1,
+            'name': layer.name,
+            'y_top': layer.y_ink_top,
+            'y_bottom': layer.y_ink_bottom,
+            'x_left': layer.x_ink_left,
+            'x_right': layer.x_ink_right,
+            'size': layer.size,
+        } for layer in layers]
+        (out / f'endcard_v2_{variant}.text_bounds.json').write_text(json.dumps({
+            'safe_zone': 'v2',
+            'variant': variant,
+            'elements': bounds,
+        }, indent=2) + '\n')
+        print(f'end card proof {path.name}')
+
+
+def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict | None:
     spec = json.loads(spec_path.read_text())
+    if spec.get('status') == 'blocked':
+        print(f'skip {spec_path.name}: {spec.get("blocked_reason", "blocked")}')
+        return None
+    apply_safe_zone(spec)
     scenes, bounds, duration, total = build_scenes(spec, jk, inn)
-    stem = spec_path.stem
+    out_dir, stem = deliver_dir(spec, spec_path)
     work = WORK / stem
     still_paths = render_stills(spec, scenes, work)
     for i, path in enumerate(still_paths, start=1):
         verify_frame(path, i)
-    (work / 'text_bounds.json').write_text(json.dumps({
+    bounds_doc = {
+        'safe_zone': spec.get('safe_zone', 'v1'),
         'duration_s': duration,
         'frames': total,
         'elements': bounds,
-    }, indent=2) + '\n')
+    }
+    (work / 'text_bounds.json').write_text(json.dumps(bounds_doc, indent=2) + '\n')
     hook_lines = []
     for raw in spec['scenes'][0].get('lines', []):
         hook_lines.append(raw['text'] if isinstance(raw, dict) else raw)
@@ -1028,7 +1439,7 @@ def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict:
         'template_id': spec['template_id'],
         'date': spec['date'],
         'weekday': spec.get('weekday', ''),
-        'file': f'{stem}.mp4',
+        'file': f'{stem}.mp4' if not spec.get('deliver') else f'{stem}.mp4',
         'duration_s': round(duration, 3),
         'frames': total,
         'captions': spec['captions'],
@@ -1038,9 +1449,18 @@ def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict:
         'price': spec.get('price', ''),
     }
     if stills_only:
+        if spec.get('deliver'):
+            preview = out_dir / 'preview'
+            preview.mkdir(parents=True, exist_ok=True)
+            for i, path in enumerate(still_paths, start=1):
+                image = Image.open(path).convert('RGB')
+                image.save(preview / f'{i:02d}_full.png')
+                image.resize((340, round(340 * H / W)), Image.Resampling.LANCZOS).save(preview / f'{i:02d}_340.png')
+            write_frame_strip(still_paths, preview / 'strip_340.png')
         print(f'stills {stem} {duration:.2f}s')
         return info
-    out_mp4 = OUT_DIR / f'{stem}.mp4'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = out_dir / f'{stem}.mp4'
     mids, written = encode(spec, scenes, duration, out_mp4)
     if written != total:
         raise SystemExit(f'frame count {written} != {total} for {stem}')
@@ -1050,17 +1470,23 @@ def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict:
         im.save(path)
         verify_frame(path, i + 1)
         mid_paths.append(path)
-    cover = OUT_DIR / f'{stem}.cover.png'
-    contact = OUT_DIR / f'{stem}.contact.png'
+    cover = out_dir / f'{stem}.cover.png'
+    contact = out_dir / f'{stem}.contact.png'
     # Cover is the settled hook, the frame people see as the thumbnail.
     Image.open(still_paths[0]).save(cover, optimize=True)
     contact_sheet(mid_paths).save(contact, optimize=True)
+    if spec.get('deliver'):
+        write_frame_strip(still_paths, out_dir / f'{stem}.340.png')
+        frames = extract_frames(out_mp4, 12, work / 'frames12')
+        contact_sheet(frames).save(out_dir / f'{stem}.contact12.png')
+        (out_dir / 'text_bounds.json').write_text(json.dumps(bounds_doc, indent=2) + '\n')
+        (out_dir / spec_path.name).write_text(spec_path.read_text())
     info['qa_frames'] = [
         str(mid_paths[0]),
         str(mid_paths[len(mid_paths) // 2]),
         str(mid_paths[-1]),
     ]
-    write_licence(OUT_DIR / f'{stem}.LICENCE_PROOF.md', MUSIC)
+    write_licence(out_dir / f'{stem}.LICENCE_PROOF.md', MUSIC)
     meta = probe(out_mp4)
     streams = meta['streams']
     video = next(s for s in streams if s['codec_type'] == 'video')
@@ -1068,6 +1494,13 @@ def render_one(spec_path: Path, jk: str, inn: str, stills_only: bool) -> dict:
     got = float(meta['format']['duration'])
     if video.get('width') != W or video.get('height') != H:
         raise SystemExit(f'{stem} is {video.get("width")}x{video.get("height")}')
+    if spec.get('deliver'):
+        if video.get('profile') != 'High':
+            raise SystemExit(f'{stem} profile is {video.get("profile")}')
+        if video.get('pix_fmt') != 'yuv420p':
+            raise SystemExit(f'{stem} pix_fmt is {video.get("pix_fmt")}')
+        if str(audio.get('sample_rate')) != '48000' or audio.get('channels') != 2:
+            raise SystemExit(f'{stem} audio is {audio.get("sample_rate")} Hz {audio.get("channels")} ch')
     if audio.get('codec_name') != 'aac':
         raise SystemExit(f'{stem} audio is {audio.get("codec_name")}')
     if abs(got - duration) > 0.15:
@@ -1222,8 +1655,13 @@ def write_batch_contact(rows: list[dict]):
 
 def main(argv: list[str]):
     stills_only = '--stills' in argv
-    args = [a for a in argv if a != '--stills']
+    proof = '--endcard-v2-proof' in argv
+    args = [a for a in argv if a not in ('--stills', '--endcard-v2-proof')]
     jk, inn = ensure_fonts()
+    if proof:
+        render_endcard_proofs(jk, inn)
+        if not args:
+            return
     # The 17–27 November Reels are finished. A bare run must not rewrite them.
     protected = {f'2026-11-{d:02d}' for d in (17, 18, 19, 20, 23, 24, 25, 26, 27)}
     if not args:
@@ -1236,8 +1674,10 @@ def main(argv: list[str]):
         ensure_music()
     rows = []
     for path in spec_paths:
-        rows.append(render_one(path, jk, inn, stills_only))
-    if stills_only:
+        row = render_one(path, jk, inn, stills_only)
+        if row is not None:
+            rows.append(row)
+    if stills_only or not rows:
         return
     nov_dates = {f'2026-11-{d:02d}' for d in (17, 18, 19, 20, 23, 24, 25, 26, 27)}
     got_dates = {r['date'] for r in rows}

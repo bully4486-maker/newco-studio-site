@@ -1,0 +1,33 @@
+{
+  "safe_zone": "v2",
+  "variant": "book",
+  "elements": [
+    {
+      "scene": 1,
+      "name": "end_panel",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0
+    },
+    {
+      "scene": 1,
+      "name": "logo",
+      "y_top": 338,
+      "y_bottom": 737,
+      "x_left": 340,
+      "x_right": 739,
+      "size": 0
+    },
+    {
+      "scene": 1,
+      "name": "end_cta",
+      "y_top": 1146,
+      "y_bottom": 1213,
+      "x_left": 278,
+      "x_right": 800,
+      "size": 72
+    }
+  ]
+}

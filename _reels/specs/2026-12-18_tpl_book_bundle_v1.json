@@ -1,0 +1,97 @@
+{
+  "asset_id": "bundle31jan_v1",
+  "template_id": "tpl_book_bundle_v1",
+  "safe_zone": "v2",
+  "status": "blocked",
+  "blocked_reason": "Missing book covers in _reels/assets/books/: cover_mileage_and_expenses_log.png (Mileage and Expenses Log) and cover_online_seller_shop_planner.png (Online Seller Shop Planner). Present covers are only sa_guide_cover_1600x2560.jpg and cover_receipt_and_accounts_log.png. Do not invent artwork.",
+  "date": "2026-12-18",
+  "weekday": "Friday",
+  "price": "11.99",
+  "missing_assets": [
+    "_reels/assets/books/cover_mileage_and_expenses_log.png",
+    "_reels/assets/books/cover_online_seller_shop_planner.png"
+  ],
+  "deliver": {
+    "dir": "out/xmas26/N5",
+    "stem": "bundle31jan_v1_safe"
+  },
+  "compliance": "Not rendered. Live Payhip https://payhip.com/b/0YpbI checked 6 Dec 2026: £11.99, four downloads, Price includes VAT where it applies, not tax advice. Landlord Rent Log is not in the bundle.",
+  "required_phrases": [
+    "Get your books sorted before 31 January",
+    "2025/26: 31 January 2027",
+    "Self Assessment guide",
+    "Mileage and Expenses Log",
+    "Receipt and Accounts Log",
+    "Online Seller Shop Planner",
+    "Four downloads · £11.99",
+    "Price includes VAT where it applies",
+    "General guidance, not tax advice",
+    "NewCo Studio",
+    "Shop link in bio"
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "hold_s": 6.0,
+      "layout": "poster",
+      "lines": [
+        {"text": "Get your books sorted", "size": 64, "fill": "white", "weight": 800},
+        {"text": "before 31 January", "size": 64, "fill": "mint", "weight": 800},
+        {"text": "2025/26: 31 January 2027", "size": 48, "fill": "white", "weight": 800}
+      ]
+    },
+    {
+      "id": "covers",
+      "hold_s": 5.0,
+      "layout": "book_page",
+      "images": [
+        "assets/books/sa_guide_cover_1600x2560.jpg",
+        "assets/books/cover_mileage_and_expenses_log.png",
+        "assets/books/cover_receipt_and_accounts_log.png",
+        "assets/books/cover_online_seller_shop_planner.png"
+      ],
+      "lines": [
+        {"text": "Self Assessment guide", "size": 42, "fill": "white", "weight": 800},
+        {"text": "Mileage and Expenses Log", "size": 42, "fill": "white", "weight": 800},
+        {"text": "Receipt and Accounts Log", "size": 42, "fill": "white", "weight": 800},
+        {"text": "Online Seller Shop Planner", "size": 42, "fill": "white", "weight": 800}
+      ]
+    },
+    {
+      "id": "price",
+      "hold_s": 4.0,
+      "layout": "poster",
+      "lines": [
+        {"text": "Four downloads · £11.99", "size": 56, "fill": "mint", "weight": 800},
+        {"text": "Price includes VAT where it applies", "size": 42, "fill": "white", "weight": 700}
+      ]
+    },
+    {
+      "id": "advice",
+      "hold_s": 2.0,
+      "layout": "poster",
+      "lines": [
+        {"text": "General guidance,", "size": 64, "fill": "white", "weight": 800},
+        {"text": "not tax advice", "size": 72, "fill": "mint", "weight": 800}
+      ]
+    },
+    {
+      "id": "end",
+      "hold_s": 3.0,
+      "layout": "endcard_v2",
+      "variant": "book"
+    }
+  ],
+  "captions": {
+    "facebook": "Get your books sorted before 31 January. The 2025/26 tax year online return is due 31 January 2027. Four downloads, £11.99: the Self Assessment guide, the Mileage and Expenses Log, the Receipt and Accounts Log and the Online Seller Shop Planner. The Landlord Rent Log is not included. Price includes VAT where it applies. General guidance, not tax advice.\n\nhttps://payhip.com/b/0YpbI",
+    "instagram_tiktok": "Get your books sorted before 31 January. 2025/26: 31 January 2027.\n\nFour downloads, £11.99. Self Assessment guide, Mileage and Expenses Log, Receipt and Accounts Log, Online Seller Shop Planner. Price includes VAT where it applies. General guidance, not tax advice.\n\nShop link in bio.",
+    "instagram": "Get your books sorted before 31 January. 2025/26: 31 January 2027.\n\nFour downloads, £11.99. Self Assessment guide, Mileage and Expenses Log, Receipt and Accounts Log, Online Seller Shop Planner. Price includes VAT where it applies. General guidance, not tax advice.\n\nShop link in bio.",
+    "tiktok": "Get your books sorted before 31 January. 2025/26: 31 January 2027.\n\nFour downloads, £11.99. Self Assessment guide, Mileage and Expenses Log, Receipt and Accounts Log, Online Seller Shop Planner. Price includes VAT where it applies. General guidance, not tax advice.\n\nShop link in bio."
+  },
+  "links": {
+    "Facebook": "https://payhip.com/b/0YpbI",
+    "Instagram": "https://payhip.com/b/0YpbI",
+    "TikTok": "https://payhip.com/b/0YpbI",
+    "Note": "Payhip. No studio UTM. Not rendered: two of the four covers are missing from the repo."
+  }
+}

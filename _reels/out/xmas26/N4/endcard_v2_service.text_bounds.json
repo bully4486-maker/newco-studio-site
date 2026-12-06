@@ -1,0 +1,69 @@
+{
+  "safe_zone": "v2",
+  "variant": "service",
+  "elements": [
+    {
+      "scene": 1,
+      "name": "end_panel",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0
+    },
+    {
+      "scene": 1,
+      "name": "logo",
+      "y_top": 326,
+      "y_bottom": 725,
+      "x_left": 340,
+      "x_right": 739,
+      "size": 0
+    },
+    {
+      "scene": 1,
+      "name": "end_price_1",
+      "y_top": 760,
+      "y_bottom": 800,
+      "x_left": 336,
+      "x_right": 743,
+      "size": 52
+    },
+    {
+      "scene": 1,
+      "name": "end_price_2",
+      "y_top": 838,
+      "y_bottom": 889,
+      "x_left": 347,
+      "x_right": 732,
+      "size": 52
+    },
+    {
+      "scene": 1,
+      "name": "end_price_3",
+      "y_top": 916,
+      "y_bottom": 956,
+      "x_left": 359,
+      "x_right": 720,
+      "size": 52
+    },
+    {
+      "scene": 1,
+      "name": "end_cta",
+      "y_top": 1110,
+      "y_bottom": 1167,
+      "x_left": 322,
+      "x_right": 756,
+      "size": 60
+    },
+    {
+      "scene": 1,
+      "name": "end_url",
+      "y_top": 1270,
+      "y_bottom": 1315,
+      "x_left": 248,
+      "x_right": 830,
+      "size": 46
+    }
+  ]
+}

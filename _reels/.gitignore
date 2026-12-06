@@ -1,3 +1,4 @@
 work/
 *.mp3
 *.downloaded.txt
+__pycache__/

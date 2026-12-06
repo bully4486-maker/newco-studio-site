@@ -1,0 +1,324 @@
+{
+  "safe_zone": "v2",
+  "duration_s": 21.833333333333332,
+  "frames": 655,
+  "elements": [
+    {
+      "scene": 1,
+      "name": "poster_panel",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 1,
+      "name": "poster_1",
+      "y_top": 557,
+      "y_bottom": 641,
+      "x_left": 247,
+      "x_right": 831,
+      "size": 88,
+      "inside_safe": true
+    },
+    {
+      "scene": 1,
+      "name": "poster_mint_1",
+      "y_top": 1136,
+      "y_bottom": 1222,
+      "x_left": 252,
+      "x_right": 826,
+      "size": 112,
+      "inside_safe": true
+    },
+    {
+      "scene": 2,
+      "name": "phone",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 170,
+      "x_right": 909,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "name": "phone_title",
+      "text": "Your Business",
+      "size": 52,
+      "y_top": 380,
+      "y_bottom": 419,
+      "x_left": 365,
+      "x_right": 713,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_1_1",
+      "text": "Home",
+      "size": 48,
+      "y_top": 558,
+      "y_bottom": 594,
+      "x_left": 470,
+      "x_right": 609,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_2_1",
+      "text": "Services",
+      "size": 48,
+      "y_top": 754,
+      "y_bottom": 791,
+      "x_left": 438,
+      "x_right": 640,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_3_1",
+      "text": "About",
+      "size": 48,
+      "y_top": 950,
+      "y_bottom": 987,
+      "x_left": 466,
+      "x_right": 613,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_4_1",
+      "text": "Contact",
+      "size": 48,
+      "y_top": 1146,
+      "y_bottom": 1183,
+      "x_left": 443,
+      "x_right": 636,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_5_1",
+      "text": "One more page",
+      "size": 48,
+      "y_top": 1310,
+      "y_bottom": 1357,
+      "x_left": 359,
+      "x_right": 720,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "name": "phone_row_5_2",
+      "text": "(Gallery, FAQ or Pricing)",
+      "size": 48,
+      "y_top": 1364,
+      "y_bottom": 1411,
+      "x_left": 257,
+      "x_right": 821,
+      "inside_safe": true,
+      "scene": 2
+    },
+    {
+      "scene": 3,
+      "name": "card_1",
+      "y_top": 290,
+      "y_bottom": 675,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_tick_1",
+      "y_top": 451,
+      "y_bottom": 514,
+      "x_left": 108,
+      "x_right": 171,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_label_1_1",
+      "y_top": 453,
+      "y_bottom": 512,
+      "x_left": 196,
+      "x_right": 944,
+      "size": 60,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_2",
+      "y_top": 696,
+      "y_bottom": 1081,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_tick_2",
+      "y_top": 857,
+      "y_bottom": 920,
+      "x_left": 108,
+      "x_right": 171,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_label_2_1",
+      "y_top": 826,
+      "y_bottom": 885,
+      "x_left": 196,
+      "x_right": 824,
+      "size": 60,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_label_2_2",
+      "y_top": 894,
+      "y_bottom": 951,
+      "x_left": 196,
+      "x_right": 877,
+      "size": 60,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_3",
+      "y_top": 1102,
+      "y_bottom": 1487,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_tick_3",
+      "y_top": 1263,
+      "y_bottom": 1326,
+      "x_left": 108,
+      "x_right": 171,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 3,
+      "name": "card_label_3_1",
+      "y_top": 1271,
+      "y_bottom": 1317,
+      "x_left": 196,
+      "x_right": 647,
+      "size": 60,
+      "inside_safe": true
+    },
+    {
+      "scene": 4,
+      "name": "poster_panel",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 4,
+      "name": "poster_1",
+      "y_top": 553,
+      "y_bottom": 646,
+      "x_left": 276,
+      "x_right": 803,
+      "size": 96,
+      "inside_safe": true
+    },
+    {
+      "scene": 4,
+      "name": "poster_mint_1",
+      "y_top": 1152,
+      "y_bottom": 1206,
+      "x_left": 177,
+      "x_right": 901,
+      "size": 72,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_panel",
+      "y_top": 290,
+      "y_bottom": 1489,
+      "x_left": 72,
+      "x_right": 1007,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "logo",
+      "y_top": 326,
+      "y_bottom": 725,
+      "x_left": 340,
+      "x_right": 739,
+      "size": 0,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_price_1",
+      "y_top": 760,
+      "y_bottom": 800,
+      "x_left": 336,
+      "x_right": 743,
+      "size": 52,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_price_2",
+      "y_top": 838,
+      "y_bottom": 889,
+      "x_left": 347,
+      "x_right": 732,
+      "size": 52,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_price_3",
+      "y_top": 916,
+      "y_bottom": 956,
+      "x_left": 359,
+      "x_right": 720,
+      "size": 52,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_cta",
+      "y_top": 1110,
+      "y_bottom": 1167,
+      "x_left": 322,
+      "x_right": 756,
+      "size": 60,
+      "inside_safe": true
+    },
+    {
+      "scene": 5,
+      "name": "end_url",
+      "y_top": 1270,
+      "y_bottom": 1315,
+      "x_left": 248,
+      "x_right": 830,
+      "size": 46,
+      "inside_safe": true
+    }
+  ]
+}
