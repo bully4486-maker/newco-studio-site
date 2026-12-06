@@ -1,0 +1,125 @@
+{
+  "file": "/agent/repos/newco-studio-site/_reels/out/xmas26/N1/website299_reel_v2_safe.mp4",
+  "verdict": "PASS",
+  "width": 1080,
+  "height": 1920,
+  "frames_checked": 12,
+  "rules": {
+    "top_14_clear": true,
+    "bottom_20_clear": true,
+    "side_margin_6": true,
+    "headline_in_centre_3_4": true,
+    "nothing_cut_off": true,
+    "frame_1080x1920": true,
+    "empty_band_under_quarter": true
+  },
+  "offending_pixels_max": 0,
+  "max_vertical_empty_band_px": 432,
+  "quarter_px": 480,
+  "safe_zone": {
+    "top_px": 269,
+    "bottom_starts_px": 1536,
+    "side_px": 65,
+    "centre_3_4": [
+      240,
+      1679
+    ]
+  },
+  "frames": [
+    {
+      "frame": "check_01.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_02.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_03.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 428,
+      "transition": false
+    },
+    {
+      "frame": "check_04.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_05.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_06.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 432,
+      "transition": false
+    },
+    {
+      "frame": "check_07.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 432,
+      "transition": false
+    },
+    {
+      "frame": "check_08.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 432,
+      "transition": false
+    },
+    {
+      "frame": "check_09.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_10.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    },
+    {
+      "frame": "check_11.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 1364,
+      "transition": true
+    },
+    {
+      "frame": "check_12.png",
+      "ok": true,
+      "offending_pixels": 0,
+      "max_vertical_empty_band_px": 430,
+      "transition": false
+    }
+  ],
+  "bounds": {
+    "bounds": "out/xmas26/N1/text_bounds.json",
+    "ok": true,
+    "problems": [],
+    "under_42px": []
+  },
+  "notes": [
+    "Top 14% is y 0\u2013268. Bottom 20% is y 1536\u20131919. Side margin is 65px.",
+    "An empty vertical band wider than 480px fails the phone-size fill rule.",
+    "Up to 40 stray ink pixels are allowed for H.264 ringing on the mp4."
+  ]
+}

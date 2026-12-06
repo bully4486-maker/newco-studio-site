@@ -1,0 +1,10 @@
+{
+  "source": "assets/pins/EP5.png",
+  "output": "out/xmas26/P6/EP5_fees_worked_out.png",
+  "size": [
+    1000,
+    1500
+  ],
+  "title": "Etsy fees worked out per order",
+  "pixels_changed_outside_title_band": 0
+}

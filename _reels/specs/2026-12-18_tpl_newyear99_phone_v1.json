@@ -1,0 +1,89 @@
+{
+  "asset_id": "newyear99_v1",
+  "template_id": "tpl_newyear99_phone_v1",
+  "safe_zone": "v2",
+  "date": "2026-12-18",
+  "weekday": "Friday",
+  "deliver": {
+    "dir": "out/xmas26/N3",
+    "stem": "newyear99_v1_safe"
+  },
+  "compliance": "On-screen lines follow the 6 Dec spec. Live /websites-99/ checked 6 Dec 2026. No order-by date. Prices as stated. VAT is not charged, in the caption only.",
+  "required_phrases": [
+    "New year, new website",
+    "One page · £99",
+    "Services",
+    "Prices",
+    "Contact details",
+    "Works on phones",
+    "Written fixed quote within 24 hours",
+    "Online only",
+    "We don't sell hosting or domains",
+    "NewCo Studio",
+    "Websites £299",
+    "One page £99",
+    "Fixes from £19",
+    "Shop link in bio",
+    "studio.newcopacks.co.uk"
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "hold_s": 4.0,
+      "layout": "poster",
+      "lines": [
+        {"text": "New year, new website", "size": 72, "fill": "white", "weight": 800},
+        {"text": "One page · £99", "size": 88, "fill": "mint", "weight": 800}
+      ]
+    },
+    {
+      "id": "ticks",
+      "hold_s": 4.0,
+      "layout": "cards",
+      "item_size": 64,
+      "items": [
+        "Services",
+        "Prices",
+        "Contact details",
+        "Works on phones"
+      ]
+    },
+    {
+      "id": "quote",
+      "hold_s": 4.0,
+      "layout": "poster",
+      "lines": [
+        {"text": "Written fixed quote", "size": 68, "fill": "white", "weight": 800},
+        {"text": "within 24 hours", "size": 72, "fill": "mint", "weight": 800},
+        {"text": "Online only", "size": 64, "fill": "white", "weight": 800}
+      ]
+    },
+    {
+      "id": "hosting",
+      "hold_s": 3.0,
+      "layout": "poster",
+      "split": false,
+      "lines": [
+        {"text": "We don't sell", "size": 80, "fill": "white", "weight": 800},
+        {"text": "hosting or domains", "size": 72, "fill": "white", "weight": 800}
+      ]
+    },
+    {
+      "id": "end",
+      "hold_s": 3.0,
+      "layout": "endcard_v2",
+      "variant": "service"
+    }
+  ],
+  "captions": {
+    "facebook": "New year, new website. A one-page website for £99, with your services, prices, photos and contact details. It works on phones. Written fixed quote within 24 hours. Online only. We don't sell hosting or domains. Prices as stated. VAT is not charged.\n\nhttps://studio.newcopacks.co.uk/websites-99/?utm_source=facebook&utm_medium=social&utm_content=newyear99_v1",
+    "instagram_tiktok": "New year, new website. One page, £99.\n\nServices, prices, photos and contact details. Works on phones. Written fixed quote within 24 hours. Online only. We don't sell hosting or domains.\n\nPrices as stated. VAT is not charged.\n\nShop link in bio.",
+    "instagram": "New year, new website. One page, £99.\n\nServices, prices, photos and contact details. Works on phones. Written fixed quote within 24 hours. Online only. We don't sell hosting or domains.\n\nPrices as stated. VAT is not charged.\n\nShop link in bio.",
+    "tiktok": "New year, new website. One page, £99.\n\nServices, prices, photos and contact details. Works on phones. Written fixed quote within 24 hours. Online only. We don't sell hosting or domains.\n\nPrices as stated. VAT is not charged.\n\nShop link in bio."
+  },
+  "links": {
+    "Facebook": "https://studio.newcopacks.co.uk/websites-99/?utm_source=facebook&utm_medium=social&utm_content=newyear99_v1",
+    "Instagram": "https://studio.newcopacks.co.uk/websites-99/?utm_source=instagram&utm_medium=social&utm_content=newyear99_v1",
+    "TikTok": "https://studio.newcopacks.co.uk/websites-99/?utm_source=tiktok&utm_medium=social&utm_content=newyear99_v1"
+  }
+}
