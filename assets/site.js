@@ -44,15 +44,12 @@ if(!paid)return'';return (c||s).slice(0,80).replace(/[^a-zA-Z0-9._-]/g,'')}
 function applyRedirect(f){var r=f.querySelector('input[name="redirect"]');if(!r)return;try{var u=new URL(r.value),p=paidSrc(f);if(p)u.searchParams.set('src',p);['utm_source','utm_campaign'].forEach(function(n){var v=val(f,n);if(v)u.searchParams.set(n,v)});r.value=u.toString()}catch(e){}}
 document.querySelectorAll('form.qform').forEach(function(f){applyRedirect(f);f.addEventListener('submit',function(){applyRedirect(f)})});
 var m=document.querySelector('.mcta');if(!m||!('IntersectionObserver' in window))return;
-var forms=document.querySelectorAll('form.qform');if(!forms.length)return;
-m.classList.add('off');
-var quote=document.getElementById('quote');
-var targets=quote?[quote]:Array.prototype.slice.call(forms);
-var hero=document.querySelector('.hero, .w99-hero');
-if(hero) targets.unshift(hero);
-var vis=[];
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=Number(e.target.getAttribute('data-q'));vis[i]=e.isIntersecting});var on=false;vis.forEach(function(v){if(v)on=true});m.classList.toggle('off',on)},{threshold:0});
-targets.forEach(function(el,i){vis[i]=false;el.setAttribute('data-q',String(i));io.observe(el)})})();
+var heroCta=document.querySelector('.hero-ctas .btn, .w99-hero .hero-ctas .btn, .hero .btn-cta, .w99-hero .btn-cta');
+if(!heroCta){var found=document.querySelectorAll('main .btn-cta');heroCta=found.length?found[0]:null}
+if(!heroCta)return;
+var chat=document.getElementById('chat');if(chat)chat.classList.add('wait');
+m.setAttribute('tabindex','-1');
+new IntersectionObserver(function(es){es.forEach(function(e){var past=!e.isIntersecting&&e.boundingClientRect.top<0;m.classList.toggle('is-on',past);if(past)m.removeAttribute('tabindex');else m.setAttribute('tabindex','-1');if(chat)chat.classList.toggle('is-on',past)})},{threshold:0}).observe(heroCta)})();
 (function(){
 var guides={
 'Small-business website':'£299 fixed for up to 5 pages: Home, Services, About, Contact, and one of Gallery, FAQ or Pricing. One revision round. Preview by working day 3 and live by working day 5 after the deposit clears. You pay half to start and half on sign-off, by UK bank transfer (£149.50, then £149.50). Prices as stated. VAT is not charged. You own the files. You buy your own domain name. Hosting is on your own Cloudflare Pages or GitHub Pages account, or a zip of the files.',
