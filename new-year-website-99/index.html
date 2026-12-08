@@ -30,12 +30,30 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": ["Organization", "ProfessionalService"],
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
    "@id": "https://studio.newcopacks.co.uk/#org",
    "name": "NewCo Studio",
    "url": "https://studio.newcopacks.co.uk/",
    "email": "keith@newcopacks.co.uk",
-   "description": "NewCo Studio is a UK web studio run by Keith Bullock. The work is done remotely, UK-wide and online only. A small-business website of up to 5 pages is £299 fixed, a one-page website is £99, and website fixes are from £19."
+   "description": "NewCo Studio is a UK web studio run by Keith Bullock. The work is done remotely, UK-wide and online only. A small-business website of up to 5 pages is £299 fixed, a one-page website is £99, and website fixes are from £19.",
+   "sameAs": [
+    "https://www.facebook.com/1474290995761850",
+    "https://www.instagram.com/newcostudio.uk/",
+    "https://counterbookuk.etsy.com",
+    "https://payhip.com/NewCoPacks",
+    "https://www.fiverr.com/newcopacks",
+    "https://contra.com/NewCo_Studio",
+    "https://github.com/bully4486-maker"
+   ],
+   "slogan": "Online websites for UK small businesses",
+   "disambiguatingDescription": "UK online web design studio run by Keith Bullock; not a biotech or venture studio.",
+   "alternateName": "NewCo Studio UK",
+   "founder": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
+   }
   },
   {
    "@type": "WebPage",
@@ -44,8 +62,12 @@
    "name": "New year, new website — £99 one-page site | NewCo Studio",
    "description": "A £99 one-page website for UK small businesses and sole traders, for the new year. Written quote first. Online only. Fixes from £19. VAT is not charged.",
    "inLanguage": "en-GB",
-   "isPartOf": { "@id": "https://studio.newcopacks.co.uk/#site" },
-   "about": { "@id": "https://studio.newcopacks.co.uk/#org" }
+   "isPartOf": {
+    "@id": "https://studio.newcopacks.co.uk/#site"
+   },
+   "about": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   }
   },
   {
    "@type": "Service",
@@ -53,8 +75,13 @@
    "serviceType": "Website design and build",
    "url": "https://studio.newcopacks.co.uk/new-year-website-99/",
    "description": "A responsive one-page website for a small business for £99, fixed in writing first. Prices as stated. VAT is not charged.",
-   "provider": { "@id": "https://studio.newcopacks.co.uk/#org" },
-   "areaServed": { "@type": "Country", "name": "United Kingdom" },
+   "provider": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
    "offers": {
     "@type": "Offer",
     "name": "One-page website",
@@ -62,15 +89,34 @@
     "priceCurrency": "GBP",
     "availability": "https://schema.org/InStock",
     "url": "https://studio.newcopacks.co.uk/new-year-website-99/",
-    "hasMerchantReturnPolicy": { "@id": "https://studio.newcopacks.co.uk/delivery/#studio-return" },
+    "hasMerchantReturnPolicy": {
+     "@id": "https://studio.newcopacks.co.uk/delivery/#studio-return"
+    },
     "shippingDetails": {
      "@type": "OfferShippingDetails",
-     "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "GBP" },
-     "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "GB" },
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "GBP"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "GB"
+     },
      "deliveryTime": {
       "@type": "ShippingDeliveryTime",
-      "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 5, "unitCode": "DAY" },
-      "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" }
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 1,
+       "maxValue": 5,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      }
      }
     }
    }
@@ -79,8 +125,18 @@
    "@type": "BreadcrumbList",
    "@id": "https://studio.newcopacks.co.uk/new-year-website-99/#crumbs",
    "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.newcopacks.co.uk/" },
-    { "@type": "ListItem", "position": 2, "name": "New year, new website — £99", "item": "https://studio.newcopacks.co.uk/new-year-website-99/" }
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://studio.newcopacks.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "New year, new website — £99",
+     "item": "https://studio.newcopacks.co.uk/new-year-website-99/"
+    }
    ]
   },
   {
@@ -90,48 +146,93 @@
     {
      "@type": "Question",
      "name": "Is a one-page website enough?",
-     "acceptedAnswer": { "@type": "Answer", "text": "A one-page website for £99 is enough when the whole offer fits on one page: what you do, your prices, your photos and how to get in touch. If you need Home, Services, About, Contact and one more page, that is the £299 fixed website of up to 5 pages. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A one-page website for £99 is enough when the whole offer fits on one page: what you do, your prices, your photos and how to get in touch. If you need Home, Services, About, Contact and one more page, that is the £299 fixed website of up to 5 pages. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "What is the difference between £99 and £299 fixed?",
-     "acceptedAnswer": { "@type": "Answer", "text": "£99 is one page, a few days once we have text and photos. £299 fixed is up to 5 pages, with 1 revision round, a preview by working day 3 and live by working day 5 after the deposit clears. You pay half to start and half on sign-off, by UK bank transfer. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "£99 is one page, a few days once we have text and photos. £299 fixed is up to 5 pages, with 1 revision round, a preview by working day 3 and live by working day 5 after the deposit clears. You pay half to start and half on sign-off, by UK bank transfer. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "How do I pay?",
-     "acceptedAnswer": { "@type": "Answer", "text": "You get a fixed written quote first. For a £299 fixed website or a £99 one-page website, you pay half to start and half on sign-off, by UK bank transfer. You see the work before the second half. A fix from £19 is paid once you have approved it. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You get a fixed written quote first. For a £299 fixed website or a £99 one-page website, you pay half to start and half on sign-off, by UK bank transfer. You see the work before the second half. A fix from £19 is paid once you have approved it. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "How long does a £299 fixed website take?",
-     "acceptedAnswer": { "@type": "Answer", "text": "A £299 fixed website has a preview by working day 3 and is live by working day 5 after the deposit clears. The clock starts once that first payment has cleared. A one-page site usually takes a few days once we have your text and photos. Your quote names the date. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A £299 fixed website has a preview by working day 3 and is live by working day 5 after the deposit clears. The clock starts once that first payment has cleared. A one-page site usually takes a few days once we have your text and photos. Your quote names the date. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "Do I own my domain name?",
-     "acceptedAnswer": { "@type": "Answer", "text": "You buy the domain yourself, in your own name, from any registrar. A domain is not included in £299 fixed or in the £99 page. Hosting stays in your name too. We can put the site on your Cloudflare Pages or GitHub Pages account, or send a zip. We don't sell hosting. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You buy the domain yourself, in your own name, from any registrar. A domain is not included in £299 fixed or in the £99 page. Hosting stays in your name too. We can put the site on your Cloudflare Pages or GitHub Pages account, or send a zip. We don't sell hosting. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "Do you charge VAT?",
-     "acceptedAnswer": { "@type": "Answer", "text": "Prices as stated. VAT is not charged. That line applies to the £299 fixed website, the £99 one-page website and website fixes from £19. It is the price in the written quote, in pounds sterling, with no VAT added by NewCo Studio. Spreadsheet files on Etsy are a separate shop, and any VAT there is Etsy's charge." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prices as stated. VAT is not charged. That line applies to the £299 fixed website, the £99 one-page website and website fixes from £19. It is the price in the written quote, in pounds sterling, with no VAT added by NewCo Studio. Spreadsheet files on Etsy are a separate shop, and any VAT there is Etsy's charge."
+     }
     },
     {
      "@type": "Question",
      "name": "Do you meet in person?",
-     "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is online. The work is done remotely, UK-wide and online only. You send the quote form or an email, get a written price, and review the page on a link. There is no office and we do not meet in person. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Everything is online. The work is done remotely, UK-wide and online only. You send the quote form or an email, get a written price, and review the page on a link. There is no office and we do not meet in person. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "Do I need to phone you?",
-     "acceptedAnswer": { "@type": "Answer", "text": "No. A phone call is not needed. We work in writing, by email or through the quote form, so the price and the scope stay on record. You can reply when it suits you. Most small jobs are clearer in a few written messages. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A phone call is not needed. We work in writing, by email or through the quote form, so the price and the scope stay on record. You can reply when it suits you. Most small jobs are clearer in a few written messages. Prices as stated. VAT is not charged."
+     }
     },
     {
      "@type": "Question",
      "name": "How much does a website fix cost, and how do I show you the problem?",
-     "acceptedAnswer": { "@type": "Answer", "text": "Website fixes are from £19, priced in writing before any work. Send the page address, a screenshot, or both, and say what should happen instead. Small fixes are often a day or two. You pay once you have approved the fix, by UK bank transfer. Prices as stated. VAT is not charged." }
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Website fixes are from £19, priced in writing before any work. Send the page address, a screenshot, or both, and say what should happen instead. Small fixes are often a day or two. You pay once you have approved the fix, by UK bank transfer. Prices as stated. VAT is not charged."
+     }
     }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://studio.newcopacks.co.uk/#keith",
+   "name": "Keith Bullock"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://studio.newcopacks.co.uk/#packs",
+   "name": "NewCo Packs",
+   "url": "https://studio.newcopacks.co.uk/spreadsheets/",
+   "founder": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
+   },
+   "sameAs": [
+    "https://counterbookuk.etsy.com",
+    "https://payhip.com/NewCoPacks"
    ]
   }
  ]

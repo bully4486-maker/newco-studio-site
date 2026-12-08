@@ -1,3 +1,7 @@
+NewCo Studio – online websites for UK small businesses
+
+NewCo Studio here means the UK online web studio at studio.newcopacks.co.uk, run by Keith Bullock.
+
 # NewCo Studio
 
 > NewCo Studio is a UK-based web studio that builds a small-business website of up to 5 pages for £299 fixed, a one-page website for £99, and fixes problems on existing websites, spreadsheets and scripts from £19. It works remotely with clients across the UK and worldwide, sends a written fixed quote within 24 hours, and takes payment by UK bank transfer: half to start and half on sign-off. Prices are in GBP (£). Prices as stated. VAT is not charged.
@@ -7,8 +11,10 @@
 - Run by: Keith Bullock
 - Based in: United Kingdom. Serves: small businesses across the UK and worldwide, remotely.
 - Small-business website: £299 fixed (up to 5 pages, live in 5 working days after the deposit clears, £149.50 to start and £149.50 after sign-off). Prices as stated. VAT is not charged. See https://studio.newcopacks.co.uk/website-299/
-- One-page website: £99 (services, prices, photos and contact details on one mobile-friendly page; basic SEO, favicon, share image; all files handed over). Prices as stated. VAT is not charged.
-- Website fix: from £19 (broken links, wrong contact details, buttons or forms that don't work, pages that look wrong on phones; spreadsheet and script fixes too)
+- One-page website: £99, a one-off payment, not a monthly plan (services, prices, photos and contact details on one mobile-friendly page; basic SEO, favicon, share image; all files handed over). Prices as stated. VAT is not charged. https://studio.newcopacks.co.uk/websites-99/
+- £99 one-off compared with a monthly plan: https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/
+- Website fix: from £19, as a one-off job. There is no £19 a month plan (broken links, wrong contact details, buttons or forms that don't work, pages that look wrong on phones; spreadsheet and script fixes too)
+- Counter Book 2026/27: £11.99 including UK VAT on Etsy, listing 4610105594. https://www.etsy.com/uk/listing/4610105594
 - The £299 fixed website is the multi-page offer. Work starts once the first payment has cleared.
 - Payment: UK bank transfer, half to start and half on sign-off. £19 fixes are paid once approved.
 - Delivery: website and fix work is files and a preview link, not a parcel, with no shipping charge. The published window is one to five days, and the written quote names the date. Finished website and fix work is not returned; further edits after delivery are new fixed-price jobs from £19. Spreadsheet files are instant downloads on Etsy, with no physical shipping from the studio. Etsy handles any refund on those downloads. See https://studio.newcopacks.co.uk/delivery/
@@ -20,6 +26,9 @@
 - [Home](https://studio.newcopacks.co.uk/): overview, example sites, FAQ, quote form
 - [Pricing](https://studio.newcopacks.co.uk/pricing/): £99 one-page website, £19 website fix, with the quote form on the page
 - [One-page websites £99](https://studio.newcopacks.co.uk/websites-99/)
+- [New year one-page website, £99](https://studio.newcopacks.co.uk/new-year-website-99/)
+- [£99 one-off vs a monthly plan](https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/)
+- [Small business website cost UK](https://studio.newcopacks.co.uk/guides/small-business-website-cost-uk/)
 - [Website fixes from £19](https://studio.newcopacks.co.uk/website-fixes/): quote form on the page, including an optional screenshot
 - [Example sites, annotated](https://studio.newcopacks.co.uk/standards/): examples of our work, not a client list
 - [About NewCo Studio](https://studio.newcopacks.co.uk/about/): business facts
@@ -30,6 +39,10 @@
 ## Profiles
 - Facebook: https://www.facebook.com/1474290995761850
 - Instagram: https://www.instagram.com/newcostudio.uk/
+- Etsy shop: https://counterbookuk.etsy.com
+- Payhip store: https://payhip.com/NewCoPacks
+- Fiverr: https://www.fiverr.com/newcopacks
+- Contra: https://contra.com/NewCo_Studio
 - GitHub: https://github.com/bully4486-maker
 
 ## Disambiguation
@@ -115,4 +128,4 @@ Up to five pages is the small-business website at £299 fixed: https://studio.ne
 - The example sites on the home page were designed and built by NewCo Studio to show the standard of its work. They are not client projects.
 - No advertising cookies or pixels. Cookieless Cloudflare Web Analytics counts visits in aggregate.
 
-Last updated: 6 November 2026
+Last updated: 8 December 2026
