@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#00292D">
 <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261123c">
+<link rel="stylesheet" href="../assets/site.css?v=20261208a">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -40,7 +40,10 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": ["Organization", "ProfessionalService"],
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
    "@id": "https://studio.newcopacks.co.uk/#org",
    "name": "NewCo Studio",
    "url": "https://studio.newcopacks.co.uk/",
@@ -50,6 +53,23 @@
     "url": "https://studio.newcopacks.co.uk/assets/icon-512.png",
     "width": 512,
     "height": 512
+   },
+   "sameAs": [
+    "https://www.facebook.com/1474290995761850",
+    "https://www.instagram.com/newcostudio.uk/",
+    "https://www.tiktok.com/@newco.studio",
+    "https://counterbookuk.etsy.com",
+    "https://payhip.com/NewCoPacks",
+    "https://www.fiverr.com/newcopacks",
+    "https://contra.com/NewCo_Studio",
+    "https://github.com/bully4486-maker"
+   ],
+   "description": "NewCo Studio is a UK web studio run by Keith Bullock. The work is done remotely, UK-wide and online only. A small-business website of up to 5 pages is £299 fixed, a one-page website is £99, and website fixes are from £19.",
+   "slogan": "Online websites for UK small businesses",
+   "disambiguatingDescription": "UK online web design studio run by Keith Bullock; not a biotech or venture studio.",
+   "alternateName": "NewCo Studio UK",
+   "founder": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
    }
   },
   {
@@ -60,10 +80,18 @@
    "description": "The 2026 to 2027 tax year runs from 6 April 2026 to 5 April 2027. Self Assessment dates for sole traders, including 31 January 2027. Not tax advice.",
    "inLanguage": "en-GB",
    "dateModified": "2026-12-06",
-   "isPartOf": { "@id": "https://studio.newcopacks.co.uk/#site" },
-   "about": { "@id": "https://studio.newcopacks.co.uk/#org" },
-   "breadcrumb": { "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#crumbs" },
-   "mainEntity": { "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#article" }
+   "isPartOf": {
+    "@id": "https://studio.newcopacks.co.uk/#site"
+   },
+   "about": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "breadcrumb": {
+    "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#crumbs"
+   },
+   "mainEntity": {
+    "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#article"
+   }
   },
   {
    "@type": "Article",
@@ -73,9 +101,15 @@
    "inLanguage": "en-GB",
    "datePublished": "2026-12-06",
    "dateModified": "2026-12-06",
-   "author": { "@id": "https://studio.newcopacks.co.uk/#org" },
-   "publisher": { "@id": "https://studio.newcopacks.co.uk/#org" },
-   "mainEntityOfPage": { "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#page" }
+   "author": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "publisher": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/#page"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -138,6 +172,34 @@
      }
     }
    ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://studio.newcopacks.co.uk/#keith",
+   "name": "Keith Bullock"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://studio.newcopacks.co.uk/#packs",
+   "name": "NewCo Packs",
+   "url": "https://studio.newcopacks.co.uk/spreadsheets/",
+   "founder": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
+   },
+   "sameAs": [
+    "https://counterbookuk.etsy.com",
+    "https://payhip.com/NewCoPacks"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://studio.newcopacks.co.uk/#site",
+   "url": "https://studio.newcopacks.co.uk/",
+   "name": "NewCo Studio",
+   "inLanguage": "en-GB",
+   "publisher": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   }
   }
  ]
 }
@@ -282,7 +344,7 @@
 <div class="legal"><span>© 2026 NewCo Studio, run by Keith Bullock</span><span>Cookieless visit counts.</span></div>
 </div></footer>
 <a class="mcta" href="../quote/">Get a free quote</a>
-<script src="../assets/site.js?v=20261123b" defer></script>
+<script src="../assets/site.js?v=20261208a" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f9008b5b3f9452ca9b5c36a9543aa0c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

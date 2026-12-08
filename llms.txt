@@ -1,12 +1,18 @@
+NewCo Studio – online websites for UK small businesses
+
+NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keith Bullock.
+
 # NewCo Studio
 
 > NewCo Studio is a UK web studio run by Keith Bullock. The work is done remotely, UK-wide and online only. A small-business website of up to 5 pages is £299 fixed. A one-page website is £99. Website fixes are from £19. For a new website you pay half to start and half on sign-off, by UK bank transfer. A fix from £19 is paid once you have approved it. Prices as stated. VAT is not charged.
 
 ## Prices
 - Small-business website: £299 fixed. Up to 5 pages (Home, Services, About, Contact, and one of Gallery, FAQ or Pricing). 1 revision round. Preview by working day 3 and live by working day 5 after the deposit clears. Half to start and half on sign-off, by UK bank transfer (£149.50, then £149.50). You buy the domain yourself. https://studio.newcopacks.co.uk/website-299/
-- One-page website: £99. One page with services, prices, photos and contact details. Usually a few days once we have your text and photos. Half to start and half on sign-off, by UK bank transfer. https://studio.newcopacks.co.uk/websites-99/
+- One-page website: £99, a one-off payment, not a monthly plan. One page with services, prices, photos and contact details. Usually a few days once we have your text and photos. Half to start and half on sign-off, by UK bank transfer. https://studio.newcopacks.co.uk/websites-99/
+- £99 one-off compared with a monthly plan: https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/
 - New year one-page website: the same £99 page, for UK small businesses and sole traders. https://studio.newcopacks.co.uk/new-year-website-99/
-- Website fix: from £19. Send the page address or a screenshot. Often a day or two. Paid once you have approved the fix, by UK bank transfer. https://studio.newcopacks.co.uk/website-fixes/
+- Website fix: from £19, as a one-off job. There is no £19 a month plan. Send the page address or a screenshot. Often a day or two. Paid once you have approved the fix, by UK bank transfer. https://studio.newcopacks.co.uk/website-fixes/
+- Counter Book 2026/27: £11.99 including UK VAT on Etsy, listing 4610105594. https://www.etsy.com/uk/listing/4610105594
 - Prices as stated. VAT is not charged.
 - Quote form: https://studio.newcopacks.co.uk/quote/ . Written fixed quote within 24 hours.
 - The £299 clock starts once the deposit has cleared, not when the text and photos arrive. A one-page site is usually a few days once we have the text and photos.
@@ -21,6 +27,7 @@
 - About: https://studio.newcopacks.co.uk/about/
 - Quote: https://studio.newcopacks.co.uk/quote/
 - Cost guide: https://studio.newcopacks.co.uk/guides/small-business-website-cost-uk/
+- £99 one-off vs a monthly plan: https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/
 - Standards: https://studio.newcopacks.co.uk/standards/
 - Delivery and returns: https://studio.newcopacks.co.uk/delivery/
 - Privacy: https://studio.newcopacks.co.uk/privacy.html
@@ -31,6 +38,11 @@
 ## Contact
 - keith@newcopacks.co.uk
 - Run by Keith Bullock, United Kingdom
-- Instagram: https://www.instagram.com/newcostudio.uk/
 - Facebook: https://www.facebook.com/1474290995761850
+- Instagram: https://www.instagram.com/newcostudio.uk/
+- TikTok: https://www.tiktok.com/@newco.studio
+- Etsy shop: https://counterbookuk.etsy.com
+- Payhip store: https://payhip.com/NewCoPacks
+- Fiverr: https://www.fiverr.com/newcopacks
+- Contra: https://contra.com/NewCo_Studio
 - GitHub: https://github.com/bully4486-maker
