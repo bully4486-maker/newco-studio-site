@@ -49,7 +49,11 @@ if(!heroCta){var found=document.querySelectorAll('main .btn-cta');heroCta=found.
 if(!heroCta)return;
 var chat=document.getElementById('chat');if(chat)chat.classList.add('wait');
 m.setAttribute('tabindex','-1');
-new IntersectionObserver(function(es){es.forEach(function(e){var past=!e.isIntersecting&&e.boundingClientRect.top<0;m.classList.toggle('is-on',past);if(past)m.removeAttribute('tabindex');else m.setAttribute('tabindex','-1');if(chat)chat.classList.toggle('is-on',past)})},{threshold:0}).observe(heroCta)})();
+var past=false,cardInView=false;
+function paint(){var on=past&&!cardInView;m.classList.toggle('is-on',on);if(on)m.removeAttribute('tabindex');else m.setAttribute('tabindex','-1');if(chat)chat.classList.toggle('is-on',on)}
+new IntersectionObserver(function(es){es.forEach(function(e){past=!e.isIntersecting&&e.boundingClientRect.top<0});paint()},{threshold:0}).observe(heroCta);
+var card=document.querySelector('.js-hide-sticky');
+if(card)new IntersectionObserver(function(es){es.forEach(function(e){cardInView=e.isIntersecting});paint()},{threshold:0}).observe(card)})();
 (function(){
 var guides={
 'Small-business website':'£299 fixed for up to 5 pages: Home, Services, About, Contact, and one of Gallery, FAQ or Pricing. One revision round. Preview by working day 3 and live by working day 5 after the deposit clears. You pay half to start and half on sign-off, by UK bank transfer (£149.50, then £149.50). Prices as stated. VAT is not charged. You own the files. You buy your own domain name. Hosting is on your own Cloudflare Pages or GitHub Pages account, or a zip of the files.',
