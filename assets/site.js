@@ -43,17 +43,22 @@ var paid=/^(cpc|ppc|paid|paid_social|paidsocial)$/.test(m)||/^fbad/.test(cl)||/f
 if(!paid)return'';return (c||s).slice(0,80).replace(/[^a-zA-Z0-9._-]/g,'')}
 function applyRedirect(f){var r=f.querySelector('input[name="redirect"]');if(!r)return;try{var u=new URL(r.value),p=paidSrc(f);if(p)u.searchParams.set('src',p);['utm_source','utm_campaign'].forEach(function(n){var v=val(f,n);if(v)u.searchParams.set(n,v)});r.value=u.toString()}catch(e){}}
 document.querySelectorAll('form.qform').forEach(function(f){applyRedirect(f);f.addEventListener('submit',function(){applyRedirect(f)})});
-var m=document.querySelector('.mcta');if(!m||!('IntersectionObserver' in window))return;
-var heroCta=document.querySelector('.hero-ctas .btn, .w99-hero .hero-ctas .btn, .hero .btn-cta, .w99-hero .btn-cta');
-if(!heroCta){var found=document.querySelectorAll('main .btn-cta');heroCta=found.length?found[0]:null}
-if(!heroCta)return;
+var m=document.querySelector('.mcta');if(!m)return;
 var chat=document.getElementById('chat');if(chat)chat.classList.add('wait');
 m.setAttribute('tabindex','-1');
-var past=false,cardInView=false;
-function paint(){var on=past&&!cardInView;m.classList.toggle('is-on',on);if(on)m.removeAttribute('tabindex');else m.setAttribute('tabindex','-1');if(chat)chat.classList.toggle('is-on',on)}
-new IntersectionObserver(function(es){es.forEach(function(e){past=!e.isIntersecting&&e.boundingClientRect.top<0});paint()},{threshold:0}).observe(heroCta);
-var card=document.querySelector('.js-hide-sticky');
-if(card)new IntersectionObserver(function(es){es.forEach(function(e){cardInView=e.isIntersecting});paint()},{threshold:0}).observe(card)})();
+var narrow=window.matchMedia('(max-width: 899px)');
+function show(on){m.classList.toggle('is-on',on);if(on)m.removeAttribute('tabindex');else m.setAttribute('tabindex','-1');if(chat)chat.classList.toggle('is-on',on)}
+if(!('IntersectionObserver' in window)){if(narrow.matches)show(true);return}
+var heroCta=document.querySelector('.hero-ctas .btn-cta, .offer-grid .btn-cta, .w99-hero .btn-cta, .hero .btn-cta');
+if(!heroCta){var found=document.querySelectorAll('main .btn-cta');heroCta=found.length?found[0]:null}
+if(!heroCta){if(narrow.matches)show(true);return}
+var past=false,heroInView=false,cardInView=false;
+function paint(){var on=narrow.matches?(!heroInView&&!cardInView):(past&&!cardInView);show(on)}
+new IntersectionObserver(function(es){es.forEach(function(e){heroInView=e.isIntersecting&&e.intersectionRatio>=0.6;past=!e.isIntersecting&&e.boundingClientRect.top<0});paint()},{threshold:[0,0.6]}).observe(heroCta);
+var hideSet=new Set();
+document.querySelectorAll('.js-hide-sticky, form.qform').forEach(function(el){
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)hideSet.add(el);else hideSet.delete(el);cardInView=hideSet.size>0});paint()},{threshold:0.15}).observe(el)});
+if(narrow.addEventListener)narrow.addEventListener('change',paint)})();
 (function(){
 var guides={
 'Small-business website':'£299 fixed for up to 5 pages: Home, Services, About, Contact, and one of Gallery, FAQ or Pricing. One revision round. Preview by working day 3 and live by working day 5 after the deposit clears. You pay half to start and half on sign-off, by UK bank transfer (£149.50, then £149.50). Prices as stated. VAT is not charged. You own the files. You buy your own domain name. Hosting is on your own Cloudflare Pages or GitHub Pages account, or a zip of the files.',
