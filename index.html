@@ -190,8 +190,59 @@
  ]
 }
 </script>
+<style>
+body.home .hero .wrap{padding-top:52px;padding-bottom:56px;gap:40px;align-items:center}
+body.home .hero .wrap>*{min-width:0}
+body.home .hero h1{font-size:clamp(2.05rem,3.5vw,3.15rem);max-width:14em;margin-bottom:.35em}
+body.home .hero .lead{font-size:1.08rem;line-height:1.45;max-width:36em;margin:0}
+body.home .hero-ctas{align-items:center;margin:22px 0 0}
+body.home .hero-more{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+body.home .hero-more:hover{color:var(--mint)}
+.hero-shot{display:block;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.5);text-decoration:none}
+.hero-shot:hover{color:var(--ink)}
+.hero-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.hero-shot-cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;font:600 .95rem/1.3 Jakarta,sans-serif;color:var(--deep)}
+.hero-shot .pill{background:#E6F0ED;color:var(--deep);border-radius:999px;padding:4px 10px;font:600 .72rem/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.offer-band{background:var(--sand);border-bottom:1px solid var(--line);padding:28px 0 32px}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.offer{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px 18px}
+.offer h2{font-size:1.2rem;line-height:1.2;margin:0 0 8px}
+.offer p{color:var(--muted);font-size:.95rem;line-height:1.45;margin:0 0 14px}
+.offer .offer-price{font:800 1.7rem/1.1 Jakarta,sans-serif;color:var(--deep);letter-spacing:-.02em;margin:0 0 6px}
+.offer .offer-kicker{font-size:.9rem;font-weight:600;color:var(--teal);margin:0 0 10px}
+.offer-go{margin-top:auto;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.offer-go:after{content:" →"}
+.offer-terms{margin:16px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:.95rem;line-height:1.5}
+body.home #quote .sec-head,body.home #faq .sec-head,body.home #sheets .sec-head{margin-bottom:28px}
+.home-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-steps li{min-width:0}
+.home-steps h3{font-size:1.15rem;margin:0 0 .4em}
+.how-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin:28px 0 0}
+.how-link{font-weight:600}
+.sheet-call{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:28px;align-items:start;background:var(--sand);border:1px solid var(--line);border-radius:20px;padding:32px 36px}
+.sheet-call h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.sheet-call p{max-width:40em}
+.sheet-vat{font-size:.92rem;color:var(--muted)}
+.sheet-side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.sheet-side p{margin:0;color:var(--muted);font-size:.95rem}
+.sheet-side p+p{margin-top:8px}
+.sheet-side a{font-weight:700}
+.guide-links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.guide-links a{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.guide-links a:after{content:" →"}
+@media (max-width:900px){
+body.home .hero .wrap{padding-top:40px;padding-bottom:48px;gap:28px}
+.hero-shot{max-width:520px}
+.offer-grid,.home-steps,.sheet-call{grid-template-columns:1fr}
+.sheet-call{padding:22px 18px}
+}
+@media (max-width:560px){
+body.home .hero-ctas{flex-direction:column;align-items:stretch}
+body.home .hero-more{text-align:center;padding:2px 0 4px}
+}
+</style>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="./" aria-label="NewCo Studio home"><img src="assets/mark.png" width="34" height="34" alt=""><span>NewCo <b>Studio</b></span></a>
@@ -204,6 +255,7 @@
 <a href="about/">About</a>
 <a href="pricing/">Pricing</a>
 <a href="faq/">FAQ</a>
+<a href="spreadsheets/">Spreadsheets</a>
 <a class="btn btn-cta" href="quote/">Get a free quote</a>
 </nav>
 </div></header>
@@ -211,37 +263,45 @@
 <section class="hero" aria-labelledby="h1"><div class="wrap">
 <div>
 <span class="eyebrow">UK web studio · online only</span>
-<p class="tagline">NewCo Studio – online websites for UK small businesses</p>
-<h1 id="h1">A one-page website for £99, and fixes from £19</h1>
-<p class="lead">NewCo Studio works remotely and online only for UK small businesses. A one-page website is £99. Website fixes are from £19. You get a written quote first, then pay half to start and half on sign-off for a new website, by UK bank transfer. A multi-page site of up to 5 pages is £299 fixed, with 1 revision round, live by working day 5 after the deposit clears.</p>
-<p class="taxline">Prices as stated. VAT is not charged.</p>
-<p class="season"><a href="new-year-website-99/">New year, new website — £99 one-page site</a></p>
+<h1 id="h1">Fixed-price websites for UK small businesses</h1>
+<p class="lead">One-page sites for £99, up to 5 pages for £299 fixed, or fixes from £19. Written quote within 24 hours.</p>
 <div class="hero-ctas">
-<a class="btn btn-cta" href="websites-99/">One-page website, £99</a>
-<a class="btn btn-ghost" href="website-fixes/">Website fix from £19</a>
-<a class="btn btn-ghost" href="quote/">Get a free quote</a>
+<a class="btn btn-cta" href="quote/">Get a free quote</a>
+<a class="hero-more" href="#work">See live examples</a>
 </div>
-<ul class="ticks"><li>One-page website £99</li><li>Website fixes from £19</li><li>£299 fixed, up to 5 pages</li><li>Half to start and half on sign-off</li></ul>
 </div>
-<div class="quote-card" role="region" aria-label="Example of the £99 one-page quote">
-<div class="qc-top"><span>Example quote</span><span class="pill">£99</span></div>
-<div class="qc-row"><span>One page, mobile-first</span><span>Included</span></div>
-<div class="qc-row"><span>Services, prices, photos, contact</span><span>Included</span></div>
-<div class="qc-row"><span>Basic SEO, favicon, share image</span><span>Included</span></div>
-<div class="qc-row"><span>Revisions named in the quote</span><span>Included</span></div>
-<div class="qc-total"><span>£99</span></div>
-<p class="qc-note">Illustration of the £99 one-page website. A multi-page site of up to 5 pages is £299 fixed. Website fixes are from £19.</p>
-</div>
+<a class="hero-shot" href="demos/hearth-and-crumb/">
+<img src="assets/hearth-and-crumb.webp" srcset="assets/hearth-and-crumb-480.webp 480w, assets/hearth-and-crumb.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), 440px" width="800" height="500" alt="Hearth and Crumb example site homepage with a latte art photo" decoding="async" fetchpriority="high">
+<span class="hero-shot-cap"><span class="pill">Example site</span> · Hearth &amp; Crumb</span>
+</a>
 </div></section>
-<div class="strip"><ul>
-<li><b>£99</b><a href="websites-99/">One-page website</a></li>
-<li><b>From £19</b><a href="website-fixes/">Website fixes</a></li>
-<li><b>£299 fixed</b><a href="website-299/">Up to 5 pages, in writing</a></li>
-<li><b>Online only</b>UK-wide, by email and the quote form</li>
-</ul></div>
+<section class="offer-band" aria-label="Website prices"><div class="wrap">
+<div class="offer-grid">
+<article class="offer">
+<h2>Website fixes</h2>
+<p class="offer-price">From £19</p>
+<p>Broken links, forms, mobile layout or text updates, priced in writing before work starts.</p>
+<a class="offer-go" href="website-fixes/">See website fixes</a>
+</article>
+<article class="offer">
+<h2>One-page website</h2>
+<p class="offer-price">£99</p>
+<p class="offer-kicker">One-off, not a monthly plan</p>
+<p>Mobile-first single page with your services, prices, photos and contact details, yours to keep.</p>
+<a class="offer-go" href="websites-99/">See £99 website</a>
+</article>
+<article class="offer">
+<h2>5-page website</h2>
+<p class="offer-price">£299 fixed</p>
+<p>Up to 5 pages, 1 revision round, previewed by working day 3 and live by working day 5 after deposit clears.</p>
+<a class="offer-go" href="website-299/">See £299 website</a>
+</article>
+</div>
+<p class="offer-terms">Online only, UK-wide. Written fixed quote within 24 hours. Website prices as stated; VAT is not charged. For a new website, pay half to start and half on sign-off by UK bank transfer.</p>
+</div></section>
 <section class="sec" id="work" aria-labelledby="work-h"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">Example site</span><h2 id="work-h">Example sites you can open</h2>
-<p class="lead">A short look at the standard. The full set, each marked example site, is on the <a href="work/">example sites</a> page.</p></div>
+<p class="lead">Each one is marked example site. The full set is on the <a href="work/">example sites</a> page.</p></div>
 <div class="work">
 <a class="card-w" href="demos/hearth-and-crumb/"><div class="shot"><img src="assets/hearth-and-crumb.webp" srcset="assets/hearth-and-crumb-480.webp 480w, assets/hearth-and-crumb.webp 800w" sizes="(max-width: 640px) calc(100vw - 48px), 360px" width="800" height="500" alt="Hearth and Crumb example site homepage with a latte art photo" loading="lazy" decoding="async"></div><div class="body"><span class="tag">Example site</span><h3>Hearth &amp; Crumb</h3><p>Example site. Café and bakery.</p><span class="go">Open example site</span></div></a>
 <a class="card-w" href="demos/paws-parlour/"><div class="shot"><img src="assets/paws-parlour.webp" srcset="assets/paws-parlour-480.webp 480w, assets/paws-parlour.webp 800w" sizes="(max-width: 640px) calc(100vw - 48px), 360px" width="800" height="500" alt="Paws Parlour example site homepage with a groomer and a white dog" loading="lazy" decoding="async"></div><div class="body"><span class="tag">Example site</span><h3>Paws Parlour</h3><p>Example site. Dog grooming.</p><span class="go">Open example site</span></div></a>
@@ -249,15 +309,39 @@
 </div>
 </div></section>
 <section class="sec sec-sand" id="quote" aria-labelledby="quote-h"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">Get a free quote</span><h2 id="quote-h">Tell us the job</h2>
-<p class="lead">The quote form has moved to its own page. You still get a written fixed quote within 24 hours. For a new website you pay half to start and half on sign-off, by UK bank transfer.</p>
-<p><a class="btn btn-cta" href="quote/">Get a free quote</a> <a class="btn btn-ghost" href="quote/?check=1">Send your site for a free check</a></p>
-</div></div></section>
+<div class="sec-head"><h2 id="quote-h">How it works</h2></div>
+<ol class="steps home-steps">
+<li><h3>Send a short brief</h3><p>Tell us the job on the quote page.</p></li>
+<li><h3>Fixed written quote in 24 hours</h3><p>Scope, price and a date, in writing, before any work starts.</p></li>
+<li><h3>Preview and go live</h3><p>You check the preview, then the site goes live.</p></li>
+</ol>
+<p class="how-ctas"><a class="btn btn-cta" href="quote/">Get a free quote</a><a class="how-link" href="quote/?check=1">Send your site for a free check</a></p>
+</div></section>
+<section class="sec" id="sheets" aria-labelledby="sheets-h"><div class="wrap">
+<div class="sheet-call">
+<div>
+<span class="eyebrow">Spreadsheets</span>
+<h2 id="sheets-h">UK sole trader &amp; business spreadsheets</h2>
+<p>Excel and Google Sheets templates for the 2026/27 UK tax year. Instant downloads, sold separately from website services via our Etsy shop.</p>
+<p><a href="spreadsheets/">The Counter Book</a> is £11.99 on Etsy, UK VAT included. Etsy seller, maker and landlord trackers are sold separately.</p>
+<p class="sheet-vat">Etsy prices include UK VAT. VAT is not charged on website services.</p>
+<p><a class="btn btn-cta" href="spreadsheets/">Browse UK spreadsheets</a></p>
+</div>
+<div class="sheet-side">
+<p><a href="guides/mtd-quarterly-checklist/">Free MTD quarterly checklist</a></p>
+<p>A short checklist to run through before each quarterly update. General information, not tax advice.</p>
+</div>
+</div>
+</div></section>
 <section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">FAQ</span><h2 id="faq-h">Questions, on their own page</h2>
-<p class="lead">Prices, timing, VAT, the domain and payment are answered in full on the FAQ. A £299 fixed website is previewed by working day 3 and live by working day 5 after the deposit clears.</p>
-<p><a class="btn btn-ghost" href="faq/">Read the FAQ</a> <a class="btn btn-ghost" href="guides/small-business-website-cost-uk/">What a small business website costs</a> <a class="btn btn-ghost" href="99-website-one-off-vs-monthly/">£99 one-off, not a monthly plan</a></p>
-</div></div></section>
+<div class="sec-head"><span class="eyebrow">Guides &amp; FAQ</span><h2 id="faq-h">Common questions</h2>
+<p class="lead">Prices, timing, VAT and payment.</p></div>
+<ul class="guide-links">
+<li><a href="faq/">Read the FAQ</a></li>
+<li><a href="guides/small-business-website-cost-uk/">What a small business website costs</a></li>
+<li><a href="99-website-one-off-vs-monthly/">£99 one-off, not a monthly plan</a></li>
+</ul>
+</div></section>
 <section class="sec" style="padding-top:0" aria-labelledby="cta-h"><div class="wrap">
 <div class="final"><div><h2 id="cta-h">Get a fixed price in writing</h2><p>Send a short brief. You will get the scope, the price and a date within 24 hours, before any work starts.</p></div>
 <div class="final-ctas"><a class="btn btn-cta" href="quote/">Get a free quote</a><a class="btn btn-ghost on-dark" href="mailto:keith@newcopacks.co.uk">Email keith@newcopacks.co.uk</a></div></div>
