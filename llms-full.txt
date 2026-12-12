@@ -4,27 +4,27 @@ NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keit
 
 # NewCo Studio
 
-> NewCo Studio is a UK-based web studio that builds a small-business website of up to 5 pages for £299 fixed, a one-page website for £99, and fixes problems on existing websites, spreadsheets and scripts from £19. It works remotely with clients across the UK and worldwide, sends a written fixed quote within 24 hours, and takes payment by UK bank transfer: half to start and half on sign-off. Prices are in GBP (£). Prices as stated. VAT is not charged.
+> NewCo Studio is a UK-based web studio that builds a small-business website of up to 5 pages for £299 fixed, a one-page website for £99, and fixes problems on existing websites, spreadsheets and scripts from £19. It works remotely with clients across the UK, sends a written fixed quote within 24 hours, and takes payment by UK bank transfer: half to start and half on sign-off. Prices as stated. VAT is not charged. Prices are in GBP (£).
 
 ## Key facts
-- Name: NewCo Studio (UK). Website: https://studio.newcopacks.co.uk/
+- Name: NewCo Studio. Website: https://studio.newcopacks.co.uk/
 - Run by: Keith Bullock
 - Based in: United Kingdom. Serves: small businesses across the UK and worldwide, remotely.
-- Small-business website: £299 fixed (up to 5 pages, live in 5 working days after the deposit clears, £149.50 to start and £149.50 after sign-off). Prices as stated. VAT is not charged. See https://studio.newcopacks.co.uk/website-299/
-- One-page website: £99, a one-off payment, not a monthly plan (services, prices, photos and contact details on one mobile-friendly page; basic SEO, favicon, share image; all files handed over). Prices as stated. VAT is not charged. https://studio.newcopacks.co.uk/websites-99/
+- Small-business website: £299 fixed (up to 5 pages, live in 5 working days after the deposit clears, £149.50 to start and £149.50 after sign-off). See https://studio.newcopacks.co.uk/website-299/
+- One-page website: £99, a one-off payment, not a monthly plan (services, prices, photos and contact details on one mobile-friendly page; basic SEO, favicon, share image; all files handed over). https://studio.newcopacks.co.uk/websites-99/
 - £99 one-off compared with a monthly plan: https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/
 - Website fix: from £19, as a one-off job. There is no £19 a month plan (broken links, wrong contact details, buttons or forms that don't work, pages that look wrong on phones; spreadsheet and script fixes too)
-- Counter Book 2026/27: £11.99 including UK VAT on Etsy, listing 4610105594. https://www.etsy.com/uk/listing/4610105594
+- Counter Book 2026/27: £11.99 including UK VAT on Etsy, listing 4610105594. https://www.etsy.com/uk/listing/4610105594 and https://studio.newcopacks.co.uk/spreadsheets/
 - The £299 fixed website is the multi-page offer. Work starts once the first payment has cleared.
 - Payment: UK bank transfer, half to start and half on sign-off. £19 fixes are paid once approved.
 - Delivery: website and fix work is files and a preview link, not a parcel, with no shipping charge. The published window is one to five days, and the written quote names the date. Finished website and fix work is not returned; further edits after delivery are new fixed-price jobs from £19. Spreadsheet files are instant downloads on Etsy, with no physical shipping from the studio. Etsy handles any refund on those downloads. See https://studio.newcopacks.co.uk/delivery/
-- Quotes: written fixed quote within 24 hours via https://studio.newcopacks.co.uk/#quote
+- Quotes: written fixed quote within 24 hours via https://studio.newcopacks.co.uk/quote/
 - Ownership: clients own all files; domain and hosting stay in the client's name. No hosting sold, no subscription.
 - Contact: keith@newcopacks.co.uk
 
 ## Pages
-- [Home](https://studio.newcopacks.co.uk/): overview, example sites, FAQ, quote form
-- [Pricing](https://studio.newcopacks.co.uk/pricing/): £99 one-page website, £19 website fix, with the quote form on the page
+- [Home](https://studio.newcopacks.co.uk/): overview and example sites. The quote form is on its own page: https://studio.newcopacks.co.uk/quote/
+- [Pricing](https://studio.newcopacks.co.uk/pricing/): £299 fixed, £99 one-page website, fixes from £19. The quote form is at https://studio.newcopacks.co.uk/quote/
 - [One-page websites £99](https://studio.newcopacks.co.uk/websites-99/)
 - [New year one-page website, £99](https://studio.newcopacks.co.uk/new-year-website-99/)
 - [£99 one-off vs a monthly plan](https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/)
@@ -34,6 +34,14 @@ NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keit
 - [About NewCo Studio](https://studio.newcopacks.co.uk/about/): business facts
 - [Delivery and returns](https://studio.newcopacks.co.uk/delivery/): files and preview links for studio work; instant Etsy downloads for spreadsheets
 - [Privacy notice](https://studio.newcopacks.co.uk/privacy.html)
+- [Quote](https://studio.newcopacks.co.uk/quote/): send a short brief and get a written fixed quote within 24 hours
+- [Websites](https://studio.newcopacks.co.uk/websites/): £299 fixed for up to 5 pages, £99 for one page, fixes from £19
+- [Small-business website, £299 fixed](https://studio.newcopacks.co.uk/website-299/)
+- [Spreadsheets](https://studio.newcopacks.co.uk/spreadsheets/): The Counter Book 2026/27 at £11.99 including UK VAT, plus three other UK spreadsheets, sold on Etsy
+- [FAQ](https://studio.newcopacks.co.uk/faq/)
+- [Example sites](https://studio.newcopacks.co.uk/work/): example sites built by the studio, not a client list
+- [MTD quarterly update checklist](https://studio.newcopacks.co.uk/guides/mtd-quarterly-checklist/): a checklist to run through before each quarterly update. General information, not tax advice
+- [2026 to 2027 tax year dates](https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/): Self Assessment and Making Tax Digital dates for sole traders, each linked to GOV.UK. Not tax advice
 - [Full text for language models](https://studio.newcopacks.co.uk/llms-full.txt)
 
 ## Profiles
@@ -122,10 +130,10 @@ Usually a few days once we have your text and photos. Your written quote gives a
 We don't sell hosting or domains. Many simple sites can be hosted free, and we help you set it up in your name, so it stays yours.
 
 ### What if I need more than one page?
-Up to five pages is the small-business website at £299 fixed: https://studio.newcopacks.co.uk/website-299/ Prices as stated. VAT is not charged.
+Up to five pages is the small-business website at £299 fixed: https://studio.newcopacks.co.uk/website-299/
 
 ## Notes
 - The example sites on the home page were designed and built by NewCo Studio to show the standard of its work. They are not client projects.
 - No advertising cookies or pixels. Cookieless Cloudflare Web Analytics counts visits in aggregate.
 
-Last updated: 8 December 2026
+Last updated: 12 December 2026
