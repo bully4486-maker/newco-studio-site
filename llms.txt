@@ -33,7 +33,8 @@ NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keit
 - Delivery and returns: https://studio.newcopacks.co.uk/delivery/
 - Privacy: https://studio.newcopacks.co.uk/privacy.html
 - Spreadsheets (separate Etsy shop, UK prices including UK VAT where Etsy charges it): https://studio.newcopacks.co.uk/spreadsheets/
-- 2026 to 2027 tax year dates (general information, not tax advice): https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/
+- Self Assessment 31 January 2027 and 2026 to 2027 tax year dates (general information, not tax advice): https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/
+- MTD readiness checker (free, runs in the browser, general information, not tax advice): https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/
 
 ## Contact
 - keith@newcopacks.co.uk

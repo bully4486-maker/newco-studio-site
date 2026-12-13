@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MTD readiness checker: start date &amp; quarterly dates | NewCo</title>
+<meta name="description" content="Free UK checker for Making Tax Digital for Income Tax. Answer 3 questions to see your start date, quarterly deadlines and a calendar file. Not tax advice.">
+<link rel="canonical" href="https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/">
+<meta name="theme-color" content="#00292D">
+<link rel="preload" href="../../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261212a">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewCo Studio">
+<meta property="og:title" content="MTD readiness checker: start date &amp; quarterly dates | NewCo">
+<meta property="og:description" content="Free UK checker for Making Tax Digital for Income Tax. Answer 3 questions to see your start date, quarterly deadlines and a calendar file. Not tax advice.">
+<meta property="og:url" content="https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/">
+<meta property="og:image" content="https://studio.newcopacks.co.uk/assets/og-mtd-checker.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MTD for Income Tax readiness checker: your start date and quarterly update deadlines">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text site summary">
+<style>
+.tool-top{padding:14px 0 56px}
+.tool-top h1{font-size:clamp(1.75rem,4.4vw,2.7rem);margin:0 0 .3em}
+.tool-top .lead{font-size:1.05rem;line-height:1.45;margin:0 0 18px;max-width:40em}
+.tool-top .eyebrow{margin-bottom:10px}
+.mtd-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;align-items:start}
+.mtd-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 50px -34px rgba(0,41,45,.4);position:sticky;top:84px}
+.mtd-form fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.mtd-form fieldset:last-of-type{margin-bottom:0}
+.mtd-form legend{display:flex;align-items:baseline;gap:8px;padding:0;margin:0 0 8px;font:700 1rem/1.3 Jakarta,Inter,sans-serif;color:var(--deep)}
+.mtd-form legend b{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);font:800 .78rem/1 Jakarta,sans-serif;color:var(--deep)}
+.mtd-hint{margin:-2px 0 8px;font-size:.86rem;line-height:1.4;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chip{position:relative;display:block;min-width:0}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:48px;height:100%;padding:8px 8px;border:1.5px solid #B9B2A4;border-radius:12px;background:#fff;color:var(--ink);font:600 .9rem/1.2 Inter,sans-serif;text-align:center;transition:background .15s,border-color .15s,color .15s}
+.chip input:hover+span{border-color:var(--teal)}
+.chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip input:focus-visible+span{outline:3px solid #02505A;outline-offset:2px}
+.mtd-out{min-width:0;scroll-margin-top:80px}
+.band-flash{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#E6F0ED;color:var(--deep);font-size:.9rem;line-height:1.35}
+.band-flash b{display:block;font:700 .98rem/1.3 Jakarta,Inter,sans-serif}
+.band-flash a{font-weight:600}
+.mtd-wait{border:1.5px dashed #C9C2B4;border-radius:20px;padding:22px;background:var(--sand)}
+.mtd-wait p{margin:0 0 .6em;color:var(--muted)}
+.mtd-wait p:last-child{margin:0}
+.mtd-wait strong{color:var(--deep)}
+.res{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(0,41,45,.4)}
+.res-top{background:var(--deep);color:#fff;padding:20px 22px}
+.res-k{margin:0 0 6px;font:600 .75rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.res-top h2{margin:0 0 6px;color:#fff;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.15}
+.res-sub{margin:0;color:#D5E4DF;font-size:.95rem}
+.res-next{display:grid;gap:2px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(156,196,184,.16);border:1px solid rgba(156,196,184,.35)}
+.res-next span{font-size:.82rem;color:#D5E4DF}
+.res-next strong{font:800 1.3rem/1.2 Jakarta,sans-serif;color:#fff}
+.res-body{padding:18px 22px 22px}
+.res-body h3{font-size:1.08rem;margin:20px 0 8px}
+.res-body p{margin:0 0 .8em}
+.res-disc{background:#E6F0ED;border-radius:12px;padding:10px 14px;color:var(--deep);font-weight:700}
+.ics-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 4px}
+.ics-row .btn{border:0;cursor:pointer}
+.ics-note{font-size:.85rem;color:var(--muted);margin:0}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.dl li:last-child{border-bottom:1px solid var(--line)}
+.dl time{font:700 1rem/1.3 Jakarta,Inter,sans-serif;color:var(--deep)}
+.dl .dl-t{font-weight:600;color:var(--ink);font-size:.95rem}
+.dl .dl-n{font-size:.88rem;color:var(--muted);line-height:1.45}
+.dl .tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font:600 .7rem/1.4 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.dl .tag-past{background:#F0ECE4;color:#5A5F63}
+.dl .tag-next{background:var(--mint);color:var(--deep)}
+.dl li.is-past time,.dl li.is-past .dl-t{color:#5A5F63}
+.src-list{margin:0;padding-left:1.2em;font-size:.9rem}
+.src-list li{margin:.3em 0}
+.src-list a{overflow-wrap:anywhere}
+.cb{margin:20px 0 0;background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cb h3{margin:0 0 6px}
+.cb .cb-price{margin:0 0 10px;font:800 1.35rem/1.15 Jakarta,sans-serif;color:var(--deep)}
+.cb .cb-price span{display:block;margin-top:2px;font:600 .88rem/1.3 Inter,sans-serif;color:var(--muted)}
+.cb .btn{margin:2px 0 10px}
+.cb-links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cb-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.cb-links a:after{content:"\00a0→"}
+.glance{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 1em}
+.glance th,.glance td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.glance thead th{font-family:Jakarta,Inter,sans-serif;color:var(--deep);border-bottom:2px solid var(--line)}
+.copy .qdates{list-style:none;padding:0}
+.qdates li{padding:8px 0;border-top:1px solid var(--line);margin:0}
+.qdates li:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:900px){
+.mtd-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.band-flash:not([hidden]){display:block}
+.mtd-form{position:static;padding:16px}
+}
+@media (max-width:560px){
+.tool-top{padding-top:8px}
+.tool-top h1{font-size:1.65rem}
+.tool-top .crumbs{margin-bottom:6px}
+.mtd-form legend{margin-bottom:6px}
+.tool-top .lead{font-size:.98rem;margin-bottom:12px}
+.mtd-form fieldset{margin-bottom:14px}
+.chip span{font-size:.84rem;padding:6px 4px}
+.res-top,.res-body{padding-left:16px;padding-right:16px}
+.chips.c3t{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips.c3t .chip:last-child{grid-column:1/-1}
+.ics-row .btn{width:100%;justify-content:center}
+.glance th,.glance td{padding-right:8px;font-size:.88rem}
+}
+@media print{
+.hdr,.skip,.menu-btn,.mtd-form,.ics-row,.cb{display:none !important}
+.mtd-grid{display:block}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
+   "@id": "https://studio.newcopacks.co.uk/#org",
+   "name": "NewCo Studio",
+   "url": "https://studio.newcopacks.co.uk/",
+   "email": "keith@newcopacks.co.uk",
+   "description": "NewCo Studio is a UK web studio run by Keith Bullock. The work is done remotely, UK-wide and online only. A small-business website of up to 5 pages is £299 fixed, a one-page website is £99, and website fixes are from £19.",
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://studio.newcopacks.co.uk/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.facebook.com/1474290995761850",
+    "https://www.instagram.com/newcostudio.uk/",
+    "https://www.tiktok.com/@newco.studio",
+    "https://counterbookuk.etsy.com",
+    "https://payhip.com/NewCoPacks",
+    "https://www.fiverr.com/newcopacks",
+    "https://contra.com/NewCo_Studio",
+    "https://github.com/bully4486-maker"
+   ],
+   "slogan": "Online websites for UK small businesses",
+   "disambiguatingDescription": "UK online web design studio run by Keith Bullock; not a biotech or venture studio.",
+   "founder": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#page",
+   "url": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/",
+   "name": "MTD readiness checker: start date & quarterly dates | NewCo",
+   "description": "Free UK checker for Making Tax Digital for Income Tax. Answer 3 questions to see your start date, quarterly deadlines and a calendar file. Not tax advice.",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "isPartOf": {
+    "@id": "https://studio.newcopacks.co.uk/#site"
+   },
+   "about": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "breadcrumb": {
+    "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#crumbs"
+   },
+   "mainEntity": {
+    "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#app"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#app",
+   "name": "UK MTD for Income Tax readiness and quarterly dates checker",
+   "url": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/",
+   "description": "Answer three questions to see when Making Tax Digital for Income Tax applies to you, your quarterly update deadlines and the 31 January 2027 Self Assessment deadline, with a calendar file to download. General information, not tax advice.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en-GB",
+   "isAccessibleForFree": true,
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   },
+   "author": {
+    "@id": "https://studio.newcopacks.co.uk/#keith"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#crumbs",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://studio.newcopacks.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MTD readiness checker",
+     "item": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When does Making Tax Digital for Income Tax start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From 6 April 2026 if your qualifying income for the 2024 to 2025 tax year was over £50,000, and from 6 April 2027 if your qualifying income for the 2025 to 2026 tax year is over £30,000. HMRC's roadmap schedules a start from 6 April 2028 for qualifying income over £20,000 in the 2026 to 2027 tax year, subject to legislation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What counts as qualifying income?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Qualifying income is your total gross income from self-employment and UK property, before expenses. If you are both a sole trader and a landlord, the two are added together."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When are the 2026 to 2027 quarterly updates due?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "7 August 2026, 7 November 2026, 7 February 2027 and 7 May 2027. The tax return for 2026 to 2027 is then due, with any tax owed, by 31 January 2028."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this checker store my answers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The checker runs in your browser. It sets no cookies, sends nothing to a server and does not ask for your email address. The calendar file is created on your device."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://studio.newcopacks.co.uk/#keith",
+   "name": "Keith Bullock"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://studio.newcopacks.co.uk/#site",
+   "url": "https://studio.newcopacks.co.uk/",
+   "name": "NewCo Studio",
+   "inLanguage": "en-GB",
+   "publisher": {
+    "@id": "https://studio.newcopacks.co.uk/#org"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="../../" aria-label="NewCo Studio home"><img src="../../assets/mark.png" width="34" height="34" alt=""><span>NewCo <b>Studio</b></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="../../">Home</a>
+<a href="../../websites/">Websites</a>
+<a href="../../websites-99/">£99 website</a>
+<a href="../../work/">Work</a>
+<a href="../../about/">About</a>
+<a href="../../pricing/">Pricing</a>
+<a href="../../faq/">FAQ</a>
+<a href="../../spreadsheets/">Spreadsheets</a>
+<a class="btn btn-cta" href="../../quote/">Get a free quote</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="tool-top" aria-labelledby="h1"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › MTD readiness checker</nav>
+<span class="eyebrow">Free · no sign-up</span>
+<h1 id="h1">MTD for Income Tax readiness checker</h1>
+<p class="lead">Three answers show when Making Tax Digital for Income Tax starts for you, your quarterly deadlines and the 31 January 2027 Self Assessment deadline.</p>
+<div class="mtd-grid">
+<form class="mtd-form" id="mtd-form" aria-label="MTD readiness questions" novalidate>
+<fieldset>
+<legend><b aria-hidden="true">1</b>Your income type</legend>
+<div class="chips">
+<label class="chip"><input type="radio" name="type" value="sole"><span>Sole trader</span></label>
+<label class="chip"><input type="radio" name="type" value="landlord"><span>UK landlord</span></label>
+<label class="chip"><input type="radio" name="type" value="both"><span>Both</span></label>
+</div>
+</fieldset>
+<fieldset aria-describedby="inc-hint">
+<legend><b aria-hidden="true">2</b>Qualifying gross income</legend>
+<p class="mtd-hint" id="inc-hint">Self-employment plus UK property income, before expenses. £50,000 exactly is in the lower band.</p>
+<div class="chips c2">
+<label class="chip"><input type="radio" name="band" value="over50"><span>Over £50,000</span></label>
+<label class="chip"><input type="radio" name="band" value="30to50"><span>£30,000 to £50,000</span></label>
+<label class="chip"><input type="radio" name="band" value="20to30"><span>£20,000 to £30,000</span></label>
+<label class="chip"><input type="radio" name="band" value="under20"><span>Under £20,000</span></label>
+</div>
+<p class="band-flash" id="band-flash" aria-hidden="true" hidden></p>
+</fieldset>
+<fieldset>
+<legend><b aria-hidden="true">3</b>How you track it now</legend>
+<div class="chips c3t">
+<label class="chip"><input type="radio" name="track" value="paper"><span>Paper / notes</span></label>
+<label class="chip"><input type="radio" name="track" value="sheet"><span>Spreadsheet</span></label>
+<label class="chip"><input type="radio" name="track" value="software"><span>Accounting software</span></label>
+</div>
+</fieldset>
+</form>
+<div class="mtd-out" id="mtd-out" aria-live="polite">
+<div class="mtd-wait" id="mtd-wait">
+<p><strong>Pick your income band to see your result.</strong> It updates as you choose, with nothing to submit. General information, not tax advice.</p>
+<p>Whatever your band, the Self Assessment online return and payment for 2025 to 2026 is due by <strong>11:59pm on 31 January 2027</strong>.</p>
+<noscript><p>This checker needs JavaScript. The thresholds and dates are listed below.</p></noscript>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="sec sec-sand" style="padding:64px 0" aria-labelledby="glance-h"><div class="wrap copy">
+<h2 id="glance-h">MTD for Income Tax dates at a glance</h2>
+<p>Qualifying income is your total gross income from self-employment and UK property, before expenses, taken from the tax return for an earlier year. Source: <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" rel="noopener">Find out if and when you need to use Making Tax Digital for Income Tax</a> (GOV.UK).</p>
+<table class="glance">
+<thead><tr><th scope="col">Qualifying income</th><th scope="col">Tax year tested</th><th scope="col">MTD for Income Tax from</th></tr></thead>
+<tbody>
+<tr><td>Over £50,000</td><td>2024 to 2025</td><td>6 April 2026 (2026/27, live now)</td></tr>
+<tr><td>Over £30,000</td><td>2025 to 2026</td><td>6 April 2027 (2027/28)</td></tr>
+<tr><td>Over £20,000</td><td>2026 to 2027</td><td>6 April 2028, per HMRC's roadmap, subject to legislation</td></tr>
+<tr><td>£20,000 or less</td><td>–</td><td>Not currently mandated; standard Self Assessment applies</td></tr>
+</tbody>
+</table>
+<h3>2026/27 quarterly update deadlines</h3>
+<ul class="qdates">
+<li>7 August 2026: quarter to 5 July 2026</li>
+<li>7 November 2026: quarter to 5 October 2026</li>
+<li>7 February 2027: quarter to 5 January 2027</li>
+<li>7 May 2027: quarter to 5 April 2027</li>
+<li>31 January 2028: tax return (final declaration) and payment for 2026/27</li>
+</ul>
+<h3>2027/28 quarterly update deadlines</h3>
+<ul class="qdates">
+<li>7 August 2027: quarter to 5 July 2027</li>
+<li>7 November 2027: quarter to 5 October 2027</li>
+<li>7 February 2028: quarter to 5 January 2028</li>
+<li>7 May 2028: quarter to 5 April 2028</li>
+<li>31 January 2029: tax return (final declaration) and payment for 2027/28</li>
+</ul>
+<p>The deadlines are the same if you use calendar update periods (1 April to 31 March). Sources: <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates" rel="noopener">Send quarterly updates</a> and <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-income-tax-for-the-first-time" rel="noopener">Using Making Tax Digital for Income Tax for the first time</a> (GOV.UK). The 31 January 2027 Self Assessment deadline is on <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" rel="noopener">Self Assessment tax returns: deadlines</a>. All Self Assessment dates for the year are on the <a href="../../uk-tax-year-2026-27-key-dates/">2026/27 tax dates page</a>.</p>
+
+<h2>Questions</h2>
+<h3>When does Making Tax Digital for Income Tax start?</h3>
+<p>From 6 April 2026 if your qualifying income for the 2024 to 2025 tax year was over £50,000, and from 6 April 2027 if your qualifying income for the 2025 to 2026 tax year is over £30,000. HMRC's roadmap schedules a start from 6 April 2028 for qualifying income over £20,000 in the 2026 to 2027 tax year, subject to legislation.</p>
+<h3>What counts as qualifying income?</h3>
+<p>Qualifying income is your total gross income from self-employment and UK property, before expenses. If you are both a sole trader and a landlord, the two are added together.</p>
+<h3>When are the 2026 to 2027 quarterly updates due?</h3>
+<p>7 August 2026, 7 November 2026, 7 February 2027 and 7 May 2027. The tax return for 2026 to 2027 is then due, with any tax owed, by 31 January 2028.</p>
+<h3>Does this checker store my answers?</h3>
+<p>No. The checker runs in your browser. It sets no cookies, sends nothing to a server and does not ask for your email address. The calendar file is created on your device.</p>
+<p class="frame-note">General information, not tax advice. It does not say what you personally must file or pay. Check your own position on GOV.UK, with HMRC or with an accountant. Last checked against GOV.UK: December 2026.</p>
+<p>Before each quarterly update, run through the <a href="../../guides/mtd-quarterly-checklist/">MTD quarterly update checklist</a>.</p>
+</div></section>
+
+<section class="sec" style="padding:64px 0" aria-labelledby="book-h"><div class="wrap">
+<div class="final"><div><h2 id="book-h">The Counter Book 2026/27</h2><p>A bookkeeping spreadsheet for UK sole traders. Income, expenses and mileage, totalled into the SA103 boxes, with quarterly totals for Making Tax Digital records. £11.99 including UK VAT, on Etsy.</p></div>
+<div class="final-ctas"><a class="btn btn-cta" href="https://www.etsy.com/uk/listing/4610105594" rel="noopener">View the Counter Book on Etsy</a><a class="btn btn-ghost on-dark" href="../../spreadsheets/">All UK spreadsheets</a></div></div>
+</div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div><a class="brand" href="../../" aria-label="NewCo Studio home"><img src="../../assets/mark.png" width="34" height="34" alt=""><span>NewCo <b>Studio</b></span></a>
+<p style="margin-top:14px;max-width:30em">Fixed-price websites for small businesses, and UK business spreadsheets sold on Etsy. Run by Keith Bullock. The work is done remotely, UK-wide and online only. <a href="mailto:keith@newcopacks.co.uk">keith@newcopacks.co.uk</a></p></div>
+<div><p class="ftr-label">Tax tools</p><ul>
+<li><a href="../../tools/mtd-readiness-checker/" aria-current="page">MTD readiness checker</a></li>
+<li><a href="../../guides/mtd-quarterly-checklist/">MTD quarterly checklist</a></li>
+<li><a href="../../uk-tax-year-2026-27-key-dates/">2026/27 tax dates</a></li>
+<li><a href="../../spreadsheets/">Spreadsheets</a></li>
+<li><a href="https://counterbookuk.etsy.com" rel="noopener">Etsy shop</a></li>
+</ul></div>
+<div><p class="ftr-label">Studio</p><ul>
+<li><a href="../../">Home</a></li>
+<li><a href="../../websites/">Websites</a></li>
+<li><a href="../../pricing/">Website prices</a></li>
+<li><a href="../../delivery/">Delivery and returns</a></li>
+<li><a href="../../privacy.html">Privacy</a></li>
+</ul></div>
+<div class="legal"><span>© 2026 NewCo Studio, run by Keith Bullock</span><span>This page sets no cookies and runs no analytics.</span></div>
+</div></footer>
+<script src="../../assets/site.js?v=20261213a" defer></script>
+<script>
+(function(){
+var form=document.getElementById('mtd-form'),out=document.getElementById('mtd-out');
+if(!form||!out)return;
+var GOV={
+find:'https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax',
+first:'https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-income-tax-for-the-first-time',
+quarterly:'https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates',
+penalties:'https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax',
+sa:'https://www.gov.uk/self-assessment-tax-returns/deadlines'
+};
+var ETSY='https://www.etsy.com/uk/listing/4610105594';
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var SA2526={d:'2027-01-31',id:'sa-2025-26',t:'Self Assessment: 2025/26 online return and payment',n:'Online tax return and any tax owed for 6 April 2025 to 5 April 2026, by 11:59pm. If payments on account apply, the first one for 2026/27 is due too.',src:GOV.sa};
+var SA2627={d:'2028-01-31',id:'sa-2026-27',t:'Self Assessment: 2026/27 tax return and payment',n:'Your 2026/27 return and any tax owed, filed through Self Assessment as now.',src:GOV.sa};
+function quarters(y){var y2=y+1,ty=y+'/'+String(y2).slice(2);return[
+{d:y+'-08-07',id:'mtd-q1-'+y,t:'MTD quarterly update 1 ('+ty+')',n:'Quarter 6 April to 5 July '+y+'.',src:GOV.quarterly},
+{d:y+'-11-07',id:'mtd-q2-'+y,t:'MTD quarterly update 2 ('+ty+')',n:'Quarter 6 July to 5 October '+y+'.',src:GOV.quarterly},
+{d:y2+'-02-07',id:'mtd-q3-'+y,t:'MTD quarterly update 3 ('+ty+')',n:'Quarter 6 October '+y+' to 5 January '+y2+'.',src:GOV.quarterly},
+{d:y2+'-05-07',id:'mtd-q4-'+y,t:'MTD quarterly update 4 ('+ty+')',n:'Quarter 6 January to 5 April '+y2+'.',src:GOV.quarterly},
+{d:(y2+1)+'-01-31',id:'mtd-final-'+y,t:'MTD final declaration ('+ty+')',n:'Tax return for '+ty+' in your software, and the tax bill paid, by 31 January '+(y2+1)+'.',src:GOV.first}]}
+var BANDS={
+over50:{k:'in',h:'MTD for Income Tax applies from 6 April 2026',sub:'2026/27 tax year · live now',
+body:'If qualifying income on your 2024/25 tax return was over £50,000, HMRC says you should have started using Making Tax Digital for Income Tax from 6 April 2026. You can still sign up if you have not. If it only went over £50,000 in 2025/26, your start is 6 April 2027 instead.',
+dates:[SA2526].concat(quarters(2026)),src:[['Find out if and when you need to use MTD for Income Tax',GOV.find],['Using MTD for Income Tax for the first time',GOV.first],['Send quarterly updates',GOV.quarterly],['Self Assessment deadlines',GOV.sa]]},
+'30to50':{k:'in',h:'MTD for Income Tax applies from 6 April 2027',sub:'2027/28 tax year',
+body:'HMRC tests your 2025/26 tax return, due by 31 January 2027. If your qualifying income on it is over £30,000, you need to use Making Tax Digital for Income Tax from 6 April 2027. Your 2026/27 return still goes through Self Assessment as now.',
+dates:[SA2526,SA2627].concat(quarters(2027)),src:[['Find out if and when you need to use MTD for Income Tax',GOV.find],['Send quarterly updates',GOV.quarterly],['Self Assessment deadlines',GOV.sa]]},
+'20to30':{k:'soon',h:'Scheduled from 6 April 2028',sub:'Per HMRC roadmap, subject to legislation',
+body:'HMRC\u2019s roadmap brings in qualifying income over £20,000 from 6 April 2028, tested on your 2026/27 tax return. That start is subject to legislation. There are no MTD quarterly updates for you in 2026/27 or 2027/28; keep filing Self Assessment as now.',
+dates:[SA2526,SA2627,{d:'2028-04-06',id:'mtd-start-2028',t:'MTD for Income Tax: scheduled start',n:'Scheduled start for qualifying income over £20,000, per HMRC roadmap, subject to legislation.',src:GOV.find}],src:[['Find out if and when you need to use MTD for Income Tax',GOV.find],['Self Assessment deadlines',GOV.sa]]},
+under20:{k:'out',h:'Not currently mandated under MTD for Income Tax',sub:'Standard Self Assessment applies',
+body:'Qualifying income of £20,000 or less is not in HMRC\u2019s current MTD for Income Tax timetable. Keep filing your Self Assessment return as now. Check again if your income grows.',
+dates:[SA2526,SA2627],src:[['Find out if and when you need to use MTD for Income Tax',GOV.find],['Self Assessment deadlines',GOV.sa]]}
+};
+var TYPE={
+sole:'Qualifying income here is your self-employment turnover before expenses.',
+landlord:'Qualifying income here is your UK property income before expenses. For jointly owned property, count your share.',
+both:'Add your self-employment turnover and UK property income together, before expenses. The total is what HMRC tests.'
+};
+var TRACK={
+paper:{in:'Paper and notes will not meet MTD for Income Tax. Move to digital records before your first quarter: software, or a spreadsheet sent through bridging software.',soon:'Paper still works for Self Assessment today. Moving to a spreadsheet now gives you a clean digital record before 2028.',out:'Paper still works for Self Assessment. A spreadsheet makes your totals quicker to check at return time.'},
+sheet:{in:'A spreadsheet can hold your digital records. It cannot send anything to HMRC by itself, so you would send quarterly updates through bridging software.',soon:'Keep going: a spreadsheet already gives you digital records for Self Assessment, ready for 2028.',out:'A spreadsheet is plenty for Self Assessment at this income level.'},
+software:{in:'Check your software can send MTD for Income Tax quarterly updates, and authorise it with HMRC before your first update.',soon:'Your software covers Self Assessment now. Nothing extra to do for MTD until 2028.',out:'Your software covers Self Assessment. Nothing extra to do for MTD at this income level.'}
+};
+function ymd(s){var p=s.split('-');return{y:+p[0],m:+p[1],d:+p[2]}}
+function fmt(s){var p=ymd(s);return p.d+' '+MONTHS[p.m-1]+' '+p.y}
+function today(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
+function daysTo(s){var p=ymd(s),n=new Date(),a=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),b=Date.UTC(p.y,p.m-1,p.d);return Math.round((b-a)/864e5)}
+function val(n){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:''}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plural(n){return n===1?'1 day':n+' days'}
+var current=null,done=false;
+function render(){
+var b=val('band'),t=val('type'),tr=val('track');
+if(!b)return;
+var B=BANDS[b],now=today(),up=[],past=[],all=B.dates.slice().sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});
+all.forEach(function(x){(x.d<now?past:up).push(x)});
+var next=up[0];
+current={band:b,dates:up};
+var h='<article class="res" aria-labelledby="res-h"><div class="res-top"><p class="res-k">Your result</p><h2 id="res-h">'+esc(B.h)+'</h2><p class="res-sub">'+esc(B.sub)+'</p>';
+if(next){var dn=daysTo(next.d);h+='<p class="res-next"><span>Your next deadline'+(dn>=0?', in '+plural(dn):'')+'</span><strong>'+fmt(next.d)+'</strong><span>'+esc(next.t)+'</span></p>'}
+h+='</div><div class="res-body"><p class="res-disc">General information, not tax advice.</p><p>'+esc(B.body)+(t?' '+esc(TYPE[t]):'')+' Source: <a href="'+GOV.find+'" rel="noopener">GOV.UK</a>.</p>';
+if(up.length)h+='<div class="ics-row"><button type="button" class="btn btn-cta" id="mtd-ics">Add '+(up.length===1?'this date':'these '+up.length+' dates')+' to my calendar (.ics)</button><p class="ics-note">All-day events, each with a reminder 7 days before. Made on your device.</p></div>';
+h+='<h3>Your deadlines</h3><ol class="dl">';
+all.forEach(function(x){var isPast=x.d<now,isNext=next&&x===next;h+='<li'+(isPast?' class="is-past"':'')+'><time datetime="'+x.d+'">'+fmt(x.d)+(isPast?'<span class="tag tag-past">Date passed</span>':'')+(isNext?'<span class="tag tag-next">Next</span>':'')+'</time><span class="dl-t">'+esc(x.t)+'</span><span class="dl-n">'+esc(x.n)+'</span></li>'});
+h+='</ol>';
+if(b==='over50'&&past.some(function(x){return x.id.indexOf('mtd-q')===0}))h+='<p class="dl-n" style="margin-top:10px">If you have not sent a passed update yet, send it now. HMRC says there are no penalty points for late quarterly updates in your first tax year if you have to use MTD from 6 April 2026 or 6 April 2027. You still need to send them before you can submit your tax return. Source: <a href="'+GOV.penalties+'" rel="noopener">GOV.UK penalties for MTD for Income Tax</a>.</p>';
+if(b==='over50'||b==='30to50')h+='<p class="dl-n" style="margin-top:10px">The quarterly deadlines are the same if you use calendar update periods (1 April to 31 March).</p>';
+h+='<h3>Your next step</h3><p>'+(tr?esc(TRACK[tr][B.k]):'Choose how you track your income now (question 3) for a next step that fits you.')+'</p>';
+h+='<div class="cb"><h3>The Counter Book 2026/27</h3><p>A bookkeeping spreadsheet for UK sole traders: income, expenses and mileage, totalled into the SA103 boxes, with quarterly totals for Making Tax Digital records. Excel and Google Sheets.</p><p class="cb-price">£11.99<span>including UK VAT, on Etsy</span></p><a class="btn btn-cta" href="'+ETSY+'" rel="noopener">View the Counter Book on Etsy</a><ul class="cb-links"><li><a href="../../spreadsheets/">'+(t==='landlord'||t==='both'?'See the UK Landlord Tracker and all spreadsheets':'See all UK spreadsheets')+'</a></li><li><a href="../../guides/mtd-quarterly-checklist/">MTD quarterly update checklist</a></li><li><a href="../../uk-tax-year-2026-27-key-dates/">All 2026/27 Self Assessment dates</a></li></ul></div>';
+h+='<h3>Sources</h3><ul class="src-list">';
+B.src.forEach(function(s){h+='<li><a href="'+s[1]+'" rel="noopener">'+esc(s[0])+'</a> (GOV.UK)</li>'});
+h+='</ul></div></article>';
+out.innerHTML=h;
+var fl=document.getElementById('band-flash');if(fl){fl.hidden=false;fl.innerHTML='<b>'+esc(B.h)+'</b>'+(next?'Next deadline: '+fmt(next.d)+'. ':'')+'<a href="#mtd-out">See your dates</a>'}
+var btn=document.getElementById('mtd-ics');if(btn)btn.addEventListener('click',download);
+if(!done&&b&&t&&tr){done=true;var r=out.getBoundingClientRect();if(r.top>window.innerHeight*0.55){out.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
+}
+function icsText(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(line){var enc=new TextEncoder(),outL=[],cur='',n=0,lim=75;
+for(var ch of line){var b=enc.encode(ch).length;if(n+b>lim){outL.push(cur);cur=' ';n=1;lim=75}cur+=ch;n+=b}
+outL.push(cur);return outL.join('\r\n')}
+function plain(d){return d.replace(/-/g,'')}
+function nextDay(s){var p=ymd(s),x=new Date(Date.UTC(p.y,p.m-1,p.d+1));return x.getUTCFullYear()+String(x.getUTCMonth()+1).padStart(2,'0')+String(x.getUTCDate()).padStart(2,'0')}
+function stamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function buildIcs(dates){
+var st=stamp(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NewCo Studio//MTD Readiness Checker//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsText('UK tax deadlines (MTD checker)')];
+dates.forEach(function(x){
+var desc=x.n+'\nGeneral information, not tax advice.\nSource: '+x.src+'\nChecker: https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/';
+L.push('BEGIN:VEVENT','UID:'+x.id+'@studio.newcopacks.co.uk','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+plain(x.d),'DTEND;VALUE=DATE:'+nextDay(x.d),'SUMMARY:'+icsText(x.t+' due'),'DESCRIPTION:'+icsText(desc),'URL:'+x.src,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText('In 7 days: '+x.t),'TRIGGER:-P7D','END:VALARM','END:VEVENT')});
+L.push('END:VCALENDAR');
+return L.map(fold).join('\r\n')+'\r\n'}
+function download(){
+if(!current||!current.dates.length)return;
+var blob=new Blob([buildIcs(current.dates)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download='uk-tax-deadlines-mtd-'+current.band+'.ics';document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(url)},1500)}
+form.addEventListener('change',render);
+render();
+})();
+</script>
+</body>
+</html>

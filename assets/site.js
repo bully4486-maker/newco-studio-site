@@ -52,9 +52,12 @@ if(!('IntersectionObserver' in window)){if(narrow.matches)show(true);return}
 var heroCta=document.querySelector('.hero-ctas .btn-cta, .offer-grid .btn-cta, .w99-hero .btn-cta, .hero .btn-cta');
 if(!heroCta){var found=document.querySelectorAll('main .btn-cta');heroCta=found.length?found[0]:null}
 if(!heroCta){if(narrow.matches)show(true);return}
-var past=false,heroInView=false,cardInView=false;
-function paint(){var on=narrow.matches?(!heroInView&&!cardInView):(past&&!cardInView);show(on)}
-new IntersectionObserver(function(es){es.forEach(function(e){heroInView=e.isIntersecting&&e.intersectionRatio>=0.6;past=!e.isIntersecting&&e.boundingClientRect.top<0});paint()},{threshold:[0,0.6]}).observe(heroCta);
+var past=false,heroInView=false,cardInView=false,btnUnder=false;
+function paint(){var on=narrow.matches?(!heroInView&&!cardInView&&!btnUnder):(past&&!cardInView);show(on)}
+new IntersectionObserver(function(es){es.forEach(function(e){heroInView=e.isIntersecting;past=!e.isIntersecting&&e.boundingClientRect.top<0});paint()},{threshold:0}).observe(heroCta);
+// The bar sits in the bottom ~72px; hide it while any in-page button is in the bottom 18% of the viewport.
+var underSet=new Set(),band=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)underSet.add(e.target);else underSet.delete(e.target)});btnUnder=underSet.size>0;paint()},{rootMargin:'-82% 0px 0px 0px',threshold:0});
+document.querySelectorAll('main .btn, main button').forEach(function(el){band.observe(el)});
 var hideSet=new Set();
 document.querySelectorAll('.js-hide-sticky, form.qform').forEach(function(el){
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)hideSet.add(el);else hideSet.delete(el);cardInView=hideSet.size>0});paint()},{threshold:0.15}).observe(el)});

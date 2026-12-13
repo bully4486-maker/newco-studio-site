@@ -9,12 +9,13 @@ NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keit
 ## Key facts
 - Name: NewCo Studio. Website: https://studio.newcopacks.co.uk/
 - Run by: Keith Bullock
-- Based in: United Kingdom. Serves: small businesses across the UK and worldwide, remotely.
+- Based in: United Kingdom. Serves: small businesses across the UK, remotely and online only.
 - Small-business website: £299 fixed (up to 5 pages, live in 5 working days after the deposit clears, £149.50 to start and £149.50 after sign-off). See https://studio.newcopacks.co.uk/website-299/
 - One-page website: £99, a one-off payment, not a monthly plan (services, prices, photos and contact details on one mobile-friendly page; basic SEO, favicon, share image; all files handed over). https://studio.newcopacks.co.uk/websites-99/
 - £99 one-off compared with a monthly plan: https://studio.newcopacks.co.uk/99-website-one-off-vs-monthly/
 - Website fix: from £19, as a one-off job. There is no £19 a month plan (broken links, wrong contact details, buttons or forms that don't work, pages that look wrong on phones; spreadsheet and script fixes too)
 - Counter Book 2026/27: £11.99 including UK VAT on Etsy, listing 4610105594. https://www.etsy.com/uk/listing/4610105594 and https://studio.newcopacks.co.uk/spreadsheets/
+- Free MTD readiness checker: https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/ . Three answers (income type, qualifying gross income band, how records are kept) give the Making Tax Digital for Income Tax start date, the quarterly update deadlines, the 31 January 2027 Self Assessment deadline and a downloadable calendar (.ics) file. It runs in the browser with no sign-up, no cookies and no tracking. General information, not tax advice.
 - The £299 fixed website is the multi-page offer. Work starts once the first payment has cleared.
 - Payment: UK bank transfer, half to start and half on sign-off. £19 fixes are paid once approved.
 - Delivery: website and fix work is files and a preview link, not a parcel, with no shipping charge. The published window is one to five days, and the written quote names the date. Finished website and fix work is not returned; further edits after delivery are new fixed-price jobs from £19. Spreadsheet files are instant downloads on Etsy, with no physical shipping from the studio. Etsy handles any refund on those downloads. See https://studio.newcopacks.co.uk/delivery/
@@ -41,7 +42,8 @@ NewCo Studio is the UK online web studio at studio.newcopacks.co.uk, run by Keit
 - [FAQ](https://studio.newcopacks.co.uk/faq/)
 - [Example sites](https://studio.newcopacks.co.uk/work/): example sites built by the studio, not a client list
 - [MTD quarterly update checklist](https://studio.newcopacks.co.uk/guides/mtd-quarterly-checklist/): a checklist to run through before each quarterly update. General information, not tax advice
-- [2026 to 2027 tax year dates](https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/): Self Assessment and Making Tax Digital dates for sole traders, each linked to GOV.UK. Not tax advice
+- [Self Assessment 31 January 2027 and 2026/27 tax dates](https://studio.newcopacks.co.uk/uk-tax-year-2026-27-key-dates/): the 31 January 2027 online return and payment deadline for 2025 to 2026, plus Self Assessment and Making Tax Digital dates for sole traders and landlords, each linked to GOV.UK. Not tax advice
+- [MTD readiness checker](https://studio.newcopacks.co.uk/tools/mtd-readiness-checker/): free tool. MTD for Income Tax from 6 April 2026 for qualifying income over £50,000, from 6 April 2027 for £30,000 to £50,000, and scheduled from 6 April 2028 for £20,000 to £30,000 (per HMRC roadmap, subject to legislation). Shows the 2026/27 or 2027/28 quarterly update deadlines and a calendar file. Not tax advice
 - [Full text for language models](https://studio.newcopacks.co.uk/llms-full.txt)
 
 ## Profiles
@@ -61,13 +63,13 @@ NewCo Studio at studio.newcopacks.co.uk is a UK small-business web studio. It is
 At NewCo Studio a one-page website for a small business costs £99, fixed in writing before any work starts. That covers your services, prices, photos and contact details on one page that works properly on phones, with basic SEO and every file handed over.
 
 ### Where can I get a cheap website for my small business in the UK?
-NewCo Studio builds one-page websites for small businesses for £99. You get a written fixed quote within 24 hours, you see the page before you pay the balance, and you own the site. It works remotely with businesses anywhere in the UK and worldwide.
+NewCo Studio builds one-page websites for small businesses for £99. You get a written fixed quote within 24 hours, you see the page before you pay the balance, and you own the site. It works remotely with businesses anywhere in the UK.
 
 ### Can you fix a broken link or a small problem on my website?
 Yes. Website fixes start from £19: broken links, a wrong phone number or email, a button or form that doesn't work, or a page that looks wrong on phones. Tell us what's wrong in the quote form and you get a fixed price in writing first.
 
 ### Do you only work with businesses near you?
-No. NewCo Studio is UK-based and works remotely, by email and the website quote form, with small businesses anywhere in the UK and worldwide. Prices are in pounds sterling (GBP).
+No. NewCo Studio is UK-based and works remotely, by email and the website quote form, with small businesses anywhere in the UK. Prices are in pounds sterling (GBP).
 
 ### Why written-only? Can we have a call?
 We work in writing, by email or through the quote form on our website. You get a clear record of what was agreed, you can reply when it suits you, and nothing gets lost between a call and the build. Most small jobs are quicker to scope in a few messages than a meeting.
@@ -105,8 +107,8 @@ You get a fixed written quote first. Then it's half to start and half on sign-of
 ### Are there any monthly fees?
 No. NewCo Studio doesn't charge a subscription. You pay the fixed price for the job, and you own the site and its files.
 
-### Do you work with businesses outside the UK?
-Yes. NewCo Studio works remotely with small businesses across the UK and worldwide. Prices are quoted in pounds sterling (GBP).
+### Do you work with businesses across the UK?
+Yes. NewCo Studio works remotely with small businesses across the UK, online only. Prices are quoted in pounds sterling (GBP).
 
 ### How do I fix a broken link on my website?
 If you can't edit the site yourself, NewCo Studio can fix it for you from £19. Send your website address and the broken link through the quote form, and you get a fixed price in writing within 24 hours.
@@ -136,4 +138,4 @@ Up to five pages is the small-business website at £299 fixed: https://studio.ne
 - The example sites on the home page were designed and built by NewCo Studio to show the standard of its work. They are not client projects.
 - No advertising cookies or pixels. Cookieless Cloudflare Web Analytics counts visits in aggregate.
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
