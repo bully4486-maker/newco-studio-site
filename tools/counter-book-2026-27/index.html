@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Free sole trader income and expenses tally for 2026/27 | The Counter Book</title>
+    <meta
+      name="description"
+      content="A free tool for UK sole traders keeping 2026/27 records. Add income, expenses and business miles and see them totalled into the SA103F Self Assessment boxes. No sign-up."
+    />
+    <link rel="canonical" href="https://studio.newcopacks.co.uk/tools/counter-book-2026-27/" />
+    <meta name="theme-color" content="#1a2e28" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/tools/counter-book-2026-27/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/tools/counter-book-2026-27/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="The Counter Book" />
+    <meta property="og:title" content="Your 2026/27 books, added up box by box" />
+    <meta
+      property="og:description"
+      content="Free for UK sole traders: add income, expenses and business miles and see them sorted into the SA103F Self Assessment boxes. No sign-up, nothing leaves your browser."
+    />
+    <meta property="og:url" content="https://studio.newcopacks.co.uk/tools/counter-book-2026-27/" />
+    <meta property="og:image" content="https://studio.newcopacks.co.uk/tools/counter-book-2026-27/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "The Counter Book companion",
+        "description": "A free record-keeping aid for UK sole traders keeping 2026/27 records. Totals income, expenses and simplified mileage into the SA103F Self Assessment categories.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+        "publisher": { "@type": "Organization", "name": "NewCo Studio" }
+      }
+    </script>
+    <script type="module" crossorigin src="/tools/counter-book-2026-27/assets/index-CxRi0UsS.js"></script>
+    <link rel="stylesheet" crossorigin href="/tools/counter-book-2026-27/assets/index-BeA86eUX.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#tool">Skip to the calculator</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="./" aria-label="The Counter Book, home">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#c9e6d5" />
+            <path d="M9 12.5c3.6-1.4 7.4-1.2 11 1.1v15.2c-3.6-2.3-7.4-2.5-11-1.1z" fill="#1a2e28" />
+            <path d="M31 12.5c-3.6-1.4-7.4-1.2-11 1.1v15.2c3.6-2.3 7.4-2.5 11-1.1z" fill="#3d5e51" />
+            <path d="M23 17.2c1.9-.7 3.9-.8 5.8-.2M23 20.6c1.9-.7 3.9-.8 5.8-.2" stroke="#c9e6d5" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">The Counter Book</span>
+            <span class="brand__by">by NewCo Studio</span>
+          </span>
+        </a>
+        <a class="header-link" href="#get-the-book">The full spreadsheet</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="wrap hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">Free for UK sole traders &middot; 2026/27 records</p>
+            <h1 id="headline">Your 2026/27 books, added up box by box</h1>
+            <p class="hero__lede">
+              Add your income, expenses and business miles. We total them into the Self Assessment
+              categories used by The Counter Book, which follow the SA103F boxes.
+            </p>
+          </div>
+          <div class="hero__card">
+            <p class="hero__year">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" /></svg>
+              <span>For 2026/27 records: tax year 6 April 2026 to 5 April 2027</span>
+            </p>
+            <ul class="hero__points" aria-label="At a glance">
+              <li>Free to use</li>
+              <li>No sign-up</li>
+              <li>Stays in your browser</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tool" class="tool" aria-label="Income, expenses and mileage calculator">
+        <div class="wrap tool__grid">
+          <div class="panel entries">
+            <div id="sample-banner" class="sample-banner" hidden>
+              <p><strong>These are sample figures.</strong> Replace them with your own whenever you're ready.</p>
+              <button type="button" class="btn btn--small btn--ghost-dark" data-action="remove-sample">Remove sample figures</button>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="What are you adding?">
+              <button type="button" role="tab" id="tab-income" aria-controls="pane-income" aria-selected="true" class="tab" data-tab="income">
+                <span class="tab__label">Money in</span><span class="tab__count" data-count="income">0</span>
+              </button>
+              <button type="button" role="tab" id="tab-expenses" aria-controls="pane-expenses" aria-selected="false" tabindex="-1" class="tab" data-tab="expenses">
+                <span class="tab__label">Money out</span><span class="tab__count" data-count="expenses">0</span>
+              </button>
+              <button type="button" role="tab" id="tab-mileage" aria-controls="pane-mileage" aria-selected="false" tabindex="-1" class="tab" data-tab="mileage">
+                <span class="tab__label">Mileage</span><span class="tab__count" data-count="mileage">0</span>
+              </button>
+            </div>
+
+            <!-- Money in -->
+            <div class="pane" id="pane-income" role="tabpanel" aria-labelledby="tab-income">
+              <div class="pane__head">
+                <h2>Money in</h2>
+                <p>One line for each payment you receive.</p>
+              </div>
+              <form class="entry-form" id="form-income" novalidate>
+                <div class="field field--wide">
+                  <label for="income-description">Description</label>
+                  <input id="income-description" name="description" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Hall and stairs, paid by bank transfer" />
+                </div>
+                <div class="field">
+                  <label for="income-amount">Amount</label>
+                  <div class="money-input">
+                    <span aria-hidden="true">£</span>
+                    <input id="income-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="income-amount-error" required />
+                  </div>
+                  <p class="field__error" id="income-amount-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="income-date">Date <span class="optional">optional</span></label>
+                  <input id="income-date" name="date" type="date" min="2026-04-06" max="2027-04-05" aria-describedby="income-date-error" />
+                  <p class="field__error" id="income-date-error" aria-live="polite"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="income-type">Income type (SA103F box)</label>
+                  <div class="select"><select id="income-type" name="type"></select></div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary" data-submit>Add income</button>
+                  <button type="button" class="btn btn--quiet" data-cancel hidden>Cancel</button>
+                </div>
+              </form>
+              <div class="list-wrap">
+                <ul class="entry-list" id="list-income" aria-label="Income lines"></ul>
+                <div class="empty" data-empty="income">
+                  <p>No income added yet.</p>
+                  <button type="button" class="link-btn" data-action="load-sample">Try it with sample figures</button>
+                </div>
+                <p class="list-total" data-list-total="income" hidden></p>
+              </div>
+            </div>
+
+            <!-- Money out -->
+            <div class="pane" id="pane-expenses" role="tabpanel" aria-labelledby="tab-expenses" hidden>
+              <div class="pane__head">
+                <h2>Money out</h2>
+                <p>One line for each business cost. Pick the category, and put any personal-use part in the disallowable field.</p>
+              </div>
+              <form class="entry-form" id="form-expenses" novalidate>
+                <div class="field field--wide">
+                  <label for="expense-description">Description</label>
+                  <input id="expense-description" name="description" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Trade emulsion" />
+                </div>
+                <div class="field">
+                  <label for="expense-amount">Total paid</label>
+                  <div class="money-input">
+                    <span aria-hidden="true">£</span>
+                    <input id="expense-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="expense-amount-error" required />
+                  </div>
+                  <p class="field__error" id="expense-amount-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="expense-date">Date <span class="optional">optional</span></label>
+                  <input id="expense-date" name="date" type="date" min="2026-04-06" max="2027-04-05" aria-describedby="expense-date-error" />
+                  <p class="field__error" id="expense-date-error" aria-live="polite"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="expense-category">Category (SA103F box)</label>
+                  <div class="select">
+                    <select id="expense-category" name="category" aria-describedby="expense-category-error expense-category-hint" required></select>
+                  </div>
+                  <p class="field__hint" id="expense-category-hint" hidden></p>
+                  <p class="field__error" id="expense-category-error" aria-live="polite"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="expense-disallowable">Disallowable part <span class="optional">optional</span></label>
+                  <div class="money-input">
+                    <span aria-hidden="true">£</span>
+                    <input id="expense-disallowable" name="disallowable" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="expense-disallowable-hint expense-disallowable-error" />
+                  </div>
+                  <p class="field__hint" id="expense-disallowable-hint">Any personal-use part of this cost. Leave blank if it's all business.</p>
+                  <p class="field__error" id="expense-disallowable-error" aria-live="polite"></p>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary" data-submit>Add expense</button>
+                  <button type="button" class="btn btn--quiet" data-cancel hidden>Cancel</button>
+                </div>
+              </form>
+              <div class="list-wrap">
+                <ul class="entry-list" id="list-expenses" aria-label="Expense lines"></ul>
+                <div class="empty" data-empty="expenses">
+                  <p>No expenses added yet.</p>
+                </div>
+                <p class="list-total" data-list-total="expenses" hidden></p>
+              </div>
+            </div>
+
+            <!-- Mileage -->
+            <div class="pane" id="pane-mileage" role="tabpanel" aria-labelledby="tab-mileage" hidden>
+              <div class="pane__head">
+                <h2>Business mileage</h2>
+                <p>Log your business journeys by car or goods vehicle.</p>
+              </div>
+              <div class="rate-card">
+                <p class="rate-card__title">Simplified mileage rate, 2026/27</p>
+                <div class="rate-card__rates">
+                  <div><strong>55p</strong><span>a mile for the first 10,000 business miles</span></div>
+                  <div><strong>25p</strong><span>a mile after that</span></div>
+                </div>
+                <p class="rate-card__note">For cars and goods vehicles. The claim is added to box 20, Car, van and travel expenses.</p>
+              </div>
+              <div class="callout" role="note">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M10 6v5M10 14h.01" /></svg>
+                <p>If you use the flat rate for a vehicle, don't also enter that vehicle's fuel, insurance, repairs or servicing as expenses. Parking and train fares can still go in box 20.</p>
+              </div>
+              <form class="entry-form" id="form-mileage" novalidate>
+                <div class="field field--wide">
+                  <label for="mileage-description">Journey and reason</label>
+                  <input id="mileage-description" name="description" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Supplier, then job in town" />
+                </div>
+                <div class="field">
+                  <label for="mileage-miles">Business miles</label>
+                  <div class="money-input money-input--suffix">
+                    <input id="mileage-miles" name="miles" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="mileage-miles-error" required />
+                    <span aria-hidden="true">miles</span>
+                  </div>
+                  <p class="field__error" id="mileage-miles-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="mileage-date">Date <span class="optional">optional</span></label>
+                  <input id="mileage-date" name="date" type="date" min="2026-04-06" max="2027-04-05" aria-describedby="mileage-date-error" />
+                  <p class="field__error" id="mileage-date-error" aria-live="polite"></p>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary" data-submit>Add journey</button>
+                  <button type="button" class="btn btn--quiet" data-cancel hidden>Cancel</button>
+                </div>
+              </form>
+              <div class="list-wrap">
+                <ul class="entry-list" id="list-mileage" aria-label="Journeys"></ul>
+                <div class="empty" data-empty="mileage">
+                  <p>No journeys added yet.</p>
+                </div>
+                <p class="list-total" data-list-total="mileage" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel summary" id="summary" aria-labelledby="summary-title">
+            <div class="summary__head">
+              <h2 id="summary-title">Your 2026/27 summary</h2>
+              <p>Tax year 6 April 2026 to 5 April 2027</p>
+            </div>
+
+            <div class="kpis" aria-live="polite">
+              <div class="kpi">
+                <p class="kpi__label">Income</p>
+                <p class="kpi__value" data-out="income">£0.00</p>
+                <p class="kpi__note">Boxes 15 + 16</p>
+              </div>
+              <div class="kpi">
+                <p class="kpi__label">Allowable expenses</p>
+                <p class="kpi__value" data-out="allowable">£0.00</p>
+                <p class="kpi__note">Including mileage</p>
+              </div>
+              <div class="kpi kpi--profit">
+                <p class="kpi__label">Profit before tax adjustments</p>
+                <p class="kpi__value" data-out="profit">£0.00</p>
+                <p class="kpi__note">Income minus allowable expenses</p>
+              </div>
+            </div>
+
+            <div class="summary__section">
+              <h3>Income</h3>
+              <dl class="box-rows">
+                <div class="box-row">
+                  <dt><span class="box-tag">15</span><span>Turnover - takings, fees, sales</span></dt>
+                  <dd data-out="box15">£0.00</dd>
+                </div>
+                <div class="box-row">
+                  <dt><span class="box-tag">16</span><span>Any other business income</span></dt>
+                  <dd data-out="box16">£0.00</dd>
+                </div>
+                <div class="box-row box-row--total">
+                  <dt>Total income (boxes 15 + 16)</dt>
+                  <dd data-out="income-total">£0.00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="summary__section">
+              <div class="summary__section-head">
+                <h3>Expenses by category</h3>
+                <button type="button" class="link-btn" data-action="toggle-all" aria-expanded="false">Show all 15</button>
+              </div>
+              <dl class="box-rows" id="expense-rows"></dl>
+              <p class="summary__empty" id="expense-empty">Your expense categories will appear here as you add them.</p>
+              <dl class="box-rows box-rows--totals">
+                <div class="box-row">
+                  <dt><span class="box-tag box-tag--soft">31</span><span>Total expenses (boxes 17 to 30)</span></dt>
+                  <dd data-out="total-expenses">£0.00</dd>
+                </div>
+                <div class="box-row">
+                  <dt><span class="box-tag box-tag--soft">46</span><span>Total disallowable expenses</span></dt>
+                  <dd data-out="disallowable">£0.00</dd>
+                </div>
+                <div class="box-row box-row--total">
+                  <dt>Allowable expenses (box 31 minus box 46)</dt>
+                  <dd data-out="allowable-total">£0.00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="summary__section summary__mileage">
+              <h3>Mileage</h3>
+              <dl class="box-rows">
+                <div class="box-row">
+                  <dt>Business miles</dt>
+                  <dd data-out="miles">0</dd>
+                </div>
+                <div class="box-row">
+                  <dt>Simplified mileage claim (in box 20)</dt>
+                  <dd data-out="mileage">£0.00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="profit-line">
+              <span>Profit before tax adjustments</span>
+              <strong data-out="profit-total">£0.00</strong>
+            </div>
+
+            <div class="summary__actions">
+              <button type="button" class="btn btn--small btn--outline" data-action="print">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.5V3h9v4.5M5.5 14H4a1.5 1.5 0 0 1-1.5-1.5v-3.5A1.5 1.5 0 0 1 4 7.5h12a1.5 1.5 0 0 1 1.5 1.5v3.5A1.5 1.5 0 0 1 16 14h-1.5M5.5 11.5h9V17h-9z" /></svg>
+                Print
+              </button>
+              <button type="button" class="btn btn--small btn--outline" data-action="csv">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5M6 9l4 4 4-4M3.5 15.5v1h13v-1" /></svg>
+                Download CSV
+              </button>
+              <button type="button" class="btn btn--small btn--danger-quiet" data-action="clear">Clear all</button>
+            </div>
+
+            <p class="disclaimer">
+              This is a record-keeping aid, not tax advice. It doesn't work out your income tax or
+              National Insurance.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="get-the-book" class="cta" aria-labelledby="cta-title">
+        <div class="wrap cta__inner">
+          <div class="cta__copy">
+            <p class="eyebrow eyebrow--dark">The full spreadsheet &middot; Excel and Google Sheets</p>
+            <h2 id="cta-title">Keep the whole year in The Counter Book</h2>
+            <p class="cta__lede">
+              This page gives you a quick tally. The Counter Book is the complete workbook for UK sole
+              traders keeping 2026/27 records, using the same SA103F categories.
+            </p>
+            <ul class="ticks">
+              <li>Income, expenses and mileage logs, with disallowable parts tracked</li>
+              <li>Quarterly totals, cumulative from 6 April, filled in for you</li>
+              <li>A year summary mapped to the SA103F boxes</li>
+              <li>Prices, quotes and jobs, so you can see work done but not yet paid</li>
+              <li>A sample-filled copy to learn from, and a blank copy for your year</li>
+            </ul>
+            <a class="btn btn--buy" href="https://www.etsy.com/uk/listing/4610105594" target="_blank" rel="noopener">
+              <span>Get The Counter Book</span>
+              <span class="btn--buy__price">£11.99 on Etsy</span>
+            </a>
+            <p class="cta__small">Instant download. Opens in Excel 2016 or later, or Google Sheets.</p>
+          </div>
+          <figure class="cta__visual">
+            <img src="/tools/counter-book-2026-27/money-log.webp" width="720" height="720" loading="lazy" decoding="async" alt="The Money log sheet from The Counter Book, listing dated payments in and out with categories, amounts and notes." />
+          </figure>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="wrap faq__inner">
+          <h2 id="faq-title">Good to know</h2>
+          <div class="faq__list">
+            <details>
+              <summary>Where are my entries kept?</summary>
+              <p>Only in this browser, on this device. Nothing is sent anywhere, there's no account and we don't use tracking or cookies. If you clear your browser data, your entries go too, so download a CSV if you want a copy.</p>
+            </details>
+            <details>
+              <summary>What do the box numbers mean?</summary>
+              <p>Box numbers follow the SA103F form. If you file the short form or online, go by the category names. Advertising and Business entertainment costs share box 24. If your turnover is under £90,000 you may enter just the total expenses in box 31.</p>
+            </details>
+            <details>
+              <summary>What's the disallowable part?</summary>
+              <p>It's the part of a cost that isn't allowable, such as personal use. The Counter Book lists personal use, entertaining and depreciation in the disallowable column so you can complete boxes 32 to 46. Allowable expenses are box 31 minus box 46.</p>
+            </details>
+            <details>
+              <summary>How does the simplified mileage rate work here?</summary>
+              <p>For cars and goods vehicles, it's 55p a mile for the first 10,000 business miles in the tax year, then 25p a mile. The claim is added to box 20. You can't use the flat rate for a vehicle you've claimed capital allowances on, and once you use it for a vehicle you must keep using it for that vehicle. Check the rates at gov.uk/simpler-income-tax-simplified-expenses/vehicles each tax year.</p>
+            </details>
+            <details>
+              <summary>What about the trading income allowance?</summary>
+              <p>Box 16.1 allows up to £1,000. If you claim it you cannot also deduct expenses in boxes 17 to 31.</p>
+            </details>
+            <details>
+              <summary>Why won't it accept some dates?</summary>
+              <p>This tool is for 2026/27 records only, so dates must fall between 6 April 2026 and 5 April 2027. The date is optional, so you can leave it blank.</p>
+            </details>
+            <details>
+              <summary>Is this tax advice?</summary>
+              <p>No. It's a record-keeping aid that adds up what you type. It doesn't work out your income tax or National Insurance. For advice on your own tax position, speak to an accountant or check gov.uk.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <p class="site-footer__brand">The Counter Book</p>
+          <p>Made by NewCo Studio for sole traders across the UK.</p>
+        </div>
+        <div class="site-footer__small">
+          <p>A record-keeping aid, not tax advice. No account, no cookies, no tracking: your entries stay in your browser.</p>
+          <p>&copy; 2026 NewCo Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-bar" id="mobile-bar" hidden>
+      <div>
+        <span class="mobile-bar__label">Profit so far</span>
+        <strong class="mobile-bar__value" data-out="profit-bar">£0.00</strong>
+      </div>
+      <a href="#summary" class="btn btn--small btn--mint">See summary</a>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span>
+      <button type="button" class="toast__action" id="toast-action" hidden>Undo</button>
+    </div>
+  </body>
+</html>
