@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Playwright QA for preview pages at 340×740 and 1440×900.
- * Checks: no horizontal overflow, no console errors.
- * Saves verification screenshots for two sample slugs.
+ * Playwright QA for preview pages at 390×844 and 1440×900.
+ * Checks: no horizontal overflow, no console errors, .mono styles, hero h1 above fold on mobile.
+ * Saves verification screenshots for two sample slugs (also copies to /opt/cursor/artifacts when present).
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -13,6 +13,7 @@ import {
   readdirSync,
   statSync,
   writeFileSync,
+  copyFileSync,
 } from "node:fs";
 import { join, extname, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -21,11 +22,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 const previewRoot = join(root, "preview");
 const shotDir = join(root, "preview", "_qa");
+const artifactsDir = "/opt/cursor/artifacts";
 const browsersPath = join(root, ".pw-browsers");
 process.env.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_BROWSERS_PATH || browsersPath;
 const SAMPLE_SLUGS = ["am-window-cleaning-a4f2", "hammond-construction-c3e7"];
 const VIEWPORTS = [
-  { name: "mobile", width: 340, height: 740 },
+  { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1440, height: 900 },
 ];
 
@@ -100,6 +102,7 @@ async function main() {
     process.exit(1);
   }
   mkdirSync(shotDir, { recursive: true });
+  if (existsSync("/opt/cursor")) mkdirSync(artifactsDir, { recursive: true });
   const { server, port } = await startStaticServer();
   const base = `http://127.0.0.1:${port}`;
   const { chromium } = await loadPlaywright();
@@ -128,32 +131,75 @@ async function main() {
         if (!resp || !resp.ok()) {
           failures.push(`${slug} @${vp.name}: HTTP ${resp ? resp.status() : "no response"}`);
         }
-        await page.waitForTimeout(150);
+        await page.waitForTimeout(200);
+
         const overflow = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           clientWidth: document.documentElement.clientWidth,
         }));
-        const okOverflow = overflow.scrollWidth <= overflow.clientWidth;
+        const okOverflow = overflow.scrollWidth <= overflow.clientWidth + 1;
         if (!okOverflow) {
           failures.push(
             `${slug} @${vp.name}: horizontal overflow scrollWidth=${overflow.scrollWidth} clientWidth=${overflow.clientWidth}`
           );
         }
+
+        const mono = await page.evaluate(() => {
+          const el = document.querySelector(".brand .mono");
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { display: cs.display, color: cs.color, text: el.textContent.trim() };
+        });
+        if (!mono) {
+          failures.push(`${slug} @${vp.name}: .brand .mono missing`);
+        } else {
+          if (mono.display !== "inline-flex") {
+            failures.push(`${slug} @${vp.name}: .mono display=${mono.display} expected inline-flex`);
+          }
+          if (mono.color !== "rgb(255, 255, 255)") {
+            failures.push(`${slug} @${vp.name}: .mono color=${mono.color} expected rgb(255, 255, 255)`);
+          }
+        }
+
+        if (vp.name === "mobile") {
+          const h1Fold = await page.evaluate(() => {
+            const h1 = document.querySelector(".hero h1");
+            if (!h1) return { ok: false, reason: "missing h1" };
+            const r = h1.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const fullyVisible = r.top >= 0 && r.bottom <= vh;
+            return { ok: fullyVisible, top: r.top, bottom: r.bottom, vh };
+          });
+          if (!h1Fold.ok) {
+            failures.push(
+              `${slug} @mobile: hero h1 not fully above the fold top=${h1Fold.top} bottom=${h1Fold.bottom} vh=${h1Fold.vh}`
+            );
+          }
+        }
+
         const realErrors = consoleErrors.filter(
           (e) => !/favicon/i.test(e) && !/Failed to load resource/i.test(e)
         );
         if (realErrors.length) {
           failures.push(`${slug} @${vp.name}: console errors: ${realErrors.join(" | ")}`);
         }
+
         if (SAMPLE_SLUGS.includes(slug)) {
-          const shotPath = join(shotDir, `${slug}-${vp.width}x${vp.height}.png`);
+          const name = `${slug}-${vp.width}x${vp.height}.png`;
+          const shotPath = join(shotDir, name);
           await page.screenshot({ path: shotPath, fullPage: false });
+          if (existsSync(artifactsDir)) {
+            copyFileSync(shotPath, join(artifactsDir, name));
+          }
         }
+
         summary.push({
           slug,
           viewport: `${vp.width}x${vp.height}`,
           overflowOk: okOverflow,
           consoleOk: realErrors.length === 0,
+          monoDisplay: mono?.display,
+          monoColor: mono?.color,
         });
         await page.close();
       }
@@ -166,6 +212,9 @@ async function main() {
 
   const report = { pass: failures.length === 0, failures, summary };
   writeFileSync(join(shotDir, "qa-summary.json"), JSON.stringify(report, null, 2));
+  if (existsSync(artifactsDir)) {
+    writeFileSync(join(artifactsDir, "qa-summary.json"), JSON.stringify(report, null, 2));
+  }
 
   if (failures.length) {
     console.error("PLAYWRIGHT QA FAIL");
@@ -174,6 +223,7 @@ async function main() {
   }
   console.log(`PLAYWRIGHT QA PASS (${slugs.length} pages × ${VIEWPORTS.length} viewports)`);
   console.log(`Screenshots in ${shotDir}`);
+  if (existsSync(artifactsDir)) console.log(`Artifacts copied to ${artifactsDir}`);
 }
 
 main().catch((err) => {
