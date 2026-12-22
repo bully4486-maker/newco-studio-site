@@ -155,7 +155,7 @@ a{color:var(--acc)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.mono{width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--acc)));color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:.04em;font-size:.95rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.mono{flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--acc)));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.04em;font-size:1rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .brand strong{display:block;font-size:1.05rem;letter-spacing:-.01em}
 .brand span{display:block;font-size:.78rem;color:var(--muted)}
 .nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-size:.92rem;font-weight:600}
@@ -217,12 +217,12 @@ a{color:var(--acc)}
 .claim-alt{margin-top:14px;font-size:.9rem;color:var(--muted)}
 .site-foot{padding:28px 0 40px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);margin-top:20px}
 .site-foot a{color:var(--ink)}
-.fade{opacity:0;transform:translateY(14px);animation:up .7s ease forwards}
+.fade{opacity:1;transform:none}
 .fade:nth-child(2){animation-delay:.08s}
 .fade:nth-child(3){animation-delay:.16s}
 @keyframes up{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade,.card{animation:none;opacity:1;transform:none;transition:none}}
-@media(max-width:700px){.banner-in{flex-direction:column;align-items:stretch}.banner-claim{text-align:center}.nav{display:none}}`;
+@media(max-width:700px){.banner{position:relative;font-size:.78rem}.banner-in{padding:8px 12px;gap:8px;flex-direction:column;align-items:stretch}.banner-claim{padding:8px 12px;text-align:center}.nav{display:none}}`;
 
   const claimScript = marketplace
     ? ""
