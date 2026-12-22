@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
  * Compliance lint for /preview/* pages (PASS/FAIL gate).
- * Enforces Compliance 9.4/10 + zero bracketed/defensive copy.
+ * Enforces Compliance 9.4/10 + local trade photography rules across Wave 1 + Wave 2.
  */
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 const previewRoot = join(root, "preview");
+const assetsRoot = join(previewRoot, "assets");
 
 const EXPECTED_SLUGS = [
+  // Wave 1
   "am-window-cleaning-a4f2",
   "neales-taxis-b8c1",
   "hammond-construction-c3e7",
@@ -22,6 +24,17 @@ const EXPECTED_SLUGS = [
   "i-glazing-8c5e",
   "tb-joinery-9d1b",
   "invest-property-specialists-4e6a",
+  // Wave 2
+  "twb-electrical-3b7c",
+  "igb-security-5a9d",
+  "ambient-acoustics-7e2a",
+  "asec-security-systems-4c8f",
+  "gam-electrical-9b1e",
+  "rainbow-heat-power-6f3b",
+  "highklass-services-2d5a",
+  "courtfield-garage-8a4c",
+  "db-automotive-5e7d",
+  "problast-systems-6d2f",
 ];
 
 const BANNER_NEEDLE =
@@ -30,6 +43,8 @@ const VAT_LINE = "Prices as stated. VAT is not charged.";
 const DELIVERY_LINE =
   "Online only, written-only delivery — files and hosting stay in your name, no monthly tie-in.";
 const ROBOTS_META = 'name="robots" content="noindex, nofollow, noarchive"';
+const ILLUSTRATIVE =
+  "Illustrative trade imagery — replaced with your real project photos on handover";
 
 const REQUIRED = [
   ["Request a quote (preview)", "clean preview quote CTA"],
@@ -48,7 +63,13 @@ const REQUIRED = [
   ["Most popular", "standard popular badge"],
   ['class="brand-copy"', "brand-copy wrapper for mono fix"],
   [".brand .mono{", "dedicated .brand .mono CSS"],
-  ["aria-disabled=\"true\"", "disabled preview quote CTA"],
+  ['aria-disabled="true"', "disabled preview quote CTA"],
+  [ILLUSTRATIVE, "illustrative trade imagery caption"],
+  ['loading="eager"', "eager hero image loading"],
+  ['decoding="async"', "async image decoding"],
+  ['width="1200"', "hero image width attr"],
+  ['height="800"', "hero image height attr"],
+  ["object-fit:cover", "hero photo object-fit cover"],
 ];
 
 const BANNED_STRINGS = [
@@ -84,11 +105,12 @@ const ANALYTICS = [
 ];
 const EXT_IMG = /<img[^>]+src=["']https?:\/\//i;
 const EXT_LINK = /<(?:link|script)[^>]+(?:href|src)=["']https?:\/\//i;
+const IMG_SRC_RE = /<img\b[^>]*\bsrc=["']([^"']+)["']/gi;
 
 function listPreviewHtml() {
   if (!existsSync(previewRoot)) return [];
   return readdirSync(previewRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+    .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "assets")
     .map((d) => ({ slug: d.name, file: join(previewRoot, d.name, "index.html") }))
     .filter((x) => existsSync(x.file));
 }
@@ -113,6 +135,37 @@ function checkConsentUnchecked(html) {
   const attrs = m[1];
   if (/\bchecked\b/i.test(attrs)) return ["consent checkbox must be unchecked by default"];
   return [];
+}
+
+function checkLocalImages(html, pageDir) {
+  const fails = [];
+  let match;
+  const srcs = [];
+  IMG_SRC_RE.lastIndex = 0;
+  while ((match = IMG_SRC_RE.exec(html))) srcs.push(match[1]);
+  if (!srcs.length) fails.push("no <img> tags found");
+  for (const src of srcs) {
+    if (/^https?:\/\//i.test(src)) {
+      fails.push(`external image src forbidden: ${src}`);
+      continue;
+    }
+    if (!src.startsWith("../assets/")) {
+      fails.push(`image src must be relative ../assets/... got ${src}`);
+      continue;
+    }
+    const abs = resolve(pageDir, src);
+    if (!abs.startsWith(assetsRoot)) {
+      fails.push(`image resolves outside assets: ${src}`);
+      continue;
+    }
+    if (!existsSync(abs)) {
+      fails.push(`missing asset on disk: ${src}`);
+      continue;
+    }
+    const st = statSync(abs);
+    if (st.size < 20 * 1024) fails.push(`asset too small (<20KB): ${src} (${st.size} bytes)`);
+  }
+  return fails;
 }
 
 function lintFile(file) {
@@ -143,8 +196,9 @@ function lintFile(file) {
     if (re.test(html)) fails.push(`banned pattern: ${re}`);
   }
   fails.push(...checkConsentUnchecked(html));
+  fails.push(...checkLocalImages(html, dirname(file)));
   const bytes = Buffer.byteLength(html, "utf8");
-  if (bytes > 32 * 1024) fails.push(`page size ${bytes} exceeds 32KB`);
+  if (bytes > 40 * 1024) fails.push(`page size ${bytes} exceeds 40KB`);
   return fails;
 }
 
@@ -154,6 +208,10 @@ function main() {
 
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   if (/\/preview\//i.test(sitemap)) fails.push("sitemap.xml contains /preview/ URL");
+
+  if (!existsSync(join(assetsRoot, "CREDITS.md"))) {
+    fails.push("preview/assets/CREDITS.md missing");
+  }
 
   const entries = listPreviewHtml();
   if (entries.length < 1) fails.push("no preview HTML files found");

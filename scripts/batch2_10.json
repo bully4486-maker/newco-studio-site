@@ -1,0 +1,406 @@
+{
+  "mode": "direct",
+  "baseUrl": "https://studio.newcopacks.co.uk",
+  "prospects": [
+    {
+      "slug": "twb-electrical-3b7c",
+      "displayName": "TWB Electrical",
+      "companyLtd": "TWB Electrical Ltd",
+      "companyFormal": "TWB ELECTRICAL LIMITED",
+      "chNumber": "10976175",
+      "trade": "Electrical contractor",
+      "area": "Market Rasen, Lincolnshire",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#d97706",
+        "soft": "#fff7ed",
+        "paper": "#fafafa",
+        "muted": "#64748b"
+      },
+      "initials": "TW",
+      "tagline": "Reliable electrics for homes and workplaces around Market Rasen.",
+      "lead": "A clear one-page concept for domestic and commercial electrical contracting across Market Rasen and wider Lincolnshire.",
+      "heroImage": "electrical-lighting.webp",
+      "services": [
+        {
+          "title": "Domestic rewiring & consumer units",
+          "blurb": "Full and partial rewires plus board upgrades planned around safe isolation, tidy containment and a clear finish."
+        },
+        {
+          "title": "Commercial electrical installations",
+          "blurb": "New circuits, lighting and power for workplaces and light industrial spaces, sequenced around your site access."
+        },
+        {
+          "title": "Periodic inspection, testing & fault finding",
+          "blurb": "Inspection and testing with plain-English findings, plus reactive fault finding when something will not stay on."
+        }
+      ],
+      "steps": [
+        { "title": "Share the electrical brief", "blurb": "Send photos, board age or a short note on what needs installing or repairing." },
+        { "title": "Agree the written scope", "blurb": "Materials, testing and timing are confirmed before any isolation is booked." },
+        { "title": "Install, test and hand over", "blurb": "Work is completed carefully and left with the certificates that belong with the job." }
+      ],
+      "heroNote": "Electrical contracting · Market Rasen"
+    },
+    {
+      "slug": "igb-security-5a9d",
+      "displayName": "IGB Security",
+      "companyLtd": "IGB Security Ltd",
+      "companyFormal": "IGB SECURITY LIMITED",
+      "chNumber": "09374968",
+      "trade": "CCTV & access control",
+      "area": "Basingstoke, Hampshire",
+      "palette": {
+        "ink": "#1e1b4b",
+        "accent": "#4f46e5",
+        "soft": "#eef2ff",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "IG",
+      "tagline": "CCTV and door entry that keep sites clear and controlled.",
+      "lead": "A focused landing page concept for commercial and residential CCTV and access control across Basingstoke.",
+      "heroImage": "cctv-security.webp",
+      "services": [
+        {
+          "title": "Commercial & residential CCTV systems",
+          "blurb": "Camera layouts planned for coverage, recording and straightforward playback when you need to review footage."
+        },
+        {
+          "title": "Access control & door entry",
+          "blurb": "Door entry and access systems that make it clear who can enter, without complicating day-to-day use."
+        },
+        {
+          "title": "System upgrades & ongoing maintenance",
+          "blurb": "Board changes, camera replacements and scheduled checks that keep an existing system working properly."
+        }
+      ],
+      "steps": [
+        { "title": "Map the site risks", "blurb": "Entrances, blind spots and recording needs are noted before equipment is chosen." },
+        { "title": "Confirm the system plan", "blurb": "Camera positions, door hardware and maintenance options are agreed in writing." },
+        { "title": "Install and demonstrate", "blurb": "The system is fitted, tested and shown so you know how to review and manage it." }
+      ],
+      "heroNote": "CCTV & access control · Basingstoke"
+    },
+    {
+      "slug": "ambient-acoustics-7e2a",
+      "displayName": "Ambient Acoustics",
+      "companyLtd": "Ambient Acoustics Ltd",
+      "companyFormal": "AMBIENT ACOUSTICS LIMITED",
+      "chNumber": "02710092",
+      "trade": "Acoustic construction solutions",
+      "area": "Wedmore, Somerset",
+      "palette": {
+        "ink": "#18181b",
+        "accent": "#0d9488",
+        "soft": "#ccfbf1",
+        "paper": "#fafafa",
+        "muted": "#71717a"
+      },
+      "initials": "AA",
+      "tagline": "Acoustic treatments specified for quieter commercial spaces.",
+      "lead": "A calm, professional one-page concept for acoustic wall and ceiling solutions supplied from Wedmore, Somerset.",
+      "heroImage": "acoustic-interior.webp",
+      "services": [
+        {
+          "title": "Acoustic wall & ceiling treatments",
+          "blurb": "Panel and ceiling systems chosen to cut reverberation while keeping the room looking intentional."
+        },
+        {
+          "title": "Soundproofing for commercial spaces",
+          "blurb": "Practical sound control for studios, offices and public rooms where speech clarity and privacy matter."
+        },
+        {
+          "title": "Specification & project supply support",
+          "blurb": "Product selection and supply support for architects, contractors and fit-out teams on live projects."
+        }
+      ],
+      "steps": [
+        { "title": "Describe the room and noise", "blurb": "Share room use, finishes and where sound is causing problems." },
+        { "title": "Specify the treatment", "blurb": "You receive a clear product direction matched to the space and programme." },
+        { "title": "Supply for a clean install", "blurb": "Materials arrive ready for a neat install that matches the agreed specification." }
+      ],
+      "heroNote": "Acoustic construction · Wedmore, Somerset"
+    },
+    {
+      "slug": "asec-security-systems-4c8f",
+      "displayName": "ASEC Security Systems",
+      "companyLtd": "ASEC Security Systems Ltd",
+      "companyFormal": "ASEC SECURITY SYSTEMS LTD",
+      "chNumber": "07767023",
+      "trade": "CCTV & alarm installation",
+      "area": "Manchester",
+      "palette": {
+        "ink": "#111827",
+        "accent": "#dc2626",
+        "soft": "#fef2f2",
+        "paper": "#f9fafb",
+        "muted": "#6b7280"
+      },
+      "initials": "AS",
+      "tagline": "Alarms and CCTV installed for clear coverage across Manchester.",
+      "lead": "A direct one-page concept for intruder alarms, HD CCTV and ongoing servicing for homes and businesses in Manchester.",
+      "heroImage": "cctv-security.webp",
+      "services": [
+        {
+          "title": "Intruder alarm installations",
+          "blurb": "Alarm systems planned around entry points and monitoring preferences, with a tidy install and clear handover."
+        },
+        {
+          "title": "HD CCTV camera systems",
+          "blurb": "High-definition camera layouts for driveways, yards and commercial frontages that need reliable recording."
+        },
+        {
+          "title": "Maintenance, servicing & system upgrades",
+          "blurb": "Service visits, battery changes and upgrades that keep an older system usable without a forced rip-out."
+        }
+      ],
+      "steps": [
+        { "title": "Walk the property risks", "blurb": "Doors, windows and outdoor approaches are reviewed before equipment is proposed." },
+        { "title": "Lock the install plan", "blurb": "Devices, cable routes and response preferences are confirmed in writing." },
+        { "title": "Fit, test and show you the system", "blurb": "Everything is tested and demonstrated so day-to-day use is straightforward." }
+      ],
+      "heroNote": "CCTV & alarms · Manchester"
+    },
+    {
+      "slug": "gam-electrical-9b1e",
+      "displayName": "GAM Electrical",
+      "companyLtd": "GAM Electrical Ltd",
+      "companyFormal": "GAM ELECTRICAL LIMITED",
+      "chNumber": "05931297",
+      "trade": "Electrical contractor",
+      "area": "Skelmersdale, Lancashire",
+      "palette": {
+        "ink": "#0f2942",
+        "accent": "#2563eb",
+        "soft": "#dbeafe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "GA",
+      "tagline": "Commercial and domestic electrics handled with a clear plan.",
+      "lead": "A practical contractor landing page for industrial, commercial and domestic electrical work around Skelmersdale.",
+      "heroImage": "electrical-lighting.webp",
+      "services": [
+        {
+          "title": "Commercial & industrial electrical contracting",
+          "blurb": "Installations and alterations for workplaces and industrial units, planned around access windows and safe isolation."
+        },
+        {
+          "title": "Domestic installations & upgrades",
+          "blurb": "Home rewires, lighting changes and board upgrades finished neatly for everyday use."
+        },
+        {
+          "title": "Testing, compliance & reactive maintenance",
+          "blurb": "Inspection work, compliance testing and reactive call-outs explained before wider works begin."
+        }
+      ],
+      "steps": [
+        { "title": "Outline the electrical need", "blurb": "A short brief, photos or drawings are enough to start scoping the work." },
+        { "title": "Receive a written programme", "blurb": "Scope, materials and site timing are agreed before tools come out." },
+        { "title": "Complete, test and leave tidy", "blurb": "Circuits are finished, tested and left ready for occupation or production." }
+      ],
+      "heroNote": "Electrical contracting · Skelmersdale"
+    },
+    {
+      "slug": "rainbow-heat-power-6f3b",
+      "displayName": "Rainbow Heat & Power",
+      "companyLtd": "Rainbow Heat & Power Ltd",
+      "companyFormal": "RAINBOW HEAT & POWER LIMITED",
+      "chNumber": "08573596",
+      "trade": "Biomass heating installation",
+      "area": "Tiverton, Devon",
+      "palette": {
+        "ink": "#14332a",
+        "accent": "#d97706",
+        "soft": "#fff7ed",
+        "paper": "#f6faf7",
+        "muted": "#5f7268"
+      },
+      "initials": "RH",
+      "tagline": "Biomass heating installed for estates, businesses and homes.",
+      "lead": "A warm, technical one-page concept for commercial and domestic biomass boiler work across Tiverton and Devon.",
+      "heroImage": "heating-boiler.webp",
+      "services": [
+        {
+          "title": "Commercial biomass boiler installations",
+          "blurb": "Plant-room installs sized for the building load, with clear pipework routes and commissioning notes."
+        },
+        {
+          "title": "District & estate heating networks",
+          "blurb": "Networked heating for estates and multi-building sites planned around distribution, controls and access."
+        },
+        {
+          "title": "Domestic biomass systems & servicing",
+          "blurb": "Home biomass systems installed carefully, with servicing that keeps the plant running through the season."
+        }
+      ],
+      "steps": [
+        { "title": "Review heat demand and fuel store", "blurb": "Building use, existing plant and fuel logistics are checked before a system is proposed." },
+        { "title": "Agree plant and programme", "blurb": "Boiler choice, pipework and install stages are locked in writing." },
+        { "title": "Install, commission and hand over", "blurb": "The system is commissioned and left with the operating notes you need day to day." }
+      ],
+      "heroNote": "Biomass heating · Tiverton, Devon"
+    },
+    {
+      "slug": "highklass-services-2d5a",
+      "displayName": "Highklass Services",
+      "companyLtd": "Highklass Services Ltd",
+      "companyFormal": "HIGHKLASS SERVICES LIMITED",
+      "chNumber": "07328206",
+      "trade": "Cleaning, gardening & fencing",
+      "area": "Birmingham",
+      "palette": {
+        "ink": "#064e3b",
+        "accent": "#059669",
+        "soft": "#d1fae5",
+        "paper": "#f6faf7",
+        "muted": "#5f7268"
+      },
+      "initials": "HK",
+      "tagline": "Gardens, fencing and cleaning kept presentable year-round.",
+      "lead": "A practical multi-trade one-page concept for gardening, fencing and cleaning services across Birmingham.",
+      "heroImage": "fencing-landscaping.webp",
+      "services": [
+        {
+          "title": "Domestic & commercial gardening & grounds",
+          "blurb": "Regular grounds visits for lawns, beds and shared outdoor spaces that need to stay tidy."
+        },
+        {
+          "title": "Timber fencing & outdoor upkeep",
+          "blurb": "Fence repairs and new timber boundaries installed true, with outdoor upkeep that protects the finish."
+        },
+        {
+          "title": "Carpet & window cleaning services",
+          "blurb": "Carpet cleans and window cleaning scheduled around access so interiors and glass look freshly finished."
+        }
+      ],
+      "steps": [
+        { "title": "Tell us the outdoor or indoor brief", "blurb": "Property type, access notes and how often you want the work done." },
+        { "title": "Agree a clear visit plan", "blurb": "You get a plain written plan for the tasks, timing and what is included." },
+        { "title": "Complete the work and leave tidy", "blurb": "Agreed areas are finished carefully, with no leftover mess." }
+      ],
+      "heroNote": "Cleaning, gardening & fencing · Birmingham"
+    },
+    {
+      "slug": "courtfield-garage-8a4c",
+      "displayName": "Courtfield Garage",
+      "companyLtd": "Courtfield Garage Ltd",
+      "companyFormal": "COURTFIELD GARAGE LIMITED",
+      "chNumber": "05064287",
+      "trade": "MOT & garage services",
+      "area": "Appleby-in-Westmorland, Cumbria",
+      "palette": {
+        "ink": "#1f2937",
+        "accent": "#b91c1c",
+        "soft": "#fef2f2",
+        "paper": "#f9fafb",
+        "muted": "#6b7280"
+      },
+      "initials": "CF",
+      "tagline": "Servicing, MOT prep and repairs you can plan around.",
+      "lead": "A straightforward garage landing page for MOT preparation, diagnostics and mechanical work in Appleby-in-Westmorland.",
+      "heroImage": "garage-automotive.webp",
+      "services": [
+        {
+          "title": "Servicing, diagnostics & mechanical repairs",
+          "blurb": "Scheduled servicing and mechanical repairs with findings explained before extra work is booked."
+        },
+        {
+          "title": "MOT preparation & vehicle safety checks",
+          "blurb": "Pre-MOT checks and preparation so advisories are dealt with before test day where possible."
+        },
+        {
+          "title": "Engine remapping & general autocare",
+          "blurb": "Remapping and general autocare carried out carefully, with clear notes on what has changed."
+        }
+      ],
+      "steps": [
+        { "title": "Book the vehicle in", "blurb": "Share the registration, symptoms and the date you need the car back." },
+        { "title": "Approve the written findings", "blurb": "Diagnostics and recommended repairs are confirmed before parts are ordered." },
+        { "title": "Collect a road-ready car", "blurb": "Work is completed and the vehicle is left ready for the road." }
+      ],
+      "heroNote": "MOT & garage services · Appleby-in-Westmorland"
+    },
+    {
+      "slug": "db-automotive-5e7d",
+      "displayName": "D&B Automotive",
+      "companyLtd": "D&B Automotive Ltd",
+      "companyFormal": "DIAGNOSTIC AND BASIC AUTOMOTIVE LIMITED",
+      "chNumber": "06937970",
+      "trade": "Vehicle diagnostics & auto repair",
+      "area": "Mitcham, London",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#0284c7",
+        "soft": "#e0f2fe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "DB",
+      "tagline": "Diagnostics first — then the repair that actually fixes it.",
+      "lead": "A clean one-page concept for electronic diagnostics, servicing and mechanical repairs for drivers around Mitcham.",
+      "heroImage": "garage-automotive.webp",
+      "services": [
+        {
+          "title": "Electronic vehicle diagnostics",
+          "blurb": "Fault codes and live data reviewed properly so the repair targets the real cause, not a guess."
+        },
+        {
+          "title": "Scheduled servicing & brake repairs",
+          "blurb": "Service schedules and brake work completed with clear parts notes and a tidy bay handover."
+        },
+        {
+          "title": "Mechanical fault finding & maintenance",
+          "blurb": "Mechanical issues traced, explained and repaired with a plan that fits how you use the car."
+        }
+      ],
+      "steps": [
+        { "title": "Describe the symptom", "blurb": "Warning lights, noises or recent work history help narrow the first checks." },
+        { "title": "Confirm the diagnostic plan", "blurb": "You get a written recommendation before wider repairs start." },
+        { "title": "Repair and road-check", "blurb": "The fix is completed and checked so the car leaves ready for daily use." }
+      ],
+      "heroNote": "Diagnostics & auto repair · Mitcham"
+    },
+    {
+      "slug": "problast-systems-6d2f",
+      "displayName": "Problast Systems",
+      "companyLtd": "Problast Systems Ltd",
+      "companyFormal": "PROBLAST SYSTEMS LTD",
+      "chNumber": "06941453",
+      "trade": "Concrete & screed pumping",
+      "area": "Kings Stanley & Gloucester, Gloucestershire",
+      "palette": {
+        "ink": "#292524",
+        "accent": "#ea580c",
+        "soft": "#ffedd5",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "PB",
+      "tagline": "Concrete and screed pumping for sites that are hard to reach.",
+      "lead": "A site-ready one-page concept for concrete and screed pumping across Kings Stanley, Gloucester and the wider county.",
+      "heroImage": "concrete-pumping.webp",
+      "services": [
+        {
+          "title": "Commercial & residential concrete pumping",
+          "blurb": "Pumped concrete pours for slabs, foundations and structural works where barrows and chutes will not reach."
+        },
+        {
+          "title": "Liquid & traditional screed pumping",
+          "blurb": "Screed placed evenly for floors that need a consistent level before finishes go down."
+        },
+        {
+          "title": "Hard-to-access pours & site support",
+          "blurb": "Restricted-access pours planned around hose runs, timing and the rest of the site programme."
+        }
+      ],
+      "steps": [
+        { "title": "Share the pour details", "blurb": "Volume, access, levels and pour window are enough to start planning the pump setup." },
+        { "title": "Confirm logistics on site", "blurb": "Hose routes, wash-out and arrival timing are agreed before the pour day." },
+        { "title": "Pump and leave the deck ready", "blurb": "Material is placed carefully and the pour area is left ready for the next trade." }
+      ],
+      "heroNote": "Concrete & screed pumping · Gloucestershire"
+    }
+  ]
+}

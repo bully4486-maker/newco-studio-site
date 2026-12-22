@@ -35,11 +35,21 @@
         }
       ],
       "steps": [
-        { "title": "Tell us the property", "blurb": "Share the address type, access notes and how often you want the work done." },
-        { "title": "Agree a clear visit plan", "blurb": "You get a plain written plan for the clean, timing and what is included." },
-        { "title": "We clean and leave tidy", "blurb": "Glass, frames and agreed exterior areas are finished carefully, with no leftover mess." }
+        {
+          "title": "Tell us the property",
+          "blurb": "Share the address type, access notes and how often you want the work done."
+        },
+        {
+          "title": "Agree a clear visit plan",
+          "blurb": "You get a plain written plan for the clean, timing and what is included."
+        },
+        {
+          "title": "We clean and leave tidy",
+          "blurb": "Glass, frames and agreed exterior areas are finished carefully, with no leftover mess."
+        }
       ],
-      "heroNote": "Local window & exterior cleaning · Didcot"
+      "heroNote": "Local window & exterior cleaning \u00b7 Didcot",
+      "heroImage": "window-cleaning.webp"
     },
     {
       "slug": "neales-taxis-b8c1",
@@ -74,11 +84,21 @@
         }
       ],
       "steps": [
-        { "title": "Send the journey details", "blurb": "Pickup, drop-off, date, time and passenger count — that is enough to start." },
-        { "title": "Confirm the booking", "blurb": "You receive a clear confirmation with timing and meeting notes." },
-        { "title": "Ride as planned", "blurb": "The driver arrives for the booked slot and takes you where you need to go." }
+        {
+          "title": "Send the journey details",
+          "blurb": "Pickup, drop-off, date, time and passenger count \u2014 that is enough to start."
+        },
+        {
+          "title": "Confirm the booking",
+          "blurb": "You receive a clear confirmation with timing and meeting notes."
+        },
+        {
+          "title": "Ride as planned",
+          "blurb": "The driver arrives for the booked slot and takes you where you need to go."
+        }
       ],
-      "heroNote": "Taxi & private hire · High Wycombe & Amersham"
+      "heroNote": "Taxi & private hire \u00b7 High Wycombe & Amersham",
+      "heroImage": "taxi-private-hire.webp"
     },
     {
       "slug": "hammond-construction-c3e7",
@@ -113,11 +133,21 @@
         }
       ],
       "steps": [
-        { "title": "Walk through the brief", "blurb": "We review the space, drawings if you have them, and what success looks like." },
-        { "title": "Lock the written scope", "blurb": "Materials, stages and programme are agreed in writing before work starts." },
-        { "title": "Build and hand over tidy", "blurb": "Work is completed to the agreed scope, with a clean handover at the end." }
+        {
+          "title": "Walk through the brief",
+          "blurb": "We review the space, drawings if you have them, and what success looks like."
+        },
+        {
+          "title": "Lock the written scope",
+          "blurb": "Materials, stages and programme are agreed in writing before work starts."
+        },
+        {
+          "title": "Build and hand over tidy",
+          "blurb": "Work is completed to the agreed scope, with a clean handover at the end."
+        }
       ],
-      "heroNote": "Construction & electrical · Oxford & High Wycombe"
+      "heroNote": "Construction & electrical \u00b7 Oxford & High Wycombe",
+      "heroImage": "construction-building.webp"
     },
     {
       "slug": "gb-fencing-landscaping-d9a5",
@@ -152,11 +182,21 @@
         }
       ],
       "steps": [
-        { "title": "Measure the outdoor space", "blurb": "We note levels, access and the boundary lines that matter." },
-        { "title": "Agree materials and finish", "blurb": "You choose fencing style, paving or planting direction with a written plan." },
-        { "title": "Install and leave ready", "blurb": "The work is installed carefully and the site is left clear for everyday use." }
+        {
+          "title": "Measure the outdoor space",
+          "blurb": "We note levels, access and the boundary lines that matter."
+        },
+        {
+          "title": "Agree materials and finish",
+          "blurb": "You choose fencing style, paving or planting direction with a written plan."
+        },
+        {
+          "title": "Install and leave ready",
+          "blurb": "The work is installed carefully and the site is left clear for everyday use."
+        }
       ],
-      "heroNote": "Fencing & landscaping · Derby"
+      "heroNote": "Fencing & landscaping \u00b7 Derby",
+      "heroImage": "fencing-landscaping.webp"
     },
     {
       "slug": "thanet-building-groundworks-e2f4",
@@ -191,11 +231,21 @@
         }
       ],
       "steps": [
-        { "title": "Assess levels and access", "blurb": "Ground conditions, falls and site access are checked before materials are ordered." },
-        { "title": "Set the build sequence", "blurb": "You get a clear order of works for base, drainage and finishing layers." },
-        { "title": "Complete the outdoor finish", "blurb": "Surfaces are finished cleanly and left ready for daily use." }
+        {
+          "title": "Assess levels and access",
+          "blurb": "Ground conditions, falls and site access are checked before materials are ordered."
+        },
+        {
+          "title": "Set the build sequence",
+          "blurb": "You get a clear order of works for base, drainage and finishing layers."
+        },
+        {
+          "title": "Complete the outdoor finish",
+          "blurb": "Surfaces are finished cleanly and left ready for daily use."
+        }
       ],
-      "heroNote": "Building & groundworks · Margate & Thanet"
+      "heroNote": "Building & groundworks \u00b7 Margate & Thanet",
+      "heroImage": "paving-groundworks.webp"
     },
     {
       "slug": "innolight-f6b8",
@@ -222,7 +272,7 @@
         },
         {
           "title": "Interior & exterior lighting schemes",
-          "blurb": "Practical lighting layouts for workplaces, homes and outdoor areas — bright where needed, restrained elsewhere."
+          "blurb": "Practical lighting layouts for workplaces, homes and outdoor areas \u2014 bright where needed, restrained elsewhere."
         },
         {
           "title": "Testing, upgrades & fault finding",
@@ -230,11 +280,21 @@
         }
       ],
       "steps": [
-        { "title": "Describe the electrical brief", "blurb": "Send photos, drawings or a short note on what is failing or what you want installed." },
-        { "title": "Receive a written plan", "blurb": "Scope, materials and timing are confirmed before work is booked in." },
-        { "title": "Install, test and hand over", "blurb": "Work is completed, tested and left with the paperwork that belongs with the job." }
+        {
+          "title": "Describe the electrical brief",
+          "blurb": "Send photos, drawings or a short note on what is failing or what you want installed."
+        },
+        {
+          "title": "Receive a written plan",
+          "blurb": "Scope, materials and timing are confirmed before work is booked in."
+        },
+        {
+          "title": "Install, test and hand over",
+          "blurb": "Work is completed, tested and left with the paperwork that belongs with the job."
+        }
       ],
-      "heroNote": "Electrical & lighting · Stevenage"
+      "heroNote": "Electrical & lighting \u00b7 Stevenage",
+      "heroImage": "electrical-lighting.webp"
     },
     {
       "slug": "reactive-roofing-uk-7a3d",
@@ -269,11 +329,21 @@
         }
       ],
       "steps": [
-        { "title": "Share the roof problem", "blurb": "Photos of the leak, age of the covering and access notes help narrow the cause quickly." },
-        { "title": "Agree the repair or install", "blurb": "You get a written recommendation for repair, partial strip or full covering." },
-        { "title": "Make the roof weather-tight", "blurb": "Work is completed carefully and left weather-tight with clear aftercare notes." }
+        {
+          "title": "Share the roof problem",
+          "blurb": "Photos of the leak, age of the covering and access notes help narrow the cause quickly."
+        },
+        {
+          "title": "Agree the repair or install",
+          "blurb": "You get a written recommendation for repair, partial strip or full covering."
+        },
+        {
+          "title": "Make the roof weather-tight",
+          "blurb": "Work is completed carefully and left weather-tight with clear aftercare notes."
+        }
       ],
-      "heroNote": "Roofing repairs & installs · Potters Bar"
+      "heroNote": "Roofing repairs & installs \u00b7 Potters Bar",
+      "heroImage": "roofing.webp"
     },
     {
       "slug": "i-glazing-8c5e",
@@ -308,11 +378,21 @@
         }
       ],
       "steps": [
-        { "title": "Measure and advise", "blurb": "Openings are surveyed and options explained in plain language." },
-        { "title": "Confirm styles and glass", "blurb": "Frame colour, glass type and fitting date are agreed in writing." },
-        { "title": "Fit and finish the openings", "blurb": "Units are installed carefully and the surrounds are left clean." }
+        {
+          "title": "Measure and advise",
+          "blurb": "Openings are surveyed and options explained in plain language."
+        },
+        {
+          "title": "Confirm styles and glass",
+          "blurb": "Frame colour, glass type and fitting date are agreed in writing."
+        },
+        {
+          "title": "Fit and finish the openings",
+          "blurb": "Units are installed carefully and the surrounds are left clean."
+        }
       ],
-      "heroNote": "Glazing, windows & porches · Slough"
+      "heroNote": "Glazing, windows & porches \u00b7 Slough",
+      "heroImage": "glazing-windows.webp"
     },
     {
       "slug": "tb-joinery-9d1b",
@@ -347,11 +427,21 @@
         }
       ],
       "steps": [
-        { "title": "Review the joinery brief", "blurb": "Send room photos, sizes or a sketch of the timber work you need." },
-        { "title": "Agree timber and finish", "blurb": "Material, profile and fitting sequence are confirmed before fabrication." },
-        { "title": "Install and leave flush", "blurb": "Joinery is fitted, adjusted and left ready for decoration or daily use." }
+        {
+          "title": "Review the joinery brief",
+          "blurb": "Send room photos, sizes or a sketch of the timber work you need."
+        },
+        {
+          "title": "Agree timber and finish",
+          "blurb": "Material, profile and fitting sequence are confirmed before fabrication."
+        },
+        {
+          "title": "Install and leave flush",
+          "blurb": "Joinery is fitted, adjusted and left ready for decoration or daily use."
+        }
       ],
-      "heroNote": "Joinery installation · Montrose, Angus"
+      "heroNote": "Joinery installation \u00b7 Montrose, Angus",
+      "heroImage": "joinery-carpentry.webp"
     },
     {
       "slug": "invest-property-specialists-4e6a",
@@ -386,11 +476,21 @@
         }
       ],
       "steps": [
-        { "title": "Walk the rooms", "blurb": "We note layout, services and the finish level you want across the project." },
-        { "title": "Lock products and programme", "blurb": "Kitchen, bathroom and flooring choices are confirmed with a clear install order." },
-        { "title": "Fit and hand over complete", "blurb": "Rooms are finished together and left ready for everyday living." }
+        {
+          "title": "Walk the rooms",
+          "blurb": "We note layout, services and the finish level you want across the project."
+        },
+        {
+          "title": "Lock products and programme",
+          "blurb": "Kitchen, bathroom and flooring choices are confirmed with a clear install order."
+        },
+        {
+          "title": "Fit and hand over complete",
+          "blurb": "Rooms are finished together and left ready for everyday living."
+        }
       ],
-      "heroNote": "Kitchens, bathrooms & flooring · Newbury & Thatcham"
+      "heroNote": "Kitchens, bathrooms & flooring \u00b7 Newbury & Thatcham",
+      "heroImage": "kitchen-bathroom.webp"
     }
   ]
 }

@@ -6,16 +6,23 @@
  *   node scripts/build_previews.mjs
  *   node scripts/build_previews.mjs --mode marketplace
  *   node scripts/build_previews.mjs --data scripts/batch1_10.json
+ *   node scripts/build_previews.mjs --data scripts/batch2_10.json
+ *
+ * Default (no --data): builds both batch1_10.json and batch2_10.json (20 pages).
  */
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
+const DEFAULT_BATCHES = [
+  join(__dirname, "batch1_10.json"),
+  join(__dirname, "batch2_10.json"),
+];
 
 function parseArgs(argv) {
-  const out = { mode: null, data: join(__dirname, "batch1_10.json") };
+  const out = { mode: null, data: null };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--mode") out.mode = argv[++i];
@@ -90,80 +97,79 @@ function serviceIcon(slug, i, accent) {
       `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
       `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28h28M8 28l6-10 6 6 6-12 6 16" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     ],
+    "twb-electrical-3b7c": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28V12h6l4 6 4-6h6v16" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 10v2M20 24v6M12 18h2M26 18h2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "igb-security-5a9d": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="18" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="17" cy="19" r="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M26 16h6v8h-6M29 24v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="10" width="16" height="22" rx="2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="24" cy="21" r="1.5" fill="${s}"/><path d="M16 14h8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18l10-8 10 8v12H10V18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 30v-8h8v8" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "ambient-acoustics-7e2a": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 8v24M16 8v24M22 8v24M28 8v24" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M8 12h24M8 28h24" stroke="${s}" stroke-width="1.5" opacity=".5"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28c8-12 16-12 24 0" fill="none" stroke="${s}" stroke-width="2"/><circle cx="20" cy="14" r="4" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="20" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 16h16M12 21h12M12 26h10" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "asec-security-systems-4c8f": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l12 6v8c0 7-5 12-12 14-7-2-12-7-12-14v-8l12-6z" fill="none" stroke="${s}" stroke-width="2"/><path d="M15 20l3 3 7-7" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="18" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="17" cy="19" r="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M26 16h6v8h-6" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2M20 28v2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "gam-electrical-9b1e": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 6l-6 14h8l-4 14 14-18h-8l4-10z" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 28V12h6l4 6 4-6h6v16" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    ],
+    "rainbow-heat-power-6f3b": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="10" width="16" height="22" rx="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 16h8M16 21h8M16 26h5" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V16h8v12M18 22h12v6H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c-2 6-8 10-8 16a8 8 0 0016 0c0-6-6-10-8-16z" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "highklass-services-2d5a": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V12l4-4 4 4v18M20 30V12l4-4 4 4v18M8 18h24M8 24h24" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c-2 6-8 10-8 16a8 8 0 0016 0c0-6-6-10-8-16z" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 7v26M7 20h26" stroke="${s}" stroke-width="2"/><path d="M11 11l6 4" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "courtfield-garage-8a4c": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24h24l-2-8H10l-2 8z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="13" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="27" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 16l2-4h8l2 4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28V12h16v16" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 18h16M18 12v16" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 12v8l5 3" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "db-automotive-5e7d": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="10" width="20" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 28h12M17 24v4M23 24v4" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M14 15h8M14 19h5" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24h24l-2-8H10l-2 8z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="13" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="27" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28l4-16h8l4 16" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 20h8" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "problast-systems-6d2f": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M8 30l4-10h16l4 10" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 20c4-8 8-8 12 0" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V14h8v14M16 20h8v8h-8M24 16h8v12h-8" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18h20l-2 12H12L10 18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 18V12h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+
   };
   const icons = sets[slug] || sets["am-window-cleaning-a4f2"];
   return icons[i % icons.length];
 }
 
-/** Trade-matched hero showcase: layered CSS card + compact architectural SVG */
+/** Trade-matched hero showcase: locally bundled trade photography */
 function heroShowcase(p) {
-  const ink = p.palette.ink;
-  const acc = p.palette.accent;
-  const soft = p.palette.soft;
   const chips = p.services
     .slice(0, 3)
     .map((s) => `<span class="scope-chip">${esc(s.title)}</span>`)
     .join("");
-
-  const art = {
-    "am-window-cleaning-a4f2": {
-      label: "Elevation preview",
-      caption: "Sunlit shopfront glass · Didcot",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#e0f2fe" stop-opacity=".9"/></linearGradient></defs><rect width="320" height="200" fill="url(#sky)"/><rect x="28" y="36" width="264" height="140" rx="6" fill="${ink}"/><rect x="40" y="48" width="110" height="90" fill="url(#glass)" stroke="#fff" stroke-opacity=".35"/><rect x="168" y="48" width="110" height="90" fill="url(#glass)" stroke="#fff" stroke-opacity=".35"/><path d="M40 93h110M168 93h110M95 48v90M223 48v90" stroke="${ink}" stroke-opacity=".25" stroke-width="1.5"/><path d="M52 60l28 18" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><rect x="40" y="148" width="238" height="16" fill="${acc}" opacity=".85"/><circle cx="268" cy="52" r="14" fill="#fde68a" opacity=".85"/></svg>`,
-    },
-    "neales-taxis-b8c1": {
-      label: "Route summary",
-      caption: "Pre-booked pickup · Buckinghamshire",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${soft}"/><rect x="24" y="28" width="272" height="144" rx="14" fill="#fff" stroke="${ink}" stroke-opacity=".1"/><circle cx="64" cy="72" r="10" fill="${acc}"/><circle cx="256" cy="128" r="10" fill="${ink}"/><path d="M74 76c40 8 70 40 172 48" fill="none" stroke="${acc}" stroke-width="3" stroke-dasharray="6 5"/><rect x="48" y="150" width="100" height="10" rx="5" fill="${ink}" opacity=".12"/><rect x="172" y="150" width="100" height="10" rx="5" fill="${acc}" opacity=".25"/><path d="M40 48h80M40 58h56" stroke="${ink}" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/></svg>`,
-    },
-    "hammond-construction-c3e7": {
-      label: "Project elevation",
-      caption: "Architectural scope · Oxford",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f5efe6"/><g stroke="${ink}" stroke-width="1.4" fill="none" opacity=".35"><path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g><path d="M48 168V88l72-48 72 48v80H48z" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M120 40v128M48 88h144" stroke="${ink}" stroke-width="1.5" opacity=".5"/><rect x="88" y="112" width="28" height="40" fill="${soft}" stroke="${ink}" stroke-width="1.5"/><rect x="200" y="100" width="72" height="68" fill="${ink}"/><rect x="212" y="112" width="20" height="16" fill="${acc}" opacity=".7"/><rect x="240" y="112" width="20" height="16" fill="${acc}" opacity=".45"/><rect x="212" y="136" width="48" height="8" fill="#fff" opacity=".2"/></svg>`,
-    },
-    "gb-fencing-landscaping-d9a5": {
-      label: "Garden elevation",
-      caption: "Timber boundary · Derby plots",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#86efac"/></linearGradient></defs><rect width="320" height="200" fill="#ecfdf5"/><rect x="0" y="130" width="320" height="70" fill="url(#lawn)"/><path d="M0 130c40-20 80-20 120 0s80 20 120 0 80-20 120 0" fill="none" stroke="#15803d" stroke-opacity=".35" stroke-width="2"/><g stroke="${ink}" stroke-width="2" fill="${acc}" fill-opacity=".15"><path d="M36 150V70l14-12 14 12v80M78 150V70l14-12 14 12v80M120 150V70l14-12 14 12v80M162 150V70l14-12 14 12v80M204 150V70l14-12 14 12v80"/><path d="M36 98h182M36 118h182"/></g><circle cx="268" cy="88" r="22" fill="#fde68a" opacity=".7"/><path d="M248 150c8-28 28-28 36 0" fill="#166534" opacity=".45"/></svg>`,
-    },
-    "thanet-building-groundworks-e2f4": {
-      label: "Site section",
-      caption: "Drive & levels · Thanet",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff7ed"/><path d="M0 150h320" stroke="${ink}" stroke-opacity=".2"/><path d="M24 150l40-36h80l36 20h100l40 16" fill="none" stroke="${acc}" stroke-width="3"/><rect x="48" y="88" width="72" height="62" fill="${ink}"/><rect x="56" y="98" width="22" height="18" fill="${soft}"/><rect x="84" y="98" width="22" height="18" fill="${soft}"/><rect x="160" y="120" width="120" height="30" fill="${ink}" opacity=".85"/><g fill="${acc}" opacity=".55"><rect x="168" y="128" width="18" height="14"/><rect x="194" y="128" width="18" height="14"/><rect x="220" y="128" width="18" height="14"/><rect x="246" y="128" width="18" height="14"/></g></svg>`,
-    },
-    "innolight-f6b8": {
-      label: "Circuit diagram",
-      caption: "Lighting layout · Stevenage",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#ecfeff"/><rect x="28" y="28" width="264" height="144" rx="10" fill="#0f172a"/><g stroke="${acc}" stroke-width="2" fill="none"><path d="M60 60h200M60 100h200M60 140h80"/><circle cx="100" cy="60" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="100" cy="100" r="8"/><circle cx="220" cy="100" r="8"/><circle cx="100" cy="140" r="8"/><path d="M100 68v24M180 68v8c0 12-20 16-40 16"/></g><g fill="#fff" opacity=".9"><circle cx="100" cy="60" r="3"/><circle cx="180" cy="60" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="220" cy="100" r="3"/><circle cx="100" cy="140" r="3"/></g></svg>`,
-    },
-    "reactive-roofing-uk-7a3d": {
-      label: "Roof elevation",
-      caption: "Pitched covering · Potters Bar",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fafafa"/><path d="M40 140l120-88 120 88H40z" fill="${ink}"/><path d="M64 140V96l96-70 96 70v44" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M64 96h192" stroke="${acc}" stroke-width="4"/><g stroke="#fff" stroke-opacity=".25" stroke-width="1.5"><path d="M88 88l72-52 72 52M104 100l56-40 56 40M120 112l40-28 40 28"/></g><rect x="140" y="112" width="40" height="28" fill="${soft}" stroke="${ink}" stroke-width="1.5"/></svg>`,
-    },
-    "i-glazing-8c5e": {
-      label: "Glazing elevation",
-      caption: "Porch & frames · Slough",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f0fdfa"/><path d="M60 160V88l100-48 100 48v72H60z" fill="${ink}"/><path d="M88 160v-56h64v56M168 160V96h76v64" fill="none" stroke="#99f6e4" stroke-width="2"/><rect x="96" y="112" width="48" height="36" fill="#5eead4" opacity=".45"/><rect x="180" y="108" width="52" height="40" fill="#5eead4" opacity=".35"/><path d="M60 88h200" stroke="${acc}" stroke-width="3"/><rect x="128" y="148" width="24" height="12" fill="${acc}" opacity=".7"/></svg>`,
-    },
-    "tb-joinery-9d1b": {
-      label: "Joinery frame",
-      caption: "Timber detail · Montrose",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fafaf9"/><rect x="48" y="24" width="224" height="152" rx="4" fill="none" stroke="${ink}" stroke-width="10"/><rect x="68" y="44" width="184" height="112" fill="${soft}"/><path d="M68 100h184M160 44v112" stroke="${ink}" stroke-width="3" opacity=".35"/><rect x="86" y="58" width="56" height="28" fill="#fff" stroke="${acc}" stroke-width="2"/><rect x="178" y="58" width="56" height="28" fill="#fff" stroke="${acc}" stroke-width="2"/><circle cx="210" cy="120" r="4" fill="${acc}"/></svg>`,
-    },
-    "invest-property-specialists-4e6a": {
-      label: "Interior elevation",
-      caption: "Kitchen & bath layout · Newbury",
-      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f9fafb"/><rect x="24" y="36" width="272" height="128" rx="8" fill="#fff" stroke="${ink}" stroke-opacity=".12"/><rect x="40" y="52" width="100" height="72" fill="${soft}" stroke="${ink}" stroke-width="1.5"/><rect x="48" y="60" width="36" height="28" fill="#fff" stroke="${acc}" stroke-width="1.5"/><rect x="92" y="60" width="36" height="28" fill="#fff" stroke="${acc}" stroke-width="1.5"/><rect x="48" y="96" width="80" height="20" fill="${ink}" opacity=".12"/><rect x="160" y="52" width="120" height="96" fill="${ink}"/><rect x="176" y="68" width="40" height="52" rx="20" fill="${acc}" opacity=".55"/><rect x="228" y="72" width="36" height="8" fill="#fff" opacity=".25"/><rect x="228" y="88" width="36" height="8" fill="#fff" opacity=".18"/><rect x="228" y="104" width="28" height="8" fill="#fff" opacity=".12"/></svg>`,
-    },
-  };
-
-  const piece = art[p.slug] || art["am-window-cleaning-a4f2"];
-  return `<div class="hero-show fade" aria-label="${esc(piece.label)}">
-<div class="show-frame">${piece.svg}
+  const img = p.heroImage || "window-cleaning.webp";
+  const assetPath = `../assets/${img}`;
+  const label = p.trade;
+  const note = "Illustrative trade imagery — replaced with your real project photos on handover";
+  return `<div class="hero-show fade" aria-label="${esc(label)}">
+<div class="show-frame">
+<img class="show-photo" src="${esc(assetPath)}" alt="" width="1200" height="800" loading="eager" decoding="async">
+<div class="show-scrim" aria-hidden="true"></div>
 <div class="show-meta">
-<span class="show-pill">${esc(piece.label)}</span>
-<p class="show-cap">${esc(piece.caption)}</p>
+<span class="show-pill">${esc(label)}</span>
+<p class="show-cap">${esc(note)}</p>
 </div>
 </div>
 <div class="scope-row">${chips}</div>
@@ -240,7 +246,7 @@ a{color:var(--acc)}
 .banner-claim{flex:0 0 auto;display:inline-block;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:.78rem}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.brand{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
 .brand .mono{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;font-weight:700;font-size:1rem;line-height:1;letter-spacing:.03em;vertical-align:middle;background:linear-gradient(145deg,var(--ink),color-mix(in srgb,var(--ink) 68%,var(--acc)));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 22%,transparent)}
 .brand-copy{min-width:0;flex:1;line-height:1.25}
 .brand-copy strong{display:block;font-size:1.05rem;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
@@ -262,11 +268,12 @@ a{color:var(--acc)}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust i{font-style:normal;color:var(--acc);font-weight:800}
 .hero-show{display:flex;flex-direction:column;gap:12px}
-.show-frame{position:relative;border-radius:20px;overflow:hidden;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,#fff 18%,transparent);box-shadow:0 24px 48px color-mix(in srgb,#000 28%,transparent)}
-.show-frame svg{width:100%;height:auto;aspect-ratio:320/200}
-.show-meta{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.show-frame{position:relative;border-radius:16px;overflow:hidden;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,#fff 18%,transparent);box-shadow:0 18px 40px color-mix(in srgb,#000 26%,transparent)}
+.show-photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.show-scrim{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent 0%,rgba(15,23,42,.78) 100%);pointer-events:none}
+.show-meta{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:1}
 .show-pill{display:inline-flex;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:.02em}
-.show-cap{font-size:.74rem;color:#fff;font-weight:600;background:rgba(15,23,42,.78);padding:4px 10px;border-radius:999px}
+.show-cap{font-size:.72rem;color:#fff;font-weight:600;line-height:1.35;max-width:36ch;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .scope-row{display:flex;flex-wrap:wrap;gap:8px}
 .scope-chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,#fff 12%,transparent);border:1px solid color-mix(in srgb,#fff 20%,transparent);color:#fff;font-size:.72rem;font-weight:600}
 .section{padding:52px 0}
@@ -463,33 +470,53 @@ ${claimScript}
 `;
 }
 
-function main() {
-  const args = parseArgs(process.argv);
-  const data = JSON.parse(readFileSync(args.data, "utf8"));
-  const mode = args.mode || data.mode || "direct";
+function buildBatch(dataPath, modeOverride) {
+  const data = JSON.parse(readFileSync(dataPath, "utf8"));
+  const mode = modeOverride || data.mode || "direct";
   const baseUrl = data.baseUrl || "https://studio.newcopacks.co.uk";
   const prospects = data.prospects || [];
   if (!prospects.length) {
-    console.error("No prospects found in data file.");
+    console.error(`No prospects found in ${dataPath}`);
     process.exit(1);
   }
 
   const results = [];
   for (const p of prospects) {
+    if (!p.heroImage) {
+      console.error(`Missing heroImage for ${p.slug}`);
+      process.exit(1);
+    }
+    const assetFile = join(root, "preview", "assets", p.heroImage);
+    if (!existsSync(assetFile)) {
+      console.error(`Missing asset file for ${p.slug}: ${assetFile}`);
+      process.exit(1);
+    }
     const html = renderPage(p, { mode, baseUrl });
     const outDir = join(root, "preview", p.slug);
     mkdirSync(outDir, { recursive: true });
     const outFile = join(outDir, "index.html");
     writeFileSync(outFile, html, "utf8");
     const bytes = Buffer.byteLength(html, "utf8");
-    results.push({ slug: p.slug, bytes, kb: +(bytes / 1024).toFixed(2) });
-    if (bytes > 25 * 1024) {
-      console.warn(`WARN ${p.slug}: ${results.at(-1).kb} KB exceeds 25 KB target`);
+    results.push({ slug: p.slug, bytes, kb: +(bytes / 1024).toFixed(2), heroImage: p.heroImage });
+    if (bytes > 32 * 1024) {
+      console.warn(`WARN ${p.slug}: ${results.at(-1).kb} KB exceeds 32 KB HTML budget`);
     }
   }
+  return { mode, results };
+}
 
-  console.log(`Built ${results.length} preview pages (mode=${mode})`);
-  for (const r of results) console.log(`  ${r.slug}: ${r.kb} KB`);
+function main() {
+  const args = parseArgs(process.argv);
+  const files = args.data ? [args.data] : DEFAULT_BATCHES;
+  const all = [];
+  let mode = args.mode || "direct";
+  for (const file of files) {
+    const built = buildBatch(file, args.mode);
+    mode = built.mode;
+    all.push(...built.results);
+  }
+  console.log(`Built ${all.length} preview pages (mode=${mode})`);
+  for (const r of all) console.log(`  ${r.slug}: ${r.kb} KB ← ${r.heroImage}`);
 }
 
 main();
