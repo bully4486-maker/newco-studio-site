@@ -1,0 +1,396 @@
+{
+  "mode": "direct",
+  "baseUrl": "https://studio.newcopacks.co.uk",
+  "prospects": [
+    {
+      "slug": "am-window-cleaning-a4f2",
+      "displayName": "AM Window Cleaning",
+      "companyLtd": "AM Window Cleaning Ltd",
+      "companyFormal": "AM WINDOW CLEANING LIMITED",
+      "chNumber": "08494155",
+      "trade": "Window & exterior cleaning",
+      "area": "Didcot, Oxfordshire",
+      "palette": {
+        "ink": "#0f2942",
+        "accent": "#0284c7",
+        "soft": "#e8f4fb",
+        "paper": "#f7fbfe",
+        "muted": "#5b6b7c"
+      },
+      "initials": "AM",
+      "tagline": "Clear glass, tidy frames, reliable local cleaning.",
+      "lead": "A straightforward one-page site concept for residential and commercial exterior cleaning across Didcot and nearby Oxfordshire towns.",
+      "services": [
+        {
+          "title": "Residential window cleaning",
+          "blurb": "Regular and one-off cleans for homes, conservatories and hard-to-reach panes, finished with smear-free glass and wiped frames."
+        },
+        {
+          "title": "Commercial glass & frames",
+          "blurb": "Shopfronts, offices and shared buildings kept presentable with scheduled cleans that fit around opening hours."
+        },
+        {
+          "title": "Gutter, fascia & conservatory exterior cleaning",
+          "blurb": "Clear gutters, wash fascias and refresh conservatory exteriors so the whole elevation looks cared for."
+        }
+      ],
+      "steps": [
+        { "title": "Tell us the property", "blurb": "Share the address type, access notes and how often you want the work done." },
+        { "title": "Agree a clear visit plan", "blurb": "You get a plain written plan for the clean, timing and what is included." },
+        { "title": "We clean and leave tidy", "blurb": "Glass, frames and agreed exterior areas are finished carefully, with no leftover mess." }
+      ],
+      "heroNote": "Local window & exterior cleaning · Didcot"
+    },
+    {
+      "slug": "neales-taxis-b8c1",
+      "displayName": "Neale's Taxis",
+      "companyLtd": "Neale's Taxis Ltd",
+      "companyFormal": "NEALE'S TAXIS LIMITED",
+      "chNumber": "05550018",
+      "trade": "Taxi & private hire",
+      "area": "High Wycombe & Amersham, Buckinghamshire",
+      "palette": {
+        "ink": "#111827",
+        "accent": "#d97706",
+        "soft": "#fff7ed",
+        "paper": "#fafafa",
+        "muted": "#6b7280"
+      },
+      "initials": "NT",
+      "tagline": "Pre-booked local travel you can plan around.",
+      "lead": "A clean booking-led landing page concept for private hire across High Wycombe, Amersham and the wider Buckinghamshire area.",
+      "services": [
+        {
+          "title": "Local journeys & pre-booked pickups",
+          "blurb": "School runs, appointments and town-to-town trips booked ahead so the car arrives when you need it."
+        },
+        {
+          "title": "UK airport transfers",
+          "blurb": "Fixed-route transfers to major UK airports with clear pickup timing and luggage-friendly vehicles."
+        },
+        {
+          "title": "Business & regular account travel",
+          "blurb": "Repeat journeys for offices and regular travellers, with simple written booking details each time."
+        }
+      ],
+      "steps": [
+        { "title": "Send the journey details", "blurb": "Pickup, drop-off, date, time and passenger count — that is enough to start." },
+        { "title": "Confirm the booking", "blurb": "You receive a clear confirmation with timing and meeting notes." },
+        { "title": "Ride as planned", "blurb": "The driver arrives for the booked slot and takes you where you need to go." }
+      ],
+      "heroNote": "Taxi & private hire · High Wycombe & Amersham"
+    },
+    {
+      "slug": "hammond-construction-c3e7",
+      "displayName": "Hammond Construction",
+      "companyLtd": "Hammond Construction (Oxford) Ltd",
+      "companyFormal": "HAMMOND CONSTRUCTION (OXFORD) LIMITED",
+      "chNumber": "06426524",
+      "trade": "Construction, building & electrical services",
+      "area": "Oxford & High Wycombe, Buckinghamshire",
+      "palette": {
+        "ink": "#1c1917",
+        "accent": "#b45309",
+        "soft": "#f5efe6",
+        "paper": "#faf7f2",
+        "muted": "#78716c"
+      },
+      "initials": "HC",
+      "tagline": "Building work planned properly, finished carefully.",
+      "lead": "A professional one-page concept for commercial and domestic construction, refurbishment and electrical work across Oxford and High Wycombe.",
+      "services": [
+        {
+          "title": "Commercial & domestic building works",
+          "blurb": "Extensions, fit-outs and general building projects managed with a clear scope before tools come out."
+        },
+        {
+          "title": "Refurbishments & structural alterations",
+          "blurb": "Internal remodelling and structural changes planned around access, sequencing and a tidy site."
+        },
+        {
+          "title": "Electrical installations & maintenance",
+          "blurb": "New circuits, upgrades and maintenance tied into the wider build so the electrical work matches the programme."
+        }
+      ],
+      "steps": [
+        { "title": "Walk through the brief", "blurb": "We review the space, drawings if you have them, and what success looks like." },
+        { "title": "Lock the written scope", "blurb": "Materials, stages and programme are agreed in writing before work starts." },
+        { "title": "Build and hand over tidy", "blurb": "Work is completed to the agreed scope, with a clean handover at the end." }
+      ],
+      "heroNote": "Construction & electrical · Oxford & High Wycombe"
+    },
+    {
+      "slug": "gb-fencing-landscaping-d9a5",
+      "displayName": "G&B Fencing & Landscaping",
+      "companyLtd": "G&B Fencing & Landscaping Ltd",
+      "companyFormal": "G&B FENCING & LANDSCAPING LTD",
+      "chNumber": "12469709",
+      "trade": "Fencing & landscaping",
+      "area": "Derby",
+      "palette": {
+        "ink": "#14332a",
+        "accent": "#15803d",
+        "soft": "#e8f5ee",
+        "paper": "#f6faf7",
+        "muted": "#5f7268"
+      },
+      "initials": "GB",
+      "tagline": "Boundaries and gardens built to last outdoors.",
+      "lead": "A practical site concept for fencing, landscaping and grounds care for homes and commercial plots around Derby.",
+      "services": [
+        {
+          "title": "Domestic & commercial fencing",
+          "blurb": "Panel, closeboard and commercial boundary fencing set true, with gates and posts specified for the site."
+        },
+        {
+          "title": "Garden landscaping & patios",
+          "blurb": "Patios, planting beds and outdoor layout work that makes the garden easier to use and maintain."
+        },
+        {
+          "title": "Ongoing grounds & garden maintenance",
+          "blurb": "Regular grounds visits to keep lawns, edges and planted areas looking intentional through the year."
+        }
+      ],
+      "steps": [
+        { "title": "Measure the outdoor space", "blurb": "We note levels, access and the boundary lines that matter." },
+        { "title": "Agree materials and finish", "blurb": "You choose fencing style, paving or planting direction with a written plan." },
+        { "title": "Install and leave ready", "blurb": "The work is installed carefully and the site is left clear for everyday use." }
+      ],
+      "heroNote": "Fencing & landscaping · Derby"
+    },
+    {
+      "slug": "thanet-building-groundworks-e2f4",
+      "displayName": "Thanet Building and Groundworks",
+      "companyLtd": "Thanet Building and Groundworks Ltd",
+      "companyFormal": "THANET BUILDING AND GROUNDWORKS LIMITED",
+      "chNumber": "11345909",
+      "trade": "Building & groundworks",
+      "area": "Margate & Thanet, Kent",
+      "palette": {
+        "ink": "#1e293b",
+        "accent": "#c2410c",
+        "soft": "#ffedd5",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "TB",
+      "tagline": "Groundworks and outdoor building done in the right order.",
+      "lead": "A focused one-page concept for driveways, brickwork, drainage and garden building work across Margate and Thanet.",
+      "services": [
+        {
+          "title": "Block paving, patios & driveways",
+          "blurb": "Prepared bases and neat laying for driveways and patio areas that drain properly and look sharp."
+        },
+        {
+          "title": "Brickwork & garden fencing",
+          "blurb": "Garden walls, brick features and fencing that sit square with the rest of the outdoor space."
+        },
+        {
+          "title": "Groundworks, drainage & artificial turf",
+          "blurb": "Excavation, drainage runs and artificial turf installs planned so the finished surface stays usable."
+        }
+      ],
+      "steps": [
+        { "title": "Assess levels and access", "blurb": "Ground conditions, falls and site access are checked before materials are ordered." },
+        { "title": "Set the build sequence", "blurb": "You get a clear order of works for base, drainage and finishing layers." },
+        { "title": "Complete the outdoor finish", "blurb": "Surfaces are finished cleanly and left ready for daily use." }
+      ],
+      "heroNote": "Building & groundworks · Margate & Thanet"
+    },
+    {
+      "slug": "innolight-f6b8",
+      "displayName": "Innolight",
+      "companyLtd": "Innolight Ltd",
+      "companyFormal": "INNOLIGHT LTD",
+      "chNumber": "11168619",
+      "trade": "Electrical & lighting contracting",
+      "area": "Stevenage, Hertfordshire",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#0891b2",
+        "soft": "#ecfeff",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "IL",
+      "tagline": "Electrical contracting with lighting that earns its place.",
+      "lead": "A crisp contractor landing page concept for commercial and domestic electrical and lighting work in Stevenage and nearby Hertfordshire.",
+      "services": [
+        {
+          "title": "Commercial & domestic electrical contracting",
+          "blurb": "New installs, alterations and maintenance planned around safe isolation, testing and a tidy finish."
+        },
+        {
+          "title": "Interior & exterior lighting schemes",
+          "blurb": "Practical lighting layouts for workplaces, homes and outdoor areas — bright where needed, restrained elsewhere."
+        },
+        {
+          "title": "Testing, upgrades & fault finding",
+          "blurb": "Board upgrades, inspection work and fault finding explained in plain English before any wider works begin."
+        }
+      ],
+      "steps": [
+        { "title": "Describe the electrical brief", "blurb": "Send photos, drawings or a short note on what is failing or what you want installed." },
+        { "title": "Receive a written plan", "blurb": "Scope, materials and timing are confirmed before work is booked in." },
+        { "title": "Install, test and hand over", "blurb": "Work is completed, tested and left with the paperwork that belongs with the job." }
+      ],
+      "heroNote": "Electrical & lighting · Stevenage"
+    },
+    {
+      "slug": "reactive-roofing-uk-7a3d",
+      "displayName": "Reactive Roofing UK",
+      "companyLtd": "Reactive Roofing (UK) Ltd",
+      "companyFormal": "REACTIVE ROOFING (UK) LIMITED",
+      "chNumber": "06846109",
+      "trade": "Roofing repairs & installations",
+      "area": "Potters Bar, Hertfordshire",
+      "palette": {
+        "ink": "#27272a",
+        "accent": "#b91c1c",
+        "soft": "#fef2f2",
+        "paper": "#fafafa",
+        "muted": "#71717a"
+      },
+      "initials": "RR",
+      "tagline": "Roof repairs and installs handled before the next storm.",
+      "lead": "A direct one-page concept for pitched and flat roofing, leak diagnosis and preventative maintenance around Potters Bar.",
+      "services": [
+        {
+          "title": "Pitched & flat roof installations",
+          "blurb": "New coverings and replacements specified for the roof type, with detailing that protects edges and junctions."
+        },
+        {
+          "title": "Leak diagnosis & roof repairs",
+          "blurb": "Trace the water path, repair the failed point and make good surrounding coverings so the leak stays fixed."
+        },
+        {
+          "title": "Guttering, leadwork & preventative maintenance",
+          "blurb": "Gutters, flashings and seasonal checks that stop small roof issues becoming ceiling damage."
+        }
+      ],
+      "steps": [
+        { "title": "Share the roof problem", "blurb": "Photos of the leak, age of the covering and access notes help narrow the cause quickly." },
+        { "title": "Agree the repair or install", "blurb": "You get a written recommendation for repair, partial strip or full covering." },
+        { "title": "Make the roof weather-tight", "blurb": "Work is completed carefully and left weather-tight with clear aftercare notes." }
+      ],
+      "heroNote": "Roofing repairs & installs · Potters Bar"
+    },
+    {
+      "slug": "i-glazing-8c5e",
+      "displayName": "I Glazing",
+      "companyLtd": "I Glazing Ltd",
+      "companyFormal": "I GLAZING LTD",
+      "chNumber": "08236970",
+      "trade": "Glazing, windows & porches",
+      "area": "Slough, Berkshire",
+      "palette": {
+        "ink": "#0f3d3e",
+        "accent": "#0d9488",
+        "soft": "#ccfbf1",
+        "paper": "#f0fdfa",
+        "muted": "#5f7473"
+      },
+      "initials": "IG",
+      "tagline": "Windows, porches and glass upgrades fitted cleanly.",
+      "lead": "A polished one-page concept for double glazing, porches and sealed-unit work for homes around Slough.",
+      "services": [
+        {
+          "title": "Double glazing & window replacement",
+          "blurb": "Surveyed replacements that improve comfort and finish, with frames installed square and sealed properly."
+        },
+        {
+          "title": "Front porches & entrance doors",
+          "blurb": "Porch builds and entrance door upgrades that make the front of the house warmer and more welcoming."
+        },
+        {
+          "title": "Glass repairs & sealed-unit upgrades",
+          "blurb": "Fogged units, damaged panes and targeted glass upgrades without forcing a full window replacement."
+        }
+      ],
+      "steps": [
+        { "title": "Measure and advise", "blurb": "Openings are surveyed and options explained in plain language." },
+        { "title": "Confirm styles and glass", "blurb": "Frame colour, glass type and fitting date are agreed in writing." },
+        { "title": "Fit and finish the openings", "blurb": "Units are installed carefully and the surrounds are left clean." }
+      ],
+      "heroNote": "Glazing, windows & porches · Slough"
+    },
+    {
+      "slug": "tb-joinery-9d1b",
+      "displayName": "T B Joinery",
+      "companyLtd": "T B Joinery Ltd",
+      "companyFormal": "T B JOINERY LIMITED",
+      "chNumber": "SC267642",
+      "trade": "Joinery installation",
+      "area": "Montrose, Angus (Scotland)",
+      "palette": {
+        "ink": "#292524",
+        "accent": "#a16207",
+        "soft": "#fef3c7",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "TJ",
+      "tagline": "Joinery fitted with care for homes and workplaces.",
+      "lead": "A warm, practical one-page concept for residential and commercial joinery installation around Montrose and Angus.",
+      "services": [
+        {
+          "title": "Internal doors, skirtings & finishing joinery",
+          "blurb": "Door hanging, architraves, skirtings and finishing timber that sits flush and looks intentional."
+        },
+        {
+          "title": "Kitchens, timber work & alterations",
+          "blurb": "Kitchen fitting support and timber alterations planned around existing walls, services and levels."
+        },
+        {
+          "title": "Bespoke residential & commercial joinery",
+          "blurb": "Made-to-measure joinery pieces installed carefully for homes, offices and light commercial spaces."
+        }
+      ],
+      "steps": [
+        { "title": "Review the joinery brief", "blurb": "Send room photos, sizes or a sketch of the timber work you need." },
+        { "title": "Agree timber and finish", "blurb": "Material, profile and fitting sequence are confirmed before fabrication." },
+        { "title": "Install and leave flush", "blurb": "Joinery is fitted, adjusted and left ready for decoration or daily use." }
+      ],
+      "heroNote": "Joinery installation · Montrose, Angus"
+    },
+    {
+      "slug": "invest-property-specialists-4e6a",
+      "displayName": "Invest Property Specialists",
+      "companyLtd": "Invest Property Specialists Ltd",
+      "companyFormal": "INVEST PROPERTY SPECIALISTS LTD",
+      "chNumber": "07278856",
+      "trade": "Kitchens, bathrooms & flooring",
+      "area": "Newbury & Thatcham, Berkshire",
+      "palette": {
+        "ink": "#1f2937",
+        "accent": "#059669",
+        "soft": "#d1fae5",
+        "paper": "#f9fafb",
+        "muted": "#6b7280"
+      },
+      "initials": "IP",
+      "tagline": "Kitchens, bathrooms and flooring finished as one project.",
+      "lead": "A conversion-focused one-page concept for kitchen, bathroom and flooring projects across Newbury and Thatcham.",
+      "services": [
+        {
+          "title": "Kitchen supply & complete fitting",
+          "blurb": "Cabinets, worktops and appliance positions planned together so the kitchen fits and works on day one."
+        },
+        {
+          "title": "Bathroom refurbishments & wetrooms",
+          "blurb": "Full bathroom updates and wetroom builds sequenced around waterproofing, tiling and sanitaryware."
+        },
+        {
+          "title": "Wood, laminate & tiled flooring installation",
+          "blurb": "Floor preparation and installation for wood, laminate and tile finishes that meet adjoining rooms cleanly."
+        }
+      ],
+      "steps": [
+        { "title": "Walk the rooms", "blurb": "We note layout, services and the finish level you want across the project." },
+        { "title": "Lock products and programme", "blurb": "Kitchen, bathroom and flooring choices are confirmed with a clear install order." },
+        { "title": "Fit and hand over complete", "blurb": "Rooms are finished together and left ready for everyday living." }
+      ],
+      "heroNote": "Kitchens, bathrooms & flooring · Newbury & Thatcham"
+    }
+  ]
+}

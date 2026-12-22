@@ -1,33 +1,41 @@
 User-agent: *
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /demos/
+Disallow: /preview/
 
 Sitemap: https://studio.newcopacks.co.uk/sitemap.xml
