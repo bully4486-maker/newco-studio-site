@@ -32,6 +32,11 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
+function townFromArea(area) {
+  const beforeComma = String(area).split(",")[0].trim();
+  return beforeComma || area;
+}
+
 function serviceIcon(slug, i, accent) {
   const s = accent;
   const sets = {
@@ -90,9 +95,87 @@ function serviceIcon(slug, i, accent) {
   return icons[i % icons.length];
 }
 
-function geometricPattern(ink) {
-  const c = encodeURIComponent(ink);
-  return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='${c}' stroke-opacity='.12' stroke-width='1.2'%3E%3Cpath d='M0 40h120M0 80h120M40 0v120M80 0v120'/%3E%3Cpath d='M0 0l120 120M120 0L0 120'/%3E%3C/g%3E%3C/svg%3E")`;
+/** Trade-matched hero showcase: layered CSS card + compact architectural SVG */
+function heroShowcase(p) {
+  const ink = p.palette.ink;
+  const acc = p.palette.accent;
+  const soft = p.palette.soft;
+  const chips = p.services
+    .slice(0, 3)
+    .map((s) => `<span class="scope-chip">${esc(s.title)}</span>`)
+    .join("");
+
+  const art = {
+    "am-window-cleaning-a4f2": {
+      label: "Elevation preview",
+      caption: "Sunlit shopfront glass · Didcot",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#e0f2fe" stop-opacity=".9"/></linearGradient></defs><rect width="320" height="200" fill="url(#sky)"/><rect x="28" y="36" width="264" height="140" rx="6" fill="${ink}"/><rect x="40" y="48" width="110" height="90" fill="url(#glass)" stroke="#fff" stroke-opacity=".35"/><rect x="168" y="48" width="110" height="90" fill="url(#glass)" stroke="#fff" stroke-opacity=".35"/><path d="M40 93h110M168 93h110M95 48v90M223 48v90" stroke="${ink}" stroke-opacity=".25" stroke-width="1.5"/><path d="M52 60l28 18" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><rect x="40" y="148" width="238" height="16" fill="${acc}" opacity=".85"/><circle cx="268" cy="52" r="14" fill="#fde68a" opacity=".85"/></svg>`,
+    },
+    "neales-taxis-b8c1": {
+      label: "Route summary",
+      caption: "Pre-booked pickup · Buckinghamshire",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${soft}"/><rect x="24" y="28" width="272" height="144" rx="14" fill="#fff" stroke="${ink}" stroke-opacity=".1"/><circle cx="64" cy="72" r="10" fill="${acc}"/><circle cx="256" cy="128" r="10" fill="${ink}"/><path d="M74 76c40 8 70 40 172 48" fill="none" stroke="${acc}" stroke-width="3" stroke-dasharray="6 5"/><rect x="48" y="150" width="100" height="10" rx="5" fill="${ink}" opacity=".12"/><rect x="172" y="150" width="100" height="10" rx="5" fill="${acc}" opacity=".25"/><path d="M40 48h80M40 58h56" stroke="${ink}" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/></svg>`,
+    },
+    "hammond-construction-c3e7": {
+      label: "Project elevation",
+      caption: "Architectural scope · Oxford",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f5efe6"/><g stroke="${ink}" stroke-width="1.4" fill="none" opacity=".35"><path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g><path d="M48 168V88l72-48 72 48v80H48z" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M120 40v128M48 88h144" stroke="${ink}" stroke-width="1.5" opacity=".5"/><rect x="88" y="112" width="28" height="40" fill="${soft}" stroke="${ink}" stroke-width="1.5"/><rect x="200" y="100" width="72" height="68" fill="${ink}"/><rect x="212" y="112" width="20" height="16" fill="${acc}" opacity=".7"/><rect x="240" y="112" width="20" height="16" fill="${acc}" opacity=".45"/><rect x="212" y="136" width="48" height="8" fill="#fff" opacity=".2"/></svg>`,
+    },
+    "gb-fencing-landscaping-d9a5": {
+      label: "Garden elevation",
+      caption: "Timber boundary · Derby plots",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#86efac"/></linearGradient></defs><rect width="320" height="200" fill="#ecfdf5"/><rect x="0" y="130" width="320" height="70" fill="url(#lawn)"/><path d="M0 130c40-20 80-20 120 0s80 20 120 0 80-20 120 0" fill="none" stroke="#15803d" stroke-opacity=".35" stroke-width="2"/><g stroke="${ink}" stroke-width="2" fill="${acc}" fill-opacity=".15"><path d="M36 150V70l14-12 14 12v80M78 150V70l14-12 14 12v80M120 150V70l14-12 14 12v80M162 150V70l14-12 14 12v80M204 150V70l14-12 14 12v80"/><path d="M36 98h182M36 118h182"/></g><circle cx="268" cy="88" r="22" fill="#fde68a" opacity=".7"/><path d="M248 150c8-28 28-28 36 0" fill="#166534" opacity=".45"/></svg>`,
+    },
+    "thanet-building-groundworks-e2f4": {
+      label: "Site section",
+      caption: "Drive & levels · Thanet",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff7ed"/><path d="M0 150h320" stroke="${ink}" stroke-opacity=".2"/><path d="M24 150l40-36h80l36 20h100l40 16" fill="none" stroke="${acc}" stroke-width="3"/><rect x="48" y="88" width="72" height="62" fill="${ink}"/><rect x="56" y="98" width="22" height="18" fill="${soft}"/><rect x="84" y="98" width="22" height="18" fill="${soft}"/><rect x="160" y="120" width="120" height="30" fill="${ink}" opacity=".85"/><g fill="${acc}" opacity=".55"><rect x="168" y="128" width="18" height="14"/><rect x="194" y="128" width="18" height="14"/><rect x="220" y="128" width="18" height="14"/><rect x="246" y="128" width="18" height="14"/></g></svg>`,
+    },
+    "innolight-f6b8": {
+      label: "Circuit diagram",
+      caption: "Lighting layout · Stevenage",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#ecfeff"/><rect x="28" y="28" width="264" height="144" rx="10" fill="#0f172a"/><g stroke="${acc}" stroke-width="2" fill="none"><path d="M60 60h200M60 100h200M60 140h80"/><circle cx="100" cy="60" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="100" cy="100" r="8"/><circle cx="220" cy="100" r="8"/><circle cx="100" cy="140" r="8"/><path d="M100 68v24M180 68v8c0 12-20 16-40 16"/></g><g fill="#fff" opacity=".9"><circle cx="100" cy="60" r="3"/><circle cx="180" cy="60" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="220" cy="100" r="3"/><circle cx="100" cy="140" r="3"/></g></svg>`,
+    },
+    "reactive-roofing-uk-7a3d": {
+      label: "Roof elevation",
+      caption: "Pitched covering · Potters Bar",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fafafa"/><path d="M40 140l120-88 120 88H40z" fill="${ink}"/><path d="M64 140V96l96-70 96 70v44" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M64 96h192" stroke="${acc}" stroke-width="4"/><g stroke="#fff" stroke-opacity=".25" stroke-width="1.5"><path d="M88 88l72-52 72 52M104 100l56-40 56 40M120 112l40-28 40 28"/></g><rect x="140" y="112" width="40" height="28" fill="${soft}" stroke="${ink}" stroke-width="1.5"/></svg>`,
+    },
+    "i-glazing-8c5e": {
+      label: "Glazing elevation",
+      caption: "Porch & frames · Slough",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f0fdfa"/><path d="M60 160V88l100-48 100 48v72H60z" fill="${ink}"/><path d="M88 160v-56h64v56M168 160V96h76v64" fill="none" stroke="#99f6e4" stroke-width="2"/><rect x="96" y="112" width="48" height="36" fill="#5eead4" opacity=".45"/><rect x="180" y="108" width="52" height="40" fill="#5eead4" opacity=".35"/><path d="M60 88h200" stroke="${acc}" stroke-width="3"/><rect x="128" y="148" width="24" height="12" fill="${acc}" opacity=".7"/></svg>`,
+    },
+    "tb-joinery-9d1b": {
+      label: "Joinery frame",
+      caption: "Timber detail · Montrose",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fafaf9"/><rect x="48" y="24" width="224" height="152" rx="4" fill="none" stroke="${ink}" stroke-width="10"/><rect x="68" y="44" width="184" height="112" fill="${soft}"/><path d="M68 100h184M160 44v112" stroke="${ink}" stroke-width="3" opacity=".35"/><rect x="86" y="58" width="56" height="28" fill="#fff" stroke="${acc}" stroke-width="2"/><rect x="178" y="58" width="56" height="28" fill="#fff" stroke="${acc}" stroke-width="2"/><circle cx="210" cy="120" r="4" fill="${acc}"/></svg>`,
+    },
+    "invest-property-specialists-4e6a": {
+      label: "Interior elevation",
+      caption: "Kitchen & bath layout · Newbury",
+      svg: `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#f9fafb"/><rect x="24" y="36" width="272" height="128" rx="8" fill="#fff" stroke="${ink}" stroke-opacity=".12"/><rect x="40" y="52" width="100" height="72" fill="${soft}" stroke="${ink}" stroke-width="1.5"/><rect x="48" y="60" width="36" height="28" fill="#fff" stroke="${acc}" stroke-width="1.5"/><rect x="92" y="60" width="36" height="28" fill="#fff" stroke="${acc}" stroke-width="1.5"/><rect x="48" y="96" width="80" height="20" fill="${ink}" opacity=".12"/><rect x="160" y="52" width="120" height="96" fill="${ink}"/><rect x="176" y="68" width="40" height="52" rx="20" fill="${acc}" opacity=".55"/><rect x="228" y="72" width="36" height="8" fill="#fff" opacity=".25"/><rect x="228" y="88" width="36" height="8" fill="#fff" opacity=".18"/><rect x="228" y="104" width="28" height="8" fill="#fff" opacity=".12"/></svg>`,
+    },
+  };
+
+  const piece = art[p.slug] || art["am-window-cleaning-a4f2"];
+  return `<div class="hero-show fade" aria-label="${esc(piece.label)}">
+<div class="show-frame">${piece.svg}
+<div class="show-meta">
+<span class="show-pill">${esc(piece.label)}</span>
+<p class="show-cap">${esc(piece.caption)}</p>
+</div>
+</div>
+<div class="scope-row">${chips}</div>
+</div>`;
+}
+
+function proofGallerySvg(ink, acc) {
+  return `<svg viewBox="0 0 280 160" aria-hidden="true"><rect width="280" height="160" rx="12" fill="color-mix(in srgb,${ink} 6%,#fff)"/><rect x="16" y="16" width="120" height="88" rx="8" fill="#fff" stroke="${ink}" stroke-opacity=".12"/><rect x="148" y="16" width="116" height="40" rx="8" fill="${acc}" opacity=".18"/><rect x="148" y="64" width="116" height="40" rx="8" fill="${ink}" opacity=".08"/><rect x="16" y="116" width="248" height="28" rx="8" fill="#fff" stroke="${ink}" stroke-opacity=".1"/><path d="M36 56l24-18 20 14 28-22 24 26" fill="none" stroke="${acc}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function proofReviewsSvg(ink, acc) {
+  return `<svg viewBox="0 0 280 160" aria-hidden="true"><rect width="280" height="160" rx="12" fill="color-mix(in srgb,${ink} 5%,#fff)"/><rect x="18" y="18" width="244" height="52" rx="10" fill="#fff" stroke="${ink}" stroke-opacity=".1"/><circle cx="42" cy="44" r="12" fill="${acc}" opacity=".25"/><rect x="64" y="34" width="100" height="8" rx="4" fill="${ink}" opacity=".12"/><rect x="64" y="50" width="160" height="6" rx="3" fill="${ink}" opacity=".08"/><rect x="18" y="82" width="244" height="52" rx="10" fill="#fff" stroke="${ink}" stroke-opacity=".1"/><circle cx="42" cy="108" r="12" fill="${ink}" opacity=".12"/><rect x="64" y="98" width="88" height="8" rx="4" fill="${ink}" opacity=".12"/><rect x="64" y="114" width="148" height="6" rx="3" fill="${ink}" opacity=".08"/></svg>`;
 }
 
 function renderPage(p, { mode, baseUrl }) {
@@ -102,8 +185,9 @@ function renderPage(p, { mode, baseUrl }) {
   const claimMailto = marketplace
     ? ""
     : `mailto:keith@newcopacks.co.uk?subject=${encodeURIComponent(`[CLAIM][${p.slug}] Preview Site Enquiry`)}`;
+  const town = townFromArea(p.area);
 
-  const banner = `<aside class="banner" role="note"><div class="banner-in"><p><strong>Private redesign preview by NewCo Studio</strong> — Prepared as an unsolicited concept for <strong>${esc(p.companyLtd)}</strong>. This is not their official website and is not affiliated with them. Not indexed by search engines and automatically removed after 30 days. Want it deleted now? Email <a href="${removeMailto}">keith@newcopacks.co.uk</a> and we will remove it within 24 hours.</p><a class="banner-claim" href="#claim">Claim for £99 / £199</a></div></aside>`;
+  const banner = `<aside class="banner" role="note"><div class="banner-in"><p><strong>Private redesign preview by NewCo Studio</strong> — Prepared as an unsolicited concept for <strong>${esc(p.companyLtd)}</strong>. This is not their official website and is not affiliated with them. Not indexed by search engines and automatically removed after 30 days. Want it deleted now? Email <a href="${removeMailto}">keith@newcopacks.co.uk</a> and we will remove it within 24 hours.</p><a class="banner-claim" href="#claim">Claim £99 / £199</a></div></aside>`;
 
   const contactBlock = marketplace
     ? `<p class="claim-alt">Prefer to reply on the platform listing? Use the message button there — off-platform contact details are removed in marketplace mode.</p>`
@@ -129,6 +213,7 @@ function renderPage(p, { mode, baseUrl }) {
   const services = p.services
     .map(
       (s, i) => `<article class="card">
+<div class="card-bar" aria-hidden="true"></div>
 <div class="ico">${serviceIcon(p.slug, i, p.palette.accent)}</div>
 <h3>${esc(s.title)}</h3>
 <p>${esc(s.blurb)}</p>
@@ -138,72 +223,91 @@ function renderPage(p, { mode, baseUrl }) {
 
   const steps = p.steps
     .map(
-      (s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><strong>${esc(s.title)}</strong><p>${esc(s.blurb)}</p></div></li>`
+      (s, i) =>
+        `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><strong>${esc(s.title)}</strong><p>${esc(s.blurb)}</p></div></li>`
     )
     .join("\n");
 
-  const css = `:root{--ink:${p.palette.ink};--acc:${p.palette.accent};--soft:${p.palette.soft};--paper:${p.palette.paper};--muted:${p.palette.muted};--line:color-mix(in srgb,var(--ink) 12%,transparent)}
+  const css = `:root{--ink:${p.palette.ink};--acc:${p.palette.accent};--soft:${p.palette.soft};--paper:${p.palette.paper};--muted:${p.palette.muted};--line:color-mix(in srgb,var(--ink) 12%,transparent);--font:"Avenir Next","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body{font:16px/1.55 var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:var(--acc)}
-.banner{position:sticky;top:0;z-index:50;background:var(--ink);color:#f8fafc;font-size:.84rem;line-height:1.45;border-bottom:3px solid var(--acc)}
-.banner-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.banner{position:sticky;top:0;z-index:50;background:var(--ink);color:#f8fafc;font-size:.76rem;line-height:1.35;border-bottom:2px solid var(--acc)}
+.banner-in{max-width:1120px;margin:0 auto;padding:7px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .banner a{color:#fff;text-underline-offset:2px}
-.banner-claim{flex:0 0 auto;display:inline-block;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px;white-space:nowrap}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.mono{flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--acc)));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.04em;font-size:1rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.brand strong{display:block;font-size:1.05rem;letter-spacing:-.01em}
-.brand span{display:block;font-size:.78rem;color:var(--muted)}
+.banner-claim{flex:0 0 auto;display:inline-block;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:.78rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.brand .mono{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;font-weight:700;font-size:1rem;line-height:1;letter-spacing:.03em;vertical-align:middle;background:linear-gradient(145deg,var(--ink),color-mix(in srgb,var(--ink) 68%,var(--acc)));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 22%,transparent)}
+.brand-copy{min-width:0;flex:1;line-height:1.25}
+.brand-copy strong{display:block;font-size:1.05rem;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.brand-copy span{display:block;font-size:.78rem;color:var(--muted);line-height:1.25}
 .nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-size:.92rem;font-weight:600}
-.hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;background:linear-gradient(145deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 82%,var(--acc)) 100%);color:#fff;margin-bottom:8px}
-.hero:before{content:"";position:absolute;inset:0;background-image:${geometricPattern(p.palette.accent)};opacity:.9;pointer-events:none}
-.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:18px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:40px;transform:rotate(18deg);pointer-events:none}
-.hero-in{position:relative;z-index:1;padding:42px 16px 48px;max-width:1100px;margin:0 auto;display:grid;gap:22px}
-@media(min-width:860px){.hero-in{grid-template-columns:1.2fr .8fr;align-items:end;padding:56px 16px 64px}}
-.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:12px;font-weight:700}
-.hero h1{font-size:clamp(1.85rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.02em;max-width:16ch;margin-bottom:12px}
-.hero .tag{font-size:1.05rem;max-width:42ch;opacity:.92;margin-bottom:22px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;background:linear-gradient(145deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 78%,var(--acc)) 55%,color-mix(in srgb,var(--ink) 88%,#000) 100%);color:#ffffff;margin-bottom:4px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 85% 20%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 55%),radial-gradient(ellipse 50% 40% at 10% 90%,color-mix(in srgb,#fff 8%,transparent),transparent 50%);pointer-events:none}
+.hero-in{position:relative;z-index:1;padding:28px 16px 40px;max-width:1120px;margin:0 auto;display:grid;gap:28px}
+@media(min-width:860px){.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding:44px 16px 56px;gap:36px}}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:14px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#fff 14%,transparent);color:#ffffff;border:1px solid color-mix(in srgb,#fff 22%,transparent)}
+.hero h1{font-size:clamp(2.05rem,4.2vw,3.25rem);line-height:1.07;letter-spacing:-.03em;max-width:14ch;margin-bottom:12px;color:#ffffff;font-weight:800}
+.hero .tag{font-size:1.05rem;max-width:38ch;color:color-mix(in srgb,#ffffff 92%,transparent);margin-bottom:20px;line-height:1.45}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.btn-accent{background:var(--acc);color:#fff}
+.btn-accent{background:var(--acc);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 35%,transparent)}
 .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 55%,transparent)}
-.btn-static{background:color-mix(in srgb,#fff 12%,transparent);color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 28%,transparent);cursor:default;font-weight:600;font-size:.92rem}
-.hero-panel{background:color-mix(in srgb,#fff 10%,transparent);border:1px solid color-mix(in srgb,#fff 18%,transparent);border-radius:18px;padding:18px;backdrop-filter:blur(4px)}
-.hero-panel h2{font-size:1rem;margin-bottom:8px}
-.hero-panel p{font-size:.9rem;opacity:.9}
-.section{padding:48px 0}
+.btn-static{background:color-mix(in srgb,#fff 10%,transparent);color:color-mix(in srgb,#fff 88%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 28%,transparent);cursor:default;font-weight:600;font-size:.92rem;pointer-events:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.84rem;color:color-mix(in srgb,#fff 90%,transparent);font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust i{font-style:normal;color:var(--acc);font-weight:800}
+.hero-show{display:flex;flex-direction:column;gap:12px}
+.show-frame{position:relative;border-radius:20px;overflow:hidden;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,#fff 18%,transparent);box-shadow:0 24px 48px color-mix(in srgb,#000 28%,transparent)}
+.show-frame svg{width:100%;height:auto;aspect-ratio:320/200}
+.show-meta{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.show-pill{display:inline-flex;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.show-cap{font-size:.74rem;color:#fff;font-weight:600;background:rgba(15,23,42,.78);padding:4px 10px;border-radius:999px}
+.scope-row{display:flex;flex-wrap:wrap;gap:8px}
+.scope-chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,#fff 12%,transparent);border:1px solid color-mix(in srgb,#fff 20%,transparent);color:#fff;font-size:.72rem;font-weight:600}
+.section{padding:52px 0}
 .section h2{font-size:clamp(1.45rem,2.6vw,2rem);letter-spacing:-.02em;margin-bottom:8px}
 .lead{color:var(--muted);max-width:58ch;margin-bottom:24px}
-.grid{display:grid;gap:14px}
+.grid{display:grid;gap:16px}
 @media(min-width:760px){.grid.services{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 10%,transparent)}
-.ico{width:40px;height:40px;margin-bottom:12px;color:var(--acc)}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px color-mix(in srgb,var(--ink) 10%,transparent)}
+.card-bar{position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 40%,var(--ink)))}
+.ico{width:42px;height:42px;margin-bottom:12px;padding:8px;border-radius:12px;background:var(--soft);color:var(--acc)}
+.ico svg{width:100%;height:100%}
 .card h3{font-size:1.05rem;margin-bottom:6px}
 .card p{color:var(--muted);font-size:.94rem}
-.how{background:var(--soft);border-radius:22px;padding:22px 18px}
-.how ol{list-style:none;display:grid;gap:14px}
-@media(min-width:760px){.how ol{grid-template-columns:repeat(3,1fr);gap:18px}}
-.how li{display:flex;gap:12px;align-items:flex-start}
-.how .n{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.how strong{display:block;margin-bottom:4px}
+.services-band{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 55%,var(--paper)),var(--paper))}
+.how{background:var(--soft);border-radius:24px;padding:28px 20px}
+.how ol{list-style:none;display:grid;gap:0}
+@media(min-width:760px){.how ol{grid-template-columns:repeat(3,1fr)}.how li{border-right:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding:8px 18px}.how li:last-child{border-right:0}.how li:first-child{padding-left:4px}}
+.how li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.how li:last-child{border-bottom:0}
+@media(min-width:760px){.how li{border-bottom:0;padding-top:4px;padding-bottom:4px}}
+.how .n{flex:0 0 auto;font-weight:800;font-size:1.35rem;letter-spacing:-.04em;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.how strong{display:block;margin-bottom:4px;font-size:1.02rem}
 .how p{color:var(--muted);font-size:.92rem}
-.placeholders{display:grid;gap:14px}
-@media(min-width:760px){.placeholders{grid-template-columns:1.2fr .8fr}}
-.ph{min-height:180px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--soft) 70%,#fff),color-mix(in srgb,var(--soft) 70%,#fff) 12px,color-mix(in srgb,var(--ink) 4%,#fff) 12px,color-mix(in srgb,var(--ink) 4%,#fff) 24px);display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);font-weight:600}
-.ph small{display:block;font-weight:500;margin-top:6px;opacity:.85}
-#claim{scroll-margin-top:90px}
-.claim{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;box-shadow:0 18px 40px color-mix(in srgb,var(--ink) 8%,transparent);position:relative;overflow:hidden}
-.claim:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--acc)}
+.proof-grid{display:grid;gap:16px}
+@media(min-width:760px){.proof-grid{grid-template-columns:1fr 1fr}}
+.proof-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 6%,transparent)}
+.proof-card .frame{border-radius:14px;overflow:hidden;margin-bottom:14px;background:var(--soft)}
+.proof-card .frame svg{width:100%;height:auto}
+.pill{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:.72rem;font-weight:700;margin-bottom:8px}
+.proof-card p{color:var(--muted);font-size:.9rem;line-height:1.45}
+#claim{scroll-margin-top:72px}
+.claim{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 20px;box-shadow:0 18px 40px color-mix(in srgb,var(--ink) 8%,transparent);position:relative;overflow:hidden}
+.claim:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc)}
 .claim h2{margin-bottom:8px}
-.prices{display:grid;gap:10px;margin:16px 0}
+.prices{display:grid;gap:12px;margin:18px 0}
 @media(min-width:700px){.prices{grid-template-columns:1fr 1fr}}
-.price{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
-.price b{display:block;font-size:1.2rem;margin-bottom:4px}
+.price{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper);position:relative}
+.price.popular{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--soft) 70%,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 12%,transparent)}
+.price .badge{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--acc);padding:4px 8px;border-radius:999px}
+.price b{display:block;font-size:1.25rem;margin-bottom:4px}
 .price span{color:var(--muted);font-size:.92rem}
 .fine{font-size:.9rem;color:var(--muted);margin:8px 0}
 .claim-form{display:grid;gap:12px;margin-top:16px}
@@ -218,11 +322,8 @@ a{color:var(--acc)}
 .site-foot{padding:28px 0 40px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);margin-top:20px}
 .site-foot a{color:var(--ink)}
 .fade{opacity:1;transform:none}
-.fade:nth-child(2){animation-delay:.08s}
-.fade:nth-child(3){animation-delay:.16s}
-@keyframes up{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade,.card{animation:none;opacity:1;transform:none;transition:none}}
-@media(max-width:700px){.banner{position:relative;font-size:.78rem}.banner-in{padding:8px 12px;gap:8px;flex-direction:column;align-items:stretch}.banner-claim{padding:8px 12px;text-align:center}.nav{display:none}}`;
+@media(max-width:700px){.banner{position:relative;font-size:.67rem;line-height:1.28}.banner-in{padding:6px 12px;gap:8px;flex-direction:column;align-items:stretch}.banner-claim{padding:5px 10px;text-align:center;font-size:.72rem;align-self:flex-start}.nav{display:none}.hero-in{padding:22px 16px 32px}.site-head{padding:10px 0}}`;
 
   const claimScript = marketplace
     ? ""
@@ -275,7 +376,7 @@ ${banner}
 <header class="wrap site-head">
 <a class="brand" href="#top" id="top">
 <span class="mono" aria-hidden="true">${esc(p.initials)}</span>
-<span><strong>${esc(p.displayName)}</strong><span>${esc(p.trade)} · ${esc(p.area)}</span></span>
+<span class="brand-copy"><strong>${esc(p.displayName)}</strong><span>${esc(p.trade)} · ${esc(p.area)}</span></span>
 </a>
 <nav class="nav" aria-label="On this page">
 <a href="#services">Services</a>
@@ -290,22 +391,26 @@ ${banner}
 <h1>${esc(p.displayName)}</h1>
 <p class="tag">${esc(p.tagline)}</p>
 <div class="cta-row">
-<a class="btn btn-accent" href="#services">View services</a>
-<span class="btn btn-static" role="text" aria-disabled="true">[Quote form — wired to your inbox if you go ahead]</span>
+<a class="btn btn-accent" href="#services">Explore services</a>
+<span class="btn btn-static" role="text" aria-disabled="true">Request a quote (preview)</span>
+</div>
+<div class="trust" aria-label="Trust points">
+<span><i>✓</i> Local ${esc(town)} specialists</span>
+<span><i>✓</i> Clear written quotes</span>
+<span><i>✓</i> Mobile-ready design</span>
 </div>
 </div>
-<div class="hero-panel fade">
-<h2>About this preview</h2>
-<p>${esc(p.lead)}</p>
-</div>
+${heroShowcase(p)}
 </div>
 </section>
 <main>
-<section class="wrap section" id="services">
+<section class="services-band" id="services">
+<div class="wrap section">
 <h2>Services</h2>
-<p class="lead">Freshly written service outlines for this concept — not copied from any existing website.</p>
+<p class="lead">Core services across ${esc(p.area)}.</p>
 <div class="grid services">
 ${services}
+</div>
 </div>
 </section>
 <section class="wrap section" id="how">
@@ -319,10 +424,18 @@ ${steps}
 </section>
 <section class="wrap section" id="proof">
 <h2>Your photos &amp; reviews</h2>
-<p class="lead">Placeholders only — no scraped images or invented review scores.</p>
-<div class="placeholders">
-<div class="ph" role="img" aria-label="Project photo placeholder">[Your project photo here]<small>Swap in your own site photos when you claim the page</small></div>
-<div class="ph" role="img" aria-label="Reviews placeholder">[Space for your verified Google reviews]<small>Add your own review embed or quotes later</small></div>
+<p class="lead">Built to showcase your real work and customer feedback.</p>
+<div class="proof-grid">
+<article class="proof-card">
+<div class="frame">${proofGallerySvg(p.palette.ink, p.palette.accent)}</div>
+<span class="pill">Your project gallery</span>
+<p>Swap in your own completed job photos when you go live.</p>
+</article>
+<article class="proof-card">
+<div class="frame">${proofReviewsSvg(p.palette.ink, p.palette.accent)}</div>
+<span class="pill">Your verified Google reviews</span>
+<p>Ready to connect your real customer reviews — zero placeholder scores.</p>
+</article>
 </div>
 </section>
 <section class="wrap section" id="claim">
@@ -330,8 +443,8 @@ ${steps}
 <h2>Claim this preview with NewCo Studio</h2>
 <p class="lead">Like the direction? Take the page into your own name. Two clear options:</p>
 <div class="prices">
-<div class="price"><b>£99 launch</b><span>One-page site handed over in your name.</span></div>
-<div class="price"><b>£199 standard</b><span>Tailored edits, your photos &amp; domain setup.</span></div>
+<div class="price"><b>£99 Launch</b><span>One-page site handed over in your name.</span></div>
+<div class="price popular"><span class="badge">Most popular</span><b>£199 Standard</b><span>Tailored edits, your photos &amp; domain setup.</span></div>
 </div>
 <p class="fine"><strong>Prices as stated. VAT is not charged.</strong></p>
 <p class="fine">Online only, written-only delivery — files and hosting stay in your name, no monthly tie-in.</p>
