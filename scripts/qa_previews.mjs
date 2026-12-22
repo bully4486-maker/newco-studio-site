@@ -37,13 +37,17 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
 };
 
 function listSlugs() {
   return readdirSync(previewRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+    .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "assets")
     .map((d) => d.name)
     .filter((slug) => existsSync(join(previewRoot, slug, "index.html")));
 }
@@ -153,11 +157,47 @@ async function main() {
         if (!mono) {
           failures.push(`${slug} @${vp.name}: .brand .mono missing`);
         } else {
-          if (mono.display !== "inline-flex") {
-            failures.push(`${slug} @${vp.name}: .mono display=${mono.display} expected inline-flex`);
+          // Flex items are blockified by the CSS flexbox model, so a stylesheet
+          // value of inline-flex often computes to "flex" when .mono sits inside
+          // .brand { display:flex }. Accept both; stylesheet still declares inline-flex.
+          if (mono.display !== "inline-flex" && mono.display !== "flex") {
+            failures.push(
+              `${slug} @${vp.name}: .mono display=${mono.display} expected inline-flex or flex`
+            );
           }
           if (mono.color !== "rgb(255, 255, 255)") {
             failures.push(`${slug} @${vp.name}: .mono color=${mono.color} expected rgb(255, 255, 255)`);
+          }
+        }
+
+        const images = await page.evaluate(async () => {
+          const imgs = [...document.querySelectorAll("img")];
+          await Promise.all(
+            imgs.map(
+              (img) =>
+                img.complete
+                  ? Promise.resolve()
+                  : new Promise((resolve) => {
+                      img.addEventListener("load", resolve, { once: true });
+                      img.addEventListener("error", resolve, { once: true });
+                    })
+            )
+          );
+          return imgs.map((img) => ({
+            src: img.getAttribute("src"),
+            complete: img.complete,
+            naturalWidth: img.naturalWidth,
+            naturalHeight: img.naturalHeight,
+          }));
+        });
+        if (!images.length) {
+          failures.push(`${slug} @${vp.name}: no <img> elements found`);
+        }
+        for (const img of images) {
+          if (!img.complete || img.naturalWidth < 600) {
+            failures.push(
+              `${slug} @${vp.name}: image failed complete=${img.complete} naturalWidth=${img.naturalWidth} src=${img.src}`
+            );
           }
         }
 
@@ -200,6 +240,8 @@ async function main() {
           consoleOk: realErrors.length === 0,
           monoDisplay: mono?.display,
           monoColor: mono?.color,
+          imagesOk: images.every((img) => img.complete && img.naturalWidth >= 600),
+          imageCount: images.length,
         });
         await page.close();
       }
