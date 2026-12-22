@@ -1,0 +1,5 @@
+node_modules/
+.pw-browsers/
+package-lock.json
+.netlify/
+.DS_Store
