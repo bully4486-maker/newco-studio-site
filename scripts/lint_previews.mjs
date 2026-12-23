@@ -60,7 +60,6 @@ const REQUIRED = [
   ["Mobile-ready design", "trust strip mobile"],
   ["£99 Launch", "launch price card"],
   ["£199 Standard", "standard price card"],
-  ["Most popular", "standard popular badge"],
   ['class="brand-copy"', "brand-copy wrapper for mono fix"],
   [".brand .mono{", "dedicated .brand .mono CSS"],
   ['aria-disabled="true"', "disabled preview quote CTA"],
@@ -91,6 +90,8 @@ const BANNED = [
   /4\.9\s*\*/,
   /★{2,}/,
   /\bstars?\b/i,
+  /most\s+popular/i,
+  /best\s+seller/i,
 ];
 const ANALYTICS = [
   /googletagmanager/i,
