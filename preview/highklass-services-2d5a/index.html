@@ -85,9 +85,8 @@ a{color:var(--acc)}
 .claim h2{margin-bottom:8px}
 .prices{display:grid;gap:12px;margin:18px 0}
 @media(min-width:700px){.prices{grid-template-columns:1fr 1fr}}
-.price{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper);position:relative}
+.price{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper)}
 .price.popular{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--soft) 70%,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 12%,transparent)}
-.price .badge{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--acc);padding:4px 8px;border-radius:999px}
 .price b{display:block;font-size:1.25rem;margin-bottom:4px}
 .price span{color:var(--muted);font-size:.92rem}
 .fine{font-size:.9rem;color:var(--muted);margin:8px 0}
@@ -209,7 +208,7 @@ a{color:var(--acc)}
 <p class="lead">Like the direction? Take the page into your own name. Two clear options:</p>
 <div class="prices">
 <div class="price"><b>£99 Launch</b><span>One-page site handed over in your name.</span></div>
-<div class="price popular"><span class="badge">Most popular</span><b>£199 Standard</b><span>Tailored edits, your photos &amp; domain setup.</span></div>
+<div class="price popular"><b>£199 Standard</b><span>Tailored edits, your photos &amp; domain setup.</span></div>
 </div>
 <p class="fine"><strong>Prices as stated. VAT is not charged.</strong></p>
 <p class="fine">Online only, written-only delivery — files and hosting stay in your name, no monthly tie-in.</p>
