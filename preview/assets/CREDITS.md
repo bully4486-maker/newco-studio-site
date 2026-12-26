@@ -28,6 +28,19 @@ No external image hotlinks.
 | `heating-boiler.webp` | Peter Vang | Pexels License | https://www.pexels.com/photo/utility-room-with-furnace-and-exposed-pipes-40930510/ | Heating plant / furnace pipework & ducting |
 | `garage-automotive.webp` | Andrea Piacquadio | Pexels License | https://www.pexels.com/photo/man-in-black-jacket-and-black-pants-sitting-near-silver-vehicle-3807386/ | Automotive workshop bay / mechanic |
 | `concrete-pumping.webp` | Samuel Zeller | Unsplash License | https://unsplash.com/photos/5i0GnoTTjSE | Poured concrete foundation / slab site |
+| `commercial-cleaning.webp` | Andrea Piacquadio | Pexels License | https://www.pexels.com/photo/male-employee-cleaning-floor-in-restaurant-3769711/ | Commercial premises mopping / floor clean |
+| `carpet-cleaning.webp` | cottonbro studio | Pexels License | https://www.pexels.com/photo/person-using-a-yellow-and-black-vacuum-cleaner-4107278/ | Carpet / rug vacuum cleaning |
+| `drainage.webp` | James Melson | Pexels License | https://www.pexels.com/photo/urban-drainage-pipes-by-roadside-at-sunset-41660274/ | Precast concrete drainage pipes |
+| `painting-decorating.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/person-holding-paint-roller-1669754/ | Interior painting with roller |
+| `skip-hire.webp` | Julie Aagaard | Pexels License | https://www.pexels.com/photo/brown-cardboard-box-in-a-cart-7350056/ | Open skip loaded with cardboard waste |
+| `road-haulage.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/white-truck-on-road-2199293/ | Articulated lorries on highway |
+| `podiatry-clinic.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/hospital-beds-in-a-room-236380/ | Clinical room / ward beds |
+| `welding-fabrication.webp` | Kateryna Babaieva | Pexels License | https://www.pexels.com/photo/person-welding-metal-bars-2381463/ | Workshop welding arc / steel fabrication |
+| `scaffolding.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/silhouette-of-construction-site-1117452/ | Scaffolding structure silhouette |
+| `rope-access.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/silhouette-of-construction-site-1117452/ | High-level access / scaffolding silhouette |
+| `tree-surgery.webp` | Jimbear | Pexels License | https://www.pexels.com/photo/man-in-blue-shirt-siting-on-tree-branch-wearing-safety-harness-holding-ropes-on-left-hand-and-chainsaw-in-right-hand-2310483/ | Arborist with harness and chainsaw |
+| `removals.webp` | Ketut Subiyanto | Pexels License | https://www.pexels.com/photo/cardboard-boxes-in-a-room-4246120/ | Packing / sealing cardboard removal boxes |
+| `plant-hire.webp` | Pixabay | Pexels License | https://www.pexels.com/photo/yellow-excavator-on-brown-soil-1078884/ | Tracked excavator on construction site |
 
 CDN download URLs used at fetch time (for provenance; **not** referenced from HTML):
 

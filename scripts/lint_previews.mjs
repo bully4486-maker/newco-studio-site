@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Compliance lint for /preview/* pages (PASS/FAIL gate).
- * Enforces Compliance 9.4/10 + local trade photography rules across Wave 1 + Wave 2.
+ * Enforces Compliance 9.4/10 + local trade photography rules across Waves 1–5.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -35,6 +35,39 @@ const EXPECTED_SLUGS = [
   "courtfield-garage-8a4c",
   "db-automotive-5e7d",
   "problast-systems-6d2f",
+  // Wave 3
+  "commercial-cleaning-devon-5928",
+  "renodrain-2ee1",
+  "pigmento-de95",
+  "howard-skip-hire-c6b6",
+  "nova-security-systems-9cbc",
+  "rathbone-cleaning-and-maintenanc-ed87",
+  "axminster-services-d6c8",
+  "hoyle-and-dean-0d1f",
+  "wearside-fencing-ff16",
+  "all-about-podiatry-bf53",
+  // Wave 4
+  "emelec-building-services-de5e",
+  "albert-innes-fe8b",
+  "turland-joinery-b710",
+  "penton-and-sons-dc19",
+  "robertson-glazing-and-home-impro-66fb",
+  "mce-engineering-e5d5",
+  "clews-heating-689d",
+  "abseil-solutions-e8fe",
+  "lyt-carpet-cleaning-05ff",
+  "moving-mountains-removals-ef11",
+  // Wave 5
+  "mpd-fm-35e7",
+  "jph-building-654e",
+  "willingham-motors-4e77",
+  "ice-drainage-2193",
+  "r-i-stamper-haulage-4a88",
+  "tj-hire-ae46",
+  "kirk-scaffolding-4670",
+  "dryad-tree-specialists-621e",
+  "sam-keogh-building-services-7754",
+  "grantham-welding-7444",
 ];
 
 const BANNER_NEEDLE =

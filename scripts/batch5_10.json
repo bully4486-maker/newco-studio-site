@@ -1,0 +1,496 @@
+{
+  "mode": "direct",
+  "baseUrl": "https://studio.newcopacks.co.uk",
+  "prospects": [
+    {
+      "slug": "mpd-fm-35e7",
+      "displayName": "MPD FM",
+      "companyLtd": "MPD FM Ltd",
+      "companyFormal": "MPD FM LIMITED",
+      "chNumber": "04632279",
+      "trade": "Facilities management",
+      "area": "Dagenham, London / Essex",
+      "palette": {
+        "ink": "#1e293b",
+        "accent": "#0f766e",
+        "soft": "#ccfbf1",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "MF",
+      "tagline": "Planned and reactive facilities management for commercial clients across Dagenham and Essex.",
+      "lead": "A facilities concept page for building maintenance and FM support serving commercial clients in London and Essex.",
+      "heroImage": "construction-building.webp",
+      "services": [
+        {
+          "title": "Planned preventative maintenance",
+          "blurb": "Scheduled building checks that catch small faults before they interrupt tenants."
+        },
+        {
+          "title": "Reactive facilities call-outs",
+          "blurb": "Fast response when heating, access or fabric issues need same-week attention."
+        },
+        {
+          "title": "Commercial building upkeep",
+          "blurb": "Day-to-day FM tasks that keep workplaces presentable and operational."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Brief the estate needs",
+          "blurb": "Share building type, SLA expectations and priority assets."
+        },
+        {
+          "title": "Agree the FM plan",
+          "blurb": "Visit frequency and reactive cover are confirmed in writing."
+        },
+        {
+          "title": "Maintain and report",
+          "blurb": "Works are logged clearly so estate managers always know the status."
+        }
+      ],
+      "heroNote": "Facilities management · Dagenham"
+    },
+    {
+      "slug": "jph-building-654e",
+      "displayName": "JPH Building",
+      "companyLtd": "JPH Building Ltd",
+      "companyFormal": "JPH BUILDING LIMITED",
+      "chNumber": "11849365",
+      "trade": "Building contractor",
+      "area": "Cheltenham, Gloucestershire",
+      "palette": {
+        "ink": "#1c1917",
+        "accent": "#b45309",
+        "soft": "#fef3c7",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "JB",
+      "tagline": "Extensions, renovations and general building work across Cheltenham and Gloucestershire.",
+      "lead": "A solid contractor concept page for home extensions and property renovations around Cheltenham.",
+      "heroImage": "construction-building.webp",
+      "services": [
+        {
+          "title": "Home extensions",
+          "blurb": "Single and multi-room extensions built with clear sequencing from groundworks to finish."
+        },
+        {
+          "title": "Property renovations",
+          "blurb": "Internal renovations planned room by room so living spaces stay as usable as possible."
+        },
+        {
+          "title": "General building works",
+          "blurb": "Structural openings, alterations and fabric repairs handled as a joined-up package."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share plans or photos",
+          "blurb": "Drawings and a short brief help frame a realistic build path."
+        },
+        {
+          "title": "Agree stages and programme",
+          "blurb": "Key stages, access and finish expectations are confirmed in writing."
+        },
+        {
+          "title": "Build and handover",
+          "blurb": "Works progress carefully and the site is left tidy at practical completion."
+        }
+      ],
+      "heroNote": "Building contractor · Cheltenham"
+    },
+    {
+      "slug": "willingham-motors-4e77",
+      "displayName": "Willingham Motors",
+      "companyLtd": "Willingham Motors Ltd",
+      "companyFormal": "WILLINGHAM MOTORS LIMITED",
+      "chNumber": "00916231",
+      "trade": "MOT & garage services",
+      "area": "St Ives / Willingham, Cambridgeshire",
+      "palette": {
+        "ink": "#111827",
+        "accent": "#dc2626",
+        "soft": "#fee2e2",
+        "paper": "#fafafa",
+        "muted": "#6b7280"
+      },
+      "initials": "WM",
+      "tagline": "Independent servicing, diagnostics and repairs for Cambridgeshire drivers.",
+      "lead": "A trusted garage concept page for MOT-related motor engineering around St Ives and Willingham.",
+      "heroImage": "garage-automotive.webp",
+      "services": [
+        {
+          "title": "Vehicle servicing",
+          "blurb": "Interim and full services completed with parts and findings explained clearly."
+        },
+        {
+          "title": "Diagnostics & fault finding",
+          "blurb": "Electronic and mechanical diagnostics when a warning light or odd noise will not clear."
+        },
+        {
+          "title": "Repairs & motor engineering",
+          "blurb": "Workshop repairs carried out carefully so the car leaves ready for the road."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Book with the symptom",
+          "blurb": "Tell us the make, mileage and what the car is doing."
+        },
+        {
+          "title": "Inspect and quote",
+          "blurb": "Findings and parts are confirmed before major work begins."
+        },
+        {
+          "title": "Repair and road-check",
+          "blurb": "Work is completed and checked so you collect with confidence."
+        }
+      ],
+      "heroNote": "Garage services · St Ives & Willingham"
+    },
+    {
+      "slug": "ice-drainage-2193",
+      "displayName": "ICE Drainage",
+      "companyLtd": "ICE Drainage Ltd",
+      "companyFormal": "ICE DRAINAGE LTD",
+      "chNumber": "15310545",
+      "trade": "Emergency drainage services",
+      "area": "Dartford, Kent / London",
+      "palette": {
+        "ink": "#164e63",
+        "accent": "#0891b2",
+        "soft": "#cffafe",
+        "paper": "#f8fafc",
+        "muted": "#57534e"
+      },
+      "initials": "ID",
+      "tagline": "24/7 drain unblocking and emergency drainage cover across London and the South East.",
+      "lead": "An emergency drainage concept page for unblocking, CCTV surveys and repairs from Dartford across Kent and London.",
+      "heroImage": "drainage.webp",
+      "services": [
+        {
+          "title": "Emergency drain unblocking",
+          "blurb": "Rapid response when toilets, stacks or external drains back up and will not clear."
+        },
+        {
+          "title": "CCTV drain surveys",
+          "blurb": "Camera surveys that locate collapses, roots and scale before invasive digs are planned."
+        },
+        {
+          "title": "Drainage repairs",
+          "blurb": "Targeted repairs that restore flow once the survey shows what failed."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Call with the symptoms",
+          "blurb": "Where water is backing up and how urgent the site is shapes the response."
+        },
+        {
+          "title": "Clear or survey on arrival",
+          "blurb": "We unblock where possible, then survey if the cause sits deeper in the run."
+        },
+        {
+          "title": "Recommend the lasting repair",
+          "blurb": "You get a plain written note on findings and next steps."
+        }
+      ],
+      "heroNote": "Emergency drainage · Dartford"
+    },
+    {
+      "slug": "r-i-stamper-haulage-4a88",
+      "displayName": "R.I. Stamper Haulage",
+      "companyLtd": "R.I. Stamper Haulage Ltd",
+      "companyFormal": "R.I. STAMPER HAULAGE LIMITED",
+      "chNumber": "04397590",
+      "trade": "Livestock & general haulage",
+      "area": "Carlisle, Cumbria",
+      "palette": {
+        "ink": "#111827",
+        "accent": "#1d4ed8",
+        "soft": "#dbeafe",
+        "paper": "#f9fafb",
+        "muted": "#6b7280"
+      },
+      "initials": "RI",
+      "tagline": "Livestock transport and general haulage across Cumbria and northern UK routes.",
+      "lead": "A haulage concept page for livestock and general road transport operating from Carlisle.",
+      "heroImage": "road-haulage.webp",
+      "services": [
+        {
+          "title": "Livestock transport",
+          "blurb": "Careful livestock movements planned around welfare, timing and route practicality."
+        },
+        {
+          "title": "General road haulage",
+          "blurb": "General freight runs across Cumbria and longer northern UK corridors."
+        },
+        {
+          "title": "Regional collection & delivery",
+          "blurb": "Collection and delivery windows coordinated so loads leave and arrive when expected."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share the movement brief",
+          "blurb": "Livestock type or load details, pickup and destination set the plan."
+        },
+        {
+          "title": "Confirm vehicle and timing",
+          "blurb": "Vehicle suitability and journey windows are agreed in writing."
+        },
+        {
+          "title": "Collect and deliver carefully",
+          "blurb": "The move is completed with the care and paperwork the job needs."
+        }
+      ],
+      "heroNote": "Livestock & haulage · Carlisle"
+    },
+    {
+      "slug": "tj-hire-ae46",
+      "displayName": "TJ Hire",
+      "companyLtd": "TJ Hire Ltd",
+      "companyFormal": "TJ HIRE LIMITED",
+      "chNumber": "03546963",
+      "trade": "Plant & tool hire",
+      "area": "Orpington, Kent / London",
+      "palette": {
+        "ink": "#422006",
+        "accent": "#ca8a04",
+        "soft": "#fef9c3",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "TH",
+      "tagline": "Diggers, dumpers and compact plant hire for groundworks across South East London and Kent.",
+      "lead": "A plant-hire concept page for compact construction equipment serving Orpington, Kent and South East London.",
+      "heroImage": "plant-hire.webp",
+      "services": [
+        {
+          "title": "Mini digger hire",
+          "blurb": "Compact excavators for foundations, drainage trenches and garden groundworks."
+        },
+        {
+          "title": "Dumper & shifter hire",
+          "blurb": "Dumpers and site shifters that keep spoil moving without slowing the dig."
+        },
+        {
+          "title": "Compact plant for groundworks",
+          "blurb": "Right-sized plant packages for contractors and homeowners running short site programmes."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Tell us the groundworks job",
+          "blurb": "Access width, dig depth and hire duration help pick the right machine."
+        },
+        {
+          "title": "Book delivery or collection",
+          "blurb": "Hire dates and transport are confirmed in writing."
+        },
+        {
+          "title": "Use and return",
+          "blurb": "Machines arrive ready to work and are collected when the hire ends."
+        }
+      ],
+      "heroNote": "Plant & tool hire · Orpington"
+    },
+    {
+      "slug": "kirk-scaffolding-4670",
+      "displayName": "Kirk Scaffolding",
+      "companyLtd": "Kirk Scaffolding Ltd",
+      "companyFormal": "KIRK SCAFFOLDING LIMITED",
+      "chNumber": "01954717",
+      "trade": "Scaffolding contractor",
+      "area": "Blackburn, Lancashire",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#eab308",
+        "soft": "#fef9c3",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "KS",
+      "tagline": "Commercial and residential scaffolding erected across Lancashire and the North West.",
+      "lead": "A scaffolding contractor concept page for safe access solutions around Blackburn and the wider North West.",
+      "heroImage": "scaffolding.webp",
+      "services": [
+        {
+          "title": "Residential scaffold erection",
+          "blurb": "Domestic scaffolds for roofing, rendering and elevation works with clear access decks."
+        },
+        {
+          "title": "Commercial access scaffolding",
+          "blurb": "Larger commercial scaffolds planned for programme, loading and safe circulation."
+        },
+        {
+          "title": "Short-term & project scaffolding",
+          "blurb": "Hire periods matched to the job so scaffold stays up only as long as needed."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Survey the elevation",
+          "blurb": "Photos and access notes confirm height, ties and ground conditions."
+        },
+        {
+          "title": "Agree the scaffold design",
+          "blurb": "Bay layout, loading and hire period are confirmed in writing."
+        },
+        {
+          "title": "Erect, inspect and dismantle",
+          "blurb": "Scaffold is built safely, handed over for use, then cleared when the works finish."
+        }
+      ],
+      "heroNote": "Scaffolding · Blackburn"
+    },
+    {
+      "slug": "dryad-tree-specialists-621e",
+      "displayName": "Dryad Tree Specialists",
+      "companyLtd": "Dryad Tree Specialists Ltd",
+      "companyFormal": "DRYAD TREE SPECIALISTS LIMITED",
+      "chNumber": "06460021",
+      "trade": "Tree surgery & arboriculture",
+      "area": "Romsey, Hampshire / Surrey",
+      "palette": {
+        "ink": "#14532d",
+        "accent": "#16a34a",
+        "soft": "#dcfce7",
+        "paper": "#f7fef9",
+        "muted": "#4b5563"
+      },
+      "initials": "DT",
+      "tagline": "Tree surgery, crown work and site clearance across Hampshire and Surrey.",
+      "lead": "An arboriculture concept page for tree care and felling services around Romsey, Hampshire and Surrey.",
+      "heroImage": "tree-surgery.webp",
+      "services": [
+        {
+          "title": "Tree surgery & crown maintenance",
+          "blurb": "Crown reductions, thinning and formative work that keep trees healthy and clear of structures."
+        },
+        {
+          "title": "Felling & sectional dismantling",
+          "blurb": "Controlled felling and sectional takedowns where space will not allow a clean drop."
+        },
+        {
+          "title": "Site clearance",
+          "blurb": "Vegetation and tree clearance packages that leave sites ready for the next trade."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send tree photos",
+          "blurb": "Species, size and nearby structures help assess the safe method."
+        },
+        {
+          "title": "Agree the arboricultural plan",
+          "blurb": "Cuts, waste handling and timing are confirmed in writing."
+        },
+        {
+          "title": "Work the tree and clear arisings",
+          "blurb": "Works are completed carefully and the ground is left tidy."
+        }
+      ],
+      "heroNote": "Tree surgery · Romsey"
+    },
+    {
+      "slug": "sam-keogh-building-services-7754",
+      "displayName": "Sam Keogh Building Services",
+      "companyLtd": "Sam Keogh Building Services Ltd",
+      "companyFormal": "SAM KEOGH BUILDING SERVICES LTD",
+      "chNumber": "07124875",
+      "trade": "Building & barn conversions",
+      "area": "Sheringham, Norfolk",
+      "palette": {
+        "ink": "#1c1917",
+        "accent": "#b45309",
+        "soft": "#fef3c7",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "SK",
+      "tagline": "New builds, extensions and barn conversions for North Norfolk homeowners.",
+      "lead": "A rural-build concept page for extensions, renovations and barn conversions around Sheringham and North Norfolk.",
+      "heroImage": "construction-building.webp",
+      "services": [
+        {
+          "title": "New builds & extensions",
+          "blurb": "Homes and extensions built with clear sequencing from groundworks through to finish."
+        },
+        {
+          "title": "Renovations",
+          "blurb": "Sensitive renovations that modernise living spaces without losing the character of the property."
+        },
+        {
+          "title": "Barn conversions",
+          "blurb": "Conversion projects planned around structure, insulation and rural planning realities."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share drawings or ambitions",
+          "blurb": "Plans, surveys and a short brief help set a realistic build path."
+        },
+        {
+          "title": "Agree stages and finishes",
+          "blurb": "Programme, materials and key decisions are confirmed before opening up."
+        },
+        {
+          "title": "Build to handover",
+          "blurb": "Works progress carefully and the site is left ready for occupation."
+        }
+      ],
+      "heroNote": "Building & barn conversions · Sheringham"
+    },
+    {
+      "slug": "grantham-welding-7444",
+      "displayName": "Grantham Welding",
+      "companyLtd": "Grantham Welding Ltd",
+      "companyFormal": "GRANTHAM WELDING LIMITED",
+      "chNumber": "04513369",
+      "trade": "Welding & steel fabrication",
+      "area": "Droitwich, Worcestershire",
+      "palette": {
+        "ink": "#18181b",
+        "accent": "#ea580c",
+        "soft": "#ffedd5",
+        "paper": "#fafafa",
+        "muted": "#71717a"
+      },
+      "initials": "GW",
+      "tagline": "Structural steel and bespoke metalwork fabricated in Worcestershire.",
+      "lead": "A fabrication concept page for structural steel, industrial welding and bespoke metalwork around Droitwich.",
+      "heroImage": "welding-fabrication.webp",
+      "services": [
+        {
+          "title": "Structural steel fabrication",
+          "blurb": "Beams, frames and structural assemblies fabricated to drawing for building and industrial projects."
+        },
+        {
+          "title": "Bespoke metalwork",
+          "blurb": "Custom steel pieces made for site-specific openings, supports and features."
+        },
+        {
+          "title": "Industrial welding services",
+          "blurb": "Workshop and site welding that restores or completes metal assemblies properly."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send drawings or site measures",
+          "blurb": "Sizes, steel grades and finish notes start the fabrication quote."
+        },
+        {
+          "title": "Confirm weld and finish details",
+          "blurb": "Joints, coatings and delivery timing are agreed in writing."
+        },
+        {
+          "title": "Fabricate and deliver",
+          "blurb": "Steelwork is made carefully and despatched ready for install."
+        }
+      ],
+      "heroNote": "Welding & steel fabrication · Droitwich"
+    }
+  ]
+}
