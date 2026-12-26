@@ -1,0 +1,496 @@
+{
+  "mode": "direct",
+  "baseUrl": "https://studio.newcopacks.co.uk",
+  "prospects": [
+    {
+      "slug": "commercial-cleaning-devon-5928",
+      "displayName": "Commercial Cleaning Devon",
+      "companyLtd": "Commercial Cleaning Devon Ltd",
+      "companyFormal": "COMMERCIAL CLEANING DEVON LTD",
+      "chNumber": "14495762",
+      "trade": "Commercial cleaning",
+      "area": "Barnstaple, Devon",
+      "palette": {
+        "ink": "#0c4a6e",
+        "accent": "#0284c7",
+        "soft": "#e0f2fe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "CC",
+      "tagline": "Reliable commercial cleans for Devon workplaces that need to look ready every morning.",
+      "lead": "A clear one-page concept for office, retail and premises cleaning across Barnstaple and North Devon.",
+      "heroImage": "commercial-cleaning.webp",
+      "services": [
+        {
+          "title": "Scheduled office & premises cleans",
+          "blurb": "Regular daytime or out-of-hours cleans for offices, shops and shared spaces, finished to a consistent standard."
+        },
+        {
+          "title": "Deep cleans & periodic refresh",
+          "blurb": "Thorough cleans for kitchens, washrooms and high-traffic areas when a routine visit is not enough."
+        },
+        {
+          "title": "End-of-tenancy & handover cleans",
+          "blurb": "Move-out and handover cleans that leave floors, surfaces and glass presentable for the next occupant."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Tell us the site",
+          "blurb": "Share premises type, access times and how often you need the clean."
+        },
+        {
+          "title": "Agree a written plan",
+          "blurb": "You get a plain scope covering areas, timing and what is included."
+        },
+        {
+          "title": "We clean and leave tidy",
+          "blurb": "Agreed areas are finished carefully with no leftover clutter."
+        }
+      ],
+      "heroNote": "Commercial cleaning · Barnstaple"
+    },
+    {
+      "slug": "renodrain-2ee1",
+      "displayName": "RenoDrain",
+      "companyLtd": "RenoDrain Ltd",
+      "companyFormal": "RENODRAIN LIMITED",
+      "chNumber": "14424252",
+      "trade": "Drainage",
+      "area": "Newport, Isle of Wight",
+      "palette": {
+        "ink": "#164e63",
+        "accent": "#0891b2",
+        "soft": "#cffafe",
+        "paper": "#f8fafc",
+        "muted": "#57534e"
+      },
+      "initials": "RE",
+      "tagline": "Fast drain unblocking and CCTV surveys when Isle of Wight pipes will not clear.",
+      "lead": "A practical landing page concept for emergency drainage, surveys and repairs across Newport and the Island.",
+      "heroImage": "drainage.webp",
+      "services": [
+        {
+          "title": "24/7 drain unblocking",
+          "blurb": "Reactive clearance for blocked sinks, toilets and external drains when water will not run away."
+        },
+        {
+          "title": "CCTV drain surveys",
+          "blurb": "Camera surveys that show the line condition so repairs are planned on evidence, not guesswork."
+        },
+        {
+          "title": "Repairs & no-dig relining",
+          "blurb": "Targeted pipe repairs and relining options that restore flow with minimal ground opening."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Describe the blockage",
+          "blurb": "Tell us where water is backing up and how long the problem has been there."
+        },
+        {
+          "title": "Survey or clear on site",
+          "blurb": "We unblock where we can, or survey the run when the cause is not obvious."
+        },
+        {
+          "title": "Confirm the lasting fix",
+          "blurb": "You get a clear written note on what was found and any repair that still needs doing."
+        }
+      ],
+      "heroNote": "Drainage · Newport, Isle of Wight"
+    },
+    {
+      "slug": "pigmento-de95",
+      "displayName": "Pigmento",
+      "companyLtd": "Pigmento Ltd",
+      "companyFormal": "PIGMENTO PAINTING AND DECORATING LTD",
+      "chNumber": "10562049",
+      "trade": "Painting & decorating",
+      "area": "Shepherd's Bush, London",
+      "palette": {
+        "ink": "#1c1917",
+        "accent": "#c2410c",
+        "soft": "#ffedd5",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "PI",
+      "tagline": "Careful painting and decorating for Shepherd's Bush homes and interiors that need a clean finish.",
+      "lead": "A refined one-page concept for residential painting and decorating across Shepherd's Bush and West London.",
+      "heroImage": "painting-decorating.webp",
+      "services": [
+        {
+          "title": "Interior painting & preparation",
+          "blurb": "Walls, ceilings and woodwork prepared properly so coats sit evenly and last."
+        },
+        {
+          "title": "Exterior decoration",
+          "blurb": "Facades, windows and external joinery finished with weather-ready systems."
+        },
+        {
+          "title": "Wallpapering & specialist finishes",
+          "blurb": "Paper hanging and feature finishes planned to suit the room, not rushed over poor prep."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share the rooms",
+          "blurb": "Photos, paint preferences and access notes help frame a realistic scope."
+        },
+        {
+          "title": "Agree colours and prep",
+          "blurb": "Preparation, coatings and timing are confirmed in writing before work starts."
+        },
+        {
+          "title": "Paint and protect",
+          "blurb": "Surfaces are finished carefully and the property is left tidy at the end of each day."
+        }
+      ],
+      "heroNote": "Painting & decorating · Shepherd's Bush"
+    },
+    {
+      "slug": "howard-skip-hire-c6b6",
+      "displayName": "Howard Skip Hire",
+      "companyLtd": "Howard Skip Hire Ltd",
+      "companyFormal": "HOWARD SKIPS LIMITED",
+      "chNumber": "06862521",
+      "trade": "Skip hire",
+      "area": "Poole / Bournemouth, Dorset",
+      "palette": {
+        "ink": "#1f2937",
+        "accent": "#b45309",
+        "soft": "#fef3c7",
+        "paper": "#fafafa",
+        "muted": "#6b7280"
+      },
+      "initials": "HS",
+      "tagline": "Local skip hire delivered across Poole and Bournemouth when the clear-out will not wait.",
+      "lead": "A straightforward concept page for 2, 4 and 6 yard skip hire across Poole, Bournemouth and nearby Dorset.",
+      "heroImage": "skip-hire.webp",
+      "services": [
+        {
+          "title": "2, 4 and 6 yard skips",
+          "blurb": "Right-sized skips for home clear-outs, renovations and small commercial waste loads."
+        },
+        {
+          "title": "Delivery & collection across Poole and Bournemouth",
+          "blurb": "Timed drop-off and collection planned around your driveway, permit needs and site access."
+        },
+        {
+          "title": "Mixed waste clearance support",
+          "blurb": "Guidance on what can go in the skip so loads are accepted without awkward surprises."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Choose the skip size",
+          "blurb": "Tell us the job type and roughly how much waste you expect."
+        },
+        {
+          "title": "Book delivery",
+          "blurb": "We confirm access, permit needs and a delivery window in writing."
+        },
+        {
+          "title": "Fill and we collect",
+          "blurb": "When you are ready, the skip is collected and the waste is handled responsibly."
+        }
+      ],
+      "heroNote": "Skip hire · Poole & Bournemouth"
+    },
+    {
+      "slug": "nova-security-systems-9cbc",
+      "displayName": "Nova Security Systems",
+      "companyLtd": "Nova Security Systems Ltd",
+      "companyFormal": "NOVA SECURITY SYSTEMS S.E. LTD",
+      "chNumber": "11939917",
+      "trade": "Fire alarm & security installation",
+      "area": "Folkestone, Kent",
+      "palette": {
+        "ink": "#1e1b4b",
+        "accent": "#dc2626",
+        "soft": "#fee2e2",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "NS",
+      "tagline": "BAFE-minded fire alarm and security installs for Folkestone premises that need clear coverage.",
+      "lead": "A focused landing page concept for fire alarm and security system installation across Folkestone and East Kent.",
+      "heroImage": "cctv-security.webp",
+      "services": [
+        {
+          "title": "Fire alarm system installation",
+          "blurb": "Detection and alarm layouts planned for coverage, zoning and straightforward testing."
+        },
+        {
+          "title": "Intruder & security systems",
+          "blurb": "Alarms and monitoring equipment installed so premises stay protected without confusing day-to-day use."
+        },
+        {
+          "title": "Upgrades, servicing & fault call-outs",
+          "blurb": "Board changes, device replacements and reactive visits that keep an existing system working."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Map the risks",
+          "blurb": "Entrances, detection zones and existing kit are noted before anything is specified."
+        },
+        {
+          "title": "Confirm the system plan",
+          "blurb": "Devices, cabling and commissioning steps are agreed in writing."
+        },
+        {
+          "title": "Install, test and hand over",
+          "blurb": "Systems are commissioned carefully and left with the paperwork that belongs with the job."
+        }
+      ],
+      "heroNote": "Fire & security · Folkestone"
+    },
+    {
+      "slug": "rathbone-cleaning-and-maintenanc-ed87",
+      "displayName": "Rathbone Cleaning & Maintenance",
+      "companyLtd": "Rathbone Cleaning & Maintenance Ltd",
+      "companyFormal": "RATHBONE CLEANING & MAINTENANCE LIMITED",
+      "chNumber": "07690335",
+      "trade": "Commercial cleaning & maintenance",
+      "area": "Leigh-on-Sea, Essex",
+      "palette": {
+        "ink": "#0c4a6e",
+        "accent": "#0284c7",
+        "soft": "#e0f2fe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "RC",
+      "tagline": "Commercial cleaning and light maintenance for Essex premises that need both looking after.",
+      "lead": "A practical one-page concept for business premises cleaning and property maintenance across Leigh-on-Sea and Essex.",
+      "heroImage": "commercial-cleaning.webp",
+      "services": [
+        {
+          "title": "Commercial cleaning programmes",
+          "blurb": "Scheduled cleans for offices, communal areas and business premises across Essex."
+        },
+        {
+          "title": "Reactive cleaning call-outs",
+          "blurb": "Extra visits when spills, events or seasonal build-up need a faster response."
+        },
+        {
+          "title": "Light property maintenance support",
+          "blurb": "Small upkeep tasks that sit alongside cleaning so premises stay presentable between larger works."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Outline the premises",
+          "blurb": "Share floor areas, access windows and any maintenance extras you need."
+        },
+        {
+          "title": "Agree the visit plan",
+          "blurb": "Cleaning frequency and included tasks are confirmed in writing."
+        },
+        {
+          "title": "Deliver and report back",
+          "blurb": "Visits are completed to the agreed scope with a simple note if anything needs follow-up."
+        }
+      ],
+      "heroNote": "Cleaning & maintenance · Leigh-on-Sea"
+    },
+    {
+      "slug": "axminster-services-d6c8",
+      "displayName": "Axminster Services",
+      "companyLtd": "Axminster Services Ltd",
+      "companyFormal": "AXMINSTER SERVICES LIMITED",
+      "chNumber": "03873815",
+      "trade": "Commercial cleaning & restoration",
+      "area": "Vauxhall, London",
+      "palette": {
+        "ink": "#312e81",
+        "accent": "#4f46e5",
+        "soft": "#e0e7ff",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "AS",
+      "tagline": "Specialist commercial cleaning and carpet care for London spaces that need a proper refresh.",
+      "lead": "A polished concept page for commercial cleaning, carpet care and surface restoration across Vauxhall and wider London.",
+      "heroImage": "carpet-cleaning.webp",
+      "services": [
+        {
+          "title": "Commercial cleaning & surface care",
+          "blurb": "Scheduled and project cleans for offices, communal spaces and high-traffic interiors."
+        },
+        {
+          "title": "Carpet & soft-floor cleaning",
+          "blurb": "Carpet and soft-floor treatments that lift soil and leave fibres looking cared for."
+        },
+        {
+          "title": "Specialist restoration cleans",
+          "blurb": "Targeted restoration work for surfaces that need more than a routine wipe-down."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share the space",
+          "blurb": "Floor types, soiling level and access constraints help shape the method."
+        },
+        {
+          "title": "Confirm the cleaning method",
+          "blurb": "You get a written plan for products, drying times and what will be protected."
+        },
+        {
+          "title": "Clean and hand back",
+          "blurb": "Areas are finished carefully and left ready for normal use."
+        }
+      ],
+      "heroNote": "Cleaning & restoration · Vauxhall"
+    },
+    {
+      "slug": "hoyle-and-dean-0d1f",
+      "displayName": "Hoyle & Dean",
+      "companyLtd": "Hoyle & Dean Ltd",
+      "companyFormal": "HOYLE & DEAN LIMITED",
+      "chNumber": "00545385",
+      "trade": "Road haulage & freight transport",
+      "area": "Accrington, Lancashire",
+      "palette": {
+        "ink": "#111827",
+        "accent": "#1d4ed8",
+        "soft": "#dbeafe",
+        "paper": "#f9fafb",
+        "muted": "#6b7280"
+      },
+      "initials": "HD",
+      "tagline": "Road haulage and freight moves planned from Accrington for routes that need to stay on time.",
+      "lead": "A clear logistics landing page concept for commercial freight and haulage operating from Lancashire.",
+      "heroImage": "road-haulage.webp",
+      "services": [
+        {
+          "title": "General road haulage",
+          "blurb": "Reliable truck movements for palletised and general freight across regional and longer UK routes."
+        },
+        {
+          "title": "Commercial freight transport",
+          "blurb": "Scheduled and ad-hoc freight runs planned around collection windows and delivery slots."
+        },
+        {
+          "title": "Logistics support from Lancashire",
+          "blurb": "Local staging and transport coordination so loads leave Accrington ready for the road."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send the load details",
+          "blurb": "Weight, dimensions, collection point and delivery timing frame the quote."
+        },
+        {
+          "title": "Confirm the journey plan",
+          "blurb": "Vehicle type, windows and any access notes are agreed in writing."
+        },
+        {
+          "title": "Collect, move and deliver",
+          "blurb": "The load is moved carefully and handed over against the agreed paperwork."
+        }
+      ],
+      "heroNote": "Road haulage · Accrington"
+    },
+    {
+      "slug": "wearside-fencing-ff16",
+      "displayName": "Wearside Fencing",
+      "companyLtd": "Wearside Fencing Ltd",
+      "companyFormal": "WEARSIDE FENCING LIMITED",
+      "chNumber": "02798263",
+      "trade": "Fencing supply & installation",
+      "area": "Sunderland, Tyne and Wear",
+      "palette": {
+        "ink": "#14532d",
+        "accent": "#15803d",
+        "soft": "#dcfce7",
+        "paper": "#f7fef9",
+        "muted": "#4b5563"
+      },
+      "initials": "WF",
+      "tagline": "Timber and security fencing supplied and installed for North East sites that need a solid boundary.",
+      "lead": "A grounded one-page concept for fencing supply and installation across Sunderland and Tyne and Wear.",
+      "heroImage": "fencing-landscaping.webp",
+      "services": [
+        {
+          "title": "Domestic timber fencing",
+          "blurb": "Garden and boundary timber fencing installed level, secure and finished for everyday weather."
+        },
+        {
+          "title": "Security fencing for commercial sites",
+          "blurb": "Stronger perimeter fencing for yards, compounds and business premises that need clear control."
+        },
+        {
+          "title": "Repairs, gates & replacements",
+          "blurb": "Panel replacements, posts and gates sorted when storm damage or wear opens a gap."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Measure the boundary",
+          "blurb": "Photos or a site note help confirm line length, ground type and access."
+        },
+        {
+          "title": "Choose style and posts",
+          "blurb": "Fence type, height and gate needs are agreed before materials are ordered."
+        },
+        {
+          "title": "Install and leave secure",
+          "blurb": "Posts are set true, panels fixed properly and the line left tidy."
+        }
+      ],
+      "heroNote": "Fencing · Sunderland"
+    },
+    {
+      "slug": "all-about-podiatry-bf53",
+      "displayName": "All About Podiatry",
+      "companyLtd": "All About Podiatry Ltd",
+      "companyFormal": "ALL ABOUT PODIATRY LTD",
+      "chNumber": "08090214",
+      "trade": "Podiatry & chiropody clinic",
+      "area": "Liverpool, Merseyside",
+      "palette": {
+        "ink": "#134e4a",
+        "accent": "#0d9488",
+        "soft": "#ccfbf1",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "AA",
+      "tagline": "Clinical podiatry and routine foot care appointments for patients across Liverpool.",
+      "lead": "A calm clinic landing page concept for podiatry and chiropody care in Liverpool and Merseyside.",
+      "heroImage": "podiatry-clinic.webp",
+      "services": [
+        {
+          "title": "Routine foot care appointments",
+          "blurb": "Nail care, hard skin and everyday foot comfort appointments in a clinical setting."
+        },
+        {
+          "title": "Clinical podiatry assessments",
+          "blurb": "Assessment-led care for foot pain, gait concerns and conditions that need a clear plan."
+        },
+        {
+          "title": "Ongoing chiropody support",
+          "blurb": "Follow-up visits that keep treatment on track without rushing the appointment."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Book with a short note",
+          "blurb": "Tell us what is bothering your feet and any recent treatment history."
+        },
+        {
+          "title": "Attend the assessment",
+          "blurb": "We examine carefully and explain options in plain language."
+        },
+        {
+          "title": "Agree the care plan",
+          "blurb": "Treatment and any follow-up are confirmed so you know what happens next."
+        }
+      ],
+      "heroNote": "Podiatry clinic · Liverpool"
+    }
+  ]
+}

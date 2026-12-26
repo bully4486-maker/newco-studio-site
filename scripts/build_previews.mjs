@@ -8,7 +8,7 @@
  *   node scripts/build_previews.mjs --data scripts/batch1_10.json
  *   node scripts/build_previews.mjs --data scripts/batch2_10.json
  *
- * Default (no --data): builds both batch1_10.json and batch2_10.json (20 pages).
+ * Default (no --data): builds batch1–batch5 (50 pages).
  */
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -19,6 +19,9 @@ const root = resolve(__dirname, "..");
 const DEFAULT_BATCHES = [
   join(__dirname, "batch1_10.json"),
   join(__dirname, "batch2_10.json"),
+  join(__dirname, "batch3_10.json"),
+  join(__dirname, "batch4_10.json"),
+  join(__dirname, "batch5_10.json"),
 ];
 
 function parseArgs(argv) {
@@ -146,6 +149,157 @@ function serviceIcon(slug, i, accent) {
       `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M8 30l4-10h16l4 10" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 20c4-8 8-8 12 0" stroke="${s}" stroke-width="2"/></svg>`,
       `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V14h8v14M16 20h8v8h-8M24 16h8v12h-8" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
       `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18h20l-2 12H12L10 18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 18V12h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    // Waves 3–5 — trade-matched icons (reuse patterns from related Wave 1–2 trades)
+    "commercial-cleaning-devon-5928": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 16H10L8 14z" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14V10h12v4M12 22h16" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 7v26M7 20h26" stroke="${s}" stroke-width="2"/><path d="M11 11l6 4" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28V12h16v16" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 18h16M18 12v16" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "renodrain-2ee1": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12c8 0 8 16 16 16s8-16 16-16" fill="none" stroke="${s}" stroke-width="2"/><path d="M10 28h20" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2M20 28v2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 28V14h8v14M18 20h12v8H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "pigmento-de95": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28l4-16h8l4 16" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 20h8" stroke="${s}" stroke-width="2"/><circle cx="20" cy="12" r="2" fill="${s}"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="20" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 16h16M12 21h12M12 26h10" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V12l4-4 4 4v18M20 30V12l4-4 4 4v18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "howard-skip-hire-c6b6": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 16H10L8 14z" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14V10h12v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24h24l-2-8H10l-2 8z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="13" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="27" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18h20l-2 12H12L10 18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 18V12h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "nova-security-systems-9cbc": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l12 6v8c0 7-5 12-12 14-7-2-12-7-12-14v-8l12-6z" fill="none" stroke="${s}" stroke-width="2"/><path d="M15 20l3 3 7-7" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="18" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="17" cy="19" r="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M26 16h6v8h-6" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2M20 28v2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "rathbone-cleaning-and-maintenanc-ed87": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 16H10L8 14z" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14V10h12v4M12 22h16" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V14h10v14M18 20h14v8H18" fill="none" stroke="${s}" stroke-width="2"/><path d="M22 20v-4h6v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 7v26M7 20h26" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "axminster-services-d6c8": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 16H10L8 14z" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 22h16" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="14" width="24" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 20h16M12 24h10" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 28V12h6l4 6 4-6h6v16" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    ],
+    "hoyle-and-dean-0d1f": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 24h18l4-6h6v10H6z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="28" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28c8-12 16-12 24 0" fill="none" stroke="${s}" stroke-width="2"/><circle cx="20" cy="14" r="4" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="20" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 16h16M12 21h10M12 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "wearside-fencing-ff16": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V12l4-4 4 4v18M20 30V12l4-4 4 4v18M8 18h24M8 24h24" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V18l10-8 10 8v10" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 28v-6h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c-2 6-8 10-8 16a8 8 0 0016 0c0-6-6-10-8-16z" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "all-about-podiatry-bf53": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28c2-8 6-14 8-18 2 4 6 10 8 18" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 28h12" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "emelec-building-services-de5e": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 6l-6 14h8l-4 14 14-18h-8l4-10z" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="10" width="16" height="22" rx="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 16h8M16 21h8M16 26h5" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V16l10-8 10 8v14" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    ],
+    "albert-innes-fe8b": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 6l-6 14h8l-4 14 14-18h-8l4-10z" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V16l10-8 10 8v14" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "turland-joinery-b710": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="6" width="16" height="28" rx="2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="24" cy="20" r="1.5" fill="${s}"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V16h8v12M18 22h12v6H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30l8-20h8l8 20" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 22h12" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "penton-and-sons-dc19": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28l4-16h8l4 16" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 20h8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V12l4-4 4 4v18M20 30V12l4-4 4 4v18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="20" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 16h16M12 21h12" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "robertson-glazing-and-home-impro-66fb": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 8v24M8 20h24" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V16l12-8 12 8v14H8z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 30v-8h8v8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12h20v16H10z" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 16l12 8M26 16L14 24" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "mce-engineering-e5d5": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28l8-12 6 6 10-14" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M10 30h20" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="10" width="20" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 28h12M17 24v4M23 24v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28l4-16h8l4 16" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 20h8" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "clews-heating-689d": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="10" width="16" height="22" rx="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 16h8M16 21h8M16 26h5" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V16h8v12M18 22h12v6H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c-2 6-8 10-8 16a8 8 0 0016 0c0-6-6-10-8-16z" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "abseil-solutions-e8fe": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M16 12h8M14 20h12M16 28h8" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V14h8v16M16 22h8v8h-8M24 18h8v12h-8" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 8v24M30 8v24M10 12h20M10 20h20M10 28h20" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "lyt-carpet-cleaning-05ff": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="14" width="28" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M10 20h20M10 24h14" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l-2 16H10L8 14z" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 22h16" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28V12h16v16" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 18h16" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "moving-mountains-removals-ef11": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 24h18l4-6h6v10H6z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="28" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18h20l-2 12H12L10 18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 18V12h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V16h8v12M18 22h12v6H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "mpd-fm-35e7": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V14h10v14M18 20h14v8H18" fill="none" stroke="${s}" stroke-width="2"/><path d="M22 20v-4h6v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2M20 28v2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "jph-building-654e": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V16l10-8 10 8v14" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V12h10v16M18 20h14v8H18" fill="none" stroke="${s}" stroke-width="2"/><path d="M22 20v-4h6v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l4 20h4l4-20" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M12 28h16" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "willingham-motors-4e77": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24h24l-2-8H10l-2 8z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="13" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="27" cy="26" r="3" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 16l2-4h8l2 4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28V12h16v16" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 18h16M18 12v16" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 12v8l5 3" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    ],
+    "ice-drainage-2193": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12c8 0 8 16 16 16s8-16 16-16" fill="none" stroke="${s}" stroke-width="2"/><path d="M10 28h20" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 14v4l3 2M20 28v2" stroke="${s}" stroke-width="2" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 28V14h8v14M18 20h12v8H18" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "r-i-stamper-haulage-4a88": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 24h18l4-6h6v10H6z" fill="none" stroke="${s}" stroke-width="2"/><circle cx="12" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/><circle cx="28" cy="30" r="3" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28c8-12 16-12 24 0" fill="none" stroke="${s}" stroke-width="2"/><circle cx="20" cy="14" r="4" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="20" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 16h16M12 21h10" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "tj-hire-ae46": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M8 30l4-10h16l4 10" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 20l4-8h8l4 8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V14h8v14M16 20h8v8h-8M24 16h8v12h-8" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 18h20l-2 12H12L10 18z" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 18V12h8v6" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "kirk-scaffolding-4670": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 8v24M30 8v24M10 12h20M10 20h20M10 28h20" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V14h8v16M16 22h8v8h-8M24 18h8v12h-8" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V16l10-8 10 8v14" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "dryad-tree-specialists-621e": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8c-2 6-8 10-8 16a8 8 0 0016 0c0-6-6-10-8-16z" fill="none" stroke="${s}" stroke-width="2"/><path d="M20 24v8" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24M10 28V18l10-8 10 8v10" fill="none" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 30l4-14h8l4 14" fill="none" stroke="${s}" stroke-width="2"/><path d="M16 22h8" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "sam-keogh-building-services-7754": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V16l10-8 10 8v14" fill="none" stroke="${s}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28V12h10v16M18 20h14v8H18" fill="none" stroke="${s}" stroke-width="2"/><path d="M22 20v-4h6v4" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l4 20h4l4-20" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M12 28h16" stroke="${s}" stroke-width="2"/></svg>`,
+    ],
+    "grantham-welding-7444": [
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28l8-12 6 6 10-14" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round"/><path d="M10 30h20" stroke="${s}" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l4 20h4l4-20" fill="none" stroke="${s}" stroke-width="2"/><path d="M12 28h16" stroke="${s}" stroke-width="2"/><circle cx="20" cy="14" r="2" fill="${s}"/></svg>`,
+      `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="10" width="20" height="14" rx="2" fill="none" stroke="${s}" stroke-width="2"/><path d="M14 28h12M17 24v4M23 24v4" stroke="${s}" stroke-width="2"/></svg>`,
     ],
 
   };

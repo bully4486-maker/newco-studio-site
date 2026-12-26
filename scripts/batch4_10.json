@@ -1,0 +1,496 @@
+{
+  "mode": "direct",
+  "baseUrl": "https://studio.newcopacks.co.uk",
+  "prospects": [
+    {
+      "slug": "emelec-building-services-de5e",
+      "displayName": "Emelec Building Services",
+      "companyLtd": "Emelec Building Services Ltd",
+      "companyFormal": "EMELEC BUILDING SERVICES LTD",
+      "chNumber": "08442449",
+      "trade": "Building & M&E maintenance",
+      "area": "Watford, Hertfordshire",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#d97706",
+        "soft": "#fff7ed",
+        "paper": "#fafafa",
+        "muted": "#64748b"
+      },
+      "initials": "EB",
+      "tagline": "Electrical, plumbing and heating maintenance for Hertfordshire commercial properties.",
+      "lead": "A practical M&E and building maintenance concept page for workplaces across Watford and Hertfordshire.",
+      "heroImage": "electrical-lighting.webp",
+      "services": [
+        {
+          "title": "Electrical maintenance & installs",
+          "blurb": "Fault finding, board work and electrical upgrades sequenced around your building access."
+        },
+        {
+          "title": "Plumbing & heating support",
+          "blurb": "Reactive plumbing and heating repairs that keep commercial premises usable."
+        },
+        {
+          "title": "Planned property maintenance",
+          "blurb": "Scheduled building maintenance so small issues are caught before they disrupt tenants."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Log the building issue",
+          "blurb": "Photos, meter locations or a short fault note help prioritise the visit."
+        },
+        {
+          "title": "Agree the works order",
+          "blurb": "Scope, timing and access are confirmed before engineers attend."
+        },
+        {
+          "title": "Complete and report",
+          "blurb": "Work is finished carefully with a clear note of what was found and fixed."
+        }
+      ],
+      "heroNote": "Building & M&E · Watford"
+    },
+    {
+      "slug": "albert-innes-fe8b",
+      "displayName": "Albert Innes",
+      "companyLtd": "Albert Innes Ltd",
+      "companyFormal": "ALBERT INNES LIMITED",
+      "chNumber": "00353716",
+      "trade": "Electrical & building contractor",
+      "area": "Leeds, West Yorkshire",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#d97706",
+        "soft": "#fff7ed",
+        "paper": "#fafafa",
+        "muted": "#64748b"
+      },
+      "initials": "AL",
+      "tagline": "Electrical installation and building services for Leeds homes and workplaces.",
+      "lead": "A trusted contractor landing page concept for electrical and building work across Leeds and West Yorkshire.",
+      "heroImage": "electrical-lighting.webp",
+      "services": [
+        {
+          "title": "Domestic & commercial electrics",
+          "blurb": "Installations, upgrades and testing for homes and workplaces across West Yorkshire."
+        },
+        {
+          "title": "Building services support",
+          "blurb": "Broader building works that sit alongside electrical packages when a job needs both."
+        },
+        {
+          "title": "Inspection, testing & reactive repairs",
+          "blurb": "Periodic testing and fault call-outs with findings explained in plain English."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Share the brief",
+          "blurb": "Send drawings, photos or a short note on what needs installing or repairing."
+        },
+        {
+          "title": "Confirm materials and timing",
+          "blurb": "Scope and programme are agreed in writing before isolation or opening-up begins."
+        },
+        {
+          "title": "Install and certify",
+          "blurb": "Work is completed carefully and left with the certificates that belong with the job."
+        }
+      ],
+      "heroNote": "Electrical & building · Leeds"
+    },
+    {
+      "slug": "turland-joinery-b710",
+      "displayName": "Turland Joinery",
+      "companyLtd": "Turland Joinery Ltd",
+      "companyFormal": "TURLAND JOINERY (TEWKESBURY) LIMITED",
+      "chNumber": "02799291",
+      "trade": "Bespoke joinery",
+      "area": "Tewkesbury, Gloucestershire",
+      "palette": {
+        "ink": "#292524",
+        "accent": "#a16207",
+        "soft": "#fef9c3",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "TJ",
+      "tagline": "Bespoke timber joinery made in Tewkesbury for homes and trade projects that need a precise fit.",
+      "lead": "A workshop-led concept page for custom joinery and architectural woodwork across Gloucestershire.",
+      "heroImage": "joinery-carpentry.webp",
+      "services": [
+        {
+          "title": "Custom timber joinery",
+          "blurb": "Doors, frames and fitted pieces manufactured to measured openings rather than off-the-shelf sizes."
+        },
+        {
+          "title": "Architectural woodwork",
+          "blurb": "Stair parts, panelling and feature timber work finished to suit the room."
+        },
+        {
+          "title": "Trade & residential commissions",
+          "blurb": "Joinery packages for homeowners and trade partners who need reliable workshop turnaround."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send drawings or photos",
+          "blurb": "Sizes, timber preference and finish notes help shape the workshop brief."
+        },
+        {
+          "title": "Agree the manufacture plan",
+          "blurb": "Materials, joints and delivery timing are confirmed before cutting begins."
+        },
+        {
+          "title": "Make, finish and deliver",
+          "blurb": "Pieces are manufactured carefully and handed over ready for fitting."
+        }
+      ],
+      "heroNote": "Bespoke joinery · Tewkesbury"
+    },
+    {
+      "slug": "penton-and-sons-dc19",
+      "displayName": "Penton & Sons",
+      "companyLtd": "Penton & Sons Ltd",
+      "companyFormal": "PENTON & SONS LIMITED",
+      "chNumber": "11544656",
+      "trade": "Painting & decorating",
+      "area": "Loughton, Essex / London",
+      "palette": {
+        "ink": "#1c1917",
+        "accent": "#c2410c",
+        "soft": "#ffedd5",
+        "paper": "#fafaf9",
+        "muted": "#78716c"
+      },
+      "initials": "PS",
+      "tagline": "Interior and exterior painting for Essex, London and Hertfordshire properties.",
+      "lead": "A dependable decorating concept page for residential and commercial painting across Loughton and the wider region.",
+      "heroImage": "painting-decorating.webp",
+      "services": [
+        {
+          "title": "Interior painting & decorating",
+          "blurb": "Homes and workplaces painted with proper preparation so finishes look even and last."
+        },
+        {
+          "title": "Exterior painting programmes",
+          "blurb": "Facades, woodwork and exterior coatings planned around weather windows."
+        },
+        {
+          "title": "Commercial & residential projects",
+          "blurb": "Larger decorating packages sequenced room by room or elevation by elevation."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Walk the surfaces",
+          "blurb": "Photos or a site visit confirm prep needs, colours and protection requirements."
+        },
+        {
+          "title": "Lock in the specification",
+          "blurb": "Coatings, number of coats and programme are agreed in writing."
+        },
+        {
+          "title": "Decorate and tidy daily",
+          "blurb": "Work progresses carefully with dust sheets down and spaces left usable."
+        }
+      ],
+      "heroNote": "Painting & decorating · Loughton"
+    },
+    {
+      "slug": "robertson-glazing-and-home-impro-66fb",
+      "displayName": "Robertson Glazing & Home Improvements",
+      "companyLtd": "Robertson Glazing & Home Improvements Ltd",
+      "companyFormal": "ROBERTSON GLAZING & HOME IMPROVEMENTS LTD",
+      "chNumber": "12875436",
+      "trade": "Glazing & roofline",
+      "area": "Canvey Island, Essex",
+      "palette": {
+        "ink": "#0f172a",
+        "accent": "#0369a1",
+        "soft": "#e0f2fe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "RG",
+      "tagline": "Windows, doors and roofline upgrades for Canvey Island and wider Essex homes.",
+      "lead": "A clear home-improvement concept page for glazing, repairs and fascias across Canvey Island and Essex.",
+      "heroImage": "glazing-windows.webp",
+      "services": [
+        {
+          "title": "Window & door installation",
+          "blurb": "New windows and doors fitted for weather seal, security and a clean external line."
+        },
+        {
+          "title": "Glazing repairs",
+          "blurb": "Failed units and damaged panes replaced without turning a small repair into a full rebuild."
+        },
+        {
+          "title": "Fascias, soffits & roofline",
+          "blurb": "Roofline upgrades that tidy the eaves and protect the fabric behind."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Survey the openings",
+          "blurb": "Sizes, styles and access notes shape a realistic installation plan."
+        },
+        {
+          "title": "Confirm products and dates",
+          "blurb": "Frames, glass and fitting windows are agreed before manufacture."
+        },
+        {
+          "title": "Fit and finish cleanly",
+          "blurb": "Units are installed carefully and the working area is left tidy."
+        }
+      ],
+      "heroNote": "Glazing & roofline · Canvey Island"
+    },
+    {
+      "slug": "mce-engineering-e5d5",
+      "displayName": "MCE Engineering",
+      "companyLtd": "MCE Engineering Ltd",
+      "companyFormal": "M C E ENGINEERING LIMITED",
+      "chNumber": "03258722",
+      "trade": "Sheet metal & steel fabrication",
+      "area": "Derby, Derbyshire",
+      "palette": {
+        "ink": "#18181b",
+        "accent": "#ea580c",
+        "soft": "#ffedd5",
+        "paper": "#fafafa",
+        "muted": "#71717a"
+      },
+      "initials": "ME",
+      "tagline": "Bespoke sheet metal and stainless fabrication for East Midlands industrial work.",
+      "lead": "An engineering-led concept page for sheet metal, stainless fabrication and industrial work in Derby and Derbyshire.",
+      "heroImage": "welding-fabrication.webp",
+      "services": [
+        {
+          "title": "Bespoke sheet metal work",
+          "blurb": "Cut, formed and finished sheet components made to drawing for industrial and commercial clients."
+        },
+        {
+          "title": "Stainless steel fabrication",
+          "blurb": "Stainless assemblies and fittings manufactured for durability in demanding environments."
+        },
+        {
+          "title": "Industrial engineering support",
+          "blurb": "Fabrication packages that support plant, process and building engineering needs."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send the drawing pack",
+          "blurb": "Dimensions, material grades and finish notes start the quote."
+        },
+        {
+          "title": "Agree manufacture details",
+          "blurb": "Tolerances, welding approach and delivery timing are confirmed in writing."
+        },
+        {
+          "title": "Fabricate and despatch",
+          "blurb": "Parts are made carefully and shipped ready for install."
+        }
+      ],
+      "heroNote": "Sheet metal fabrication · Derby"
+    },
+    {
+      "slug": "clews-heating-689d",
+      "displayName": "Clews Heating",
+      "companyLtd": "Clews Heating Ltd",
+      "companyFormal": "CLEWS HEATING LIMITED",
+      "chNumber": "05648713",
+      "trade": "Plumbing & heating",
+      "area": "Coventry, West Midlands",
+      "palette": {
+        "ink": "#7c2d12",
+        "accent": "#ea580c",
+        "soft": "#ffedd5",
+        "paper": "#fffbeb",
+        "muted": "#78716c"
+      },
+      "initials": "CH",
+      "tagline": "Plumbing, boilers and heating care for Coventry and Warwickshire homes and premises.",
+      "lead": "A warm-services concept page for domestic and commercial plumbing and heating across Coventry and Warwickshire.",
+      "heroImage": "heating-boiler.webp",
+      "services": [
+        {
+          "title": "Boiler installations & upgrades",
+          "blurb": "New boilers planned around safe flue routes, system cleansing and a tidy plant cupboard finish."
+        },
+        {
+          "title": "Central heating servicing & repairs",
+          "blurb": "Servicing and reactive repairs that keep radiators hot and systems reliable through winter."
+        },
+        {
+          "title": "Domestic & commercial plumbing",
+          "blurb": "Pipework, bathrooms and commercial plumbing tasks completed with clear written scopes."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Describe the heating issue",
+          "blurb": "Boiler age, symptoms or photos help triage the visit."
+        },
+        {
+          "title": "Confirm the written scope",
+          "blurb": "Parts, labour and timing are agreed before isolation begins."
+        },
+        {
+          "title": "Install, test and leave warm",
+          "blurb": "Work is tested carefully and the system is handed back ready to use."
+        }
+      ],
+      "heroNote": "Plumbing & heating · Coventry"
+    },
+    {
+      "slug": "abseil-solutions-e8fe",
+      "displayName": "Abseil Solutions",
+      "companyLtd": "Abseil Solutions Ltd",
+      "companyFormal": "ABSEIL SOLUTIONS LIMITED",
+      "chNumber": "07441409",
+      "trade": "Rope access & high-level maintenance",
+      "area": "Canvey Island, Essex",
+      "palette": {
+        "ink": "#1e293b",
+        "accent": "#f59e0b",
+        "soft": "#fef3c7",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "AS",
+      "tagline": "Industrial rope-access inspection and high-level maintenance without heavy scaffolding on every elevation.",
+      "lead": "A specialist access concept page for rope-access inspection, cleaning and building maintenance across the UK.",
+      "heroImage": "rope-access.webp",
+      "services": [
+        {
+          "title": "Rope-access inspection",
+          "blurb": "High-level visual and close inspection where cradles or full scaffold are impractical."
+        },
+        {
+          "title": "High-level cleaning",
+          "blurb": "Facade, atrium and elevated cleaning completed safely from rope systems."
+        },
+        {
+          "title": "Building maintenance at height",
+          "blurb": "Repairs and maintenance tasks delivered with industrial rope-access methods."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Assess access and risk",
+          "blurb": "Elevation photos and site constraints shape the access method."
+        },
+        {
+          "title": "Confirm the method statement",
+          "blurb": "Rope systems, exclusion zones and timing are agreed in writing."
+        },
+        {
+          "title": "Complete works at height",
+          "blurb": "Tasks are finished carefully and the ground area is left clear."
+        }
+      ],
+      "heroNote": "Rope access · Canvey Island"
+    },
+    {
+      "slug": "lyt-carpet-cleaning-05ff",
+      "displayName": "LYT Carpet Cleaning",
+      "companyLtd": "LYT Carpet Cleaning Ltd",
+      "companyFormal": "LYT CARPET CLEANING LTD",
+      "chNumber": "17507401",
+      "trade": "Carpet & upholstery cleaning",
+      "area": "Burton-on-Trent, Staffordshire",
+      "palette": {
+        "ink": "#312e81",
+        "accent": "#4f46e5",
+        "soft": "#e0e7ff",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "LC",
+      "tagline": "Carpet, rug and upholstery cleaning for Staffordshire homes and workplaces.",
+      "lead": "A fresh cleaning concept page for domestic and commercial carpet and upholstery care around Burton-on-Trent.",
+      "heroImage": "carpet-cleaning.webp",
+      "services": [
+        {
+          "title": "Domestic carpet & rug cleaning",
+          "blurb": "Living rooms, stairs and rugs cleaned thoroughly and left to dry on a clear plan."
+        },
+        {
+          "title": "Commercial carpet care",
+          "blurb": "Office and premises carpet cleaning scheduled around opening hours."
+        },
+        {
+          "title": "Upholstery cleaning",
+          "blurb": "Sofas and soft furnishings refreshed with methods suited to the fabric."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Tell us the rooms",
+          "blurb": "Carpet type, soiling and pets or spills help choose the right method."
+        },
+        {
+          "title": "Book the clean",
+          "blurb": "Timing and drying expectations are confirmed before we arrive."
+        },
+        {
+          "title": "Clean and leave drying",
+          "blurb": "Fibres are cleaned carefully and you get clear aftercare notes."
+        }
+      ],
+      "heroNote": "Carpet cleaning · Burton-on-Trent"
+    },
+    {
+      "slug": "moving-mountains-removals-ef11",
+      "displayName": "Moving Mountains Removals",
+      "companyLtd": "Moving Mountains Removals Ltd",
+      "companyFormal": "MOVING MOUNTAINS REMOVALS LIMITED",
+      "chNumber": "09399584",
+      "trade": "Removals & relocation",
+      "area": "London",
+      "palette": {
+        "ink": "#1e3a5f",
+        "accent": "#2563eb",
+        "soft": "#dbeafe",
+        "paper": "#f8fafc",
+        "muted": "#64748b"
+      },
+      "initials": "MM",
+      "tagline": "Home and office removals across London and the UK when the move needs calm logistics.",
+      "lead": "A dependable removals concept page for packing, transport and relocation services operating from London.",
+      "heroImage": "removals.webp",
+      "services": [
+        {
+          "title": "Home removals",
+          "blurb": "House and flat moves packed and transported with a clear loading plan."
+        },
+        {
+          "title": "Office & commercial relocation",
+          "blurb": "Workplace moves sequenced so desks, IT and shared spaces land in the right order."
+        },
+        {
+          "title": "Packing & UK transport",
+          "blurb": "Packing materials and longer UK routes arranged when the move is more than a local hop."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Inventory the move",
+          "blurb": "Rooms, fragile items and access notes shape the crew and vehicle size."
+        },
+        {
+          "title": "Confirm dates and packing",
+          "blurb": "Collection, delivery and packing options are agreed in writing."
+        },
+        {
+          "title": "Pack, move and unpack basics",
+          "blurb": "Items are transported carefully and placed as agreed at the new address."
+        }
+      ],
+      "heroNote": "Removals · London"
+    }
+  ]
+}
