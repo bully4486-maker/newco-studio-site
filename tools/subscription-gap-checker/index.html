@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free UK checker for the new subscription contract rules starting 1 January 2027. Answer 12 yes/no questions to see setup gaps in your online subscription checkout. Technical setup guidance, not legal advice.">
+<meta name="description" content="Subscription checkout setup for the new UK rules starting 1 January 2027, set up for you in 48 hours from £199. Or use the free UK checker. Answer 12 yes/no questions to see setup gaps in your online subscription checkout. Technical setup guidance, not legal advice.">
 <link rel="canonical" href="https://studio.newcopacks.co.uk/tools/subscription-gap-checker/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -45,21 +45,187 @@
   .price{font-size:1.15rem;font-weight:700}
   footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;color:var(--muted);font-size:.92rem}
   ul.urls{padding-left:20px;word-break:break-all}
-  @media print{header.top,.btn,form#contact,.noprint{display:none!important}body{background:#fff}}
+
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  main{max-width:1000px;padding-top:16px}
+  .top{padding:14px 16px}
+  .top span{display:block;max-width:968px;margin:0 auto;letter-spacing:.01em}
+  h1,h2,h3,h4{letter-spacing:-.015em;line-height:1.2}
+  h1{font-size:2rem;margin:0 0 16px}
+  h2{font-size:1.55rem;margin:0 0 14px}
+  h4{font-size:1.05rem;margin:0 0 8px}
+  a{color:var(--brand);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+  [id]{scroll-margin-top:14px}
+  .hero{background:var(--brand);color:#fff;border-radius:16px;padding:36px 40px;margin:0 0 18px}
+  .eyebrow{margin:0 0 12px;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#dceaf7}
+  .lead{font-size:1.15rem;max-width:42em;margin:0 0 22px}
+  .hero-note{font-size:.92rem;margin:16px 0 0;color:#eef4fa}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:11px 20px;text-decoration:none;text-align:center;line-height:1.25;border:1px solid var(--brand)}
+  a.btn{color:#fff}
+  a.btn.secondary{color:var(--brand)}
+  .btn:hover{filter:brightness(.94)}
+  .section{margin:36px 0}
+  .changes{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .changes li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 16px 6px}
+  .changes strong{display:block;margin-bottom:4px;font-size:1.05rem}
+  a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .changes a,.item a,.cite a{font-size:.92rem}
+  .why{background:#e8f0f8;border-radius:10px;padding:12px 16px 4px}
+  .why p{margin:0}
+  .deliverables{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:0}
+  .deliverables li{position:relative;padding-left:28px}
+  .deliverables li::before{content:"";position:absolute;left:2px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+  .deliverables strong{display:block}
+  .tier-heading{font-size:1.25rem;margin:28px 0 12px}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 10px}
+  .tier{background:#fff;border:2px solid #b8c8d9;border-radius:12px;padding:22px;display:flex;flex-direction:column}
+  .tier-price{font-size:2.5rem;line-height:1.1;font-weight:750;color:var(--brand);margin:4px 0 8px;letter-spacing:-.02em}
+  .tier-price span{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+  .tier-scope{margin:0 0 10px}
+  .tier ul{padding-left:20px;margin:0 0 20px}
+  .tier li{margin-bottom:8px}
+  .tier .btn{margin-top:auto;width:100%}
+  .terms{font-size:.95rem;margin:12px 0 0}
+  .terms strong{display:block}
+  .who{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .who p{margin:0;font-size:1.1rem}
+  .opts label{display:inline-flex;align-items:center;min-height:44px;min-width:64px;padding:8px 16px}
+  .opts input{width:18px;height:18px;margin:0 8px 0 0;accent-color:var(--brand)}
+  input[type=text],input[type=email],input[type=url],select,textarea{min-height:48px;padding:10px 12px;border-color:#8793a5}
+  #contact .check{margin:4px 0}
+  #contact .check>label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;cursor:pointer;line-height:1.5}
+  #contact input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
+  .gap-line{font-size:1.65rem;line-height:1.25;color:var(--brand);font-weight:700;margin:0 0 14px;letter-spacing:-.015em}
+  #cta,#checker,#results>.card{padding:24px}
+  #cta{border-color:#b8c8d9}
+  .quote{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+  .quote>h3{font-size:1.3rem}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+  summary{cursor:pointer;min-height:52px;padding:14px 16px;font-weight:650}
+  details p{margin:0;padding:0 16px 16px}
+  footer a{margin-right:4px}
+  footer{margin-top:36px}
+  #err:empty{display:none}
+  [hidden]{display:none!important}
+  @media(max-width:700px){
+    main{padding:12px 14px 44px}
+    .hero{padding:24px 18px 18px;border-radius:12px}
+    h1{font-size:1.85rem}
+    h2{font-size:1.4rem}
+    .lead{font-size:1.02rem;margin-bottom:18px}
+    .actions{flex-direction:column;gap:10px}
+    .changes,.deliverables,.tiers{grid-template-columns:1fr}
+    .section{margin:30px 0}
+    #cta,#checker,#results>.card{padding:16px}
+    .tier{padding:18px}
+    .gap-line{font-size:1.4rem}
+    #checker .btn,#contact .btn,#results .btn{width:100%}
+  }
+  @media(min-width:701px){h1{font-size:2.85rem;max-width:24em}}
+.hero a.btn:not(.secondary){background:#ffd27a;border-color:#ffd27a;color:#1d2433}
+  .hero a:focus-visible{outline-color:#fff}
+  .source-line{margin:4px 0}
+  .tier .btn{margin-top:auto}
+  @media(max-width:700px){
+    .changes{gap:10px}
+    .changes li{padding:12px 14px}
+    .deliverables{gap:10px}
+    .tier:first-child .tier-scope{display:none}
+  }
+  .sources{padding-left:20px;margin:4px 0 12px}
+.sources a{line-height:1.35;padding:6px 0}
+.why a{margin-right:6px}
+footer a{line-height:1.35}
+.deliverables li{font-size:1rem}
+@media(max-width:700px){.deliverables strong{display:inline} .deliverables li::before{top:9px}}
+@media print{header.top,.btn,form#contact,.noprint{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="top">NewCo Studio</header>
+<header class="top"><span>NewCo Studio</span></header>
 <main>
-<h1>Subscription rules gap checker</h1>
-<p>From 1 January 2027, new UK subscription sign-ups need clear pre-contract information, reminder notices and an easy way to cancel. Answer 12 short questions about your subscription checkout and emails. You'll get a list of what your answers show, with a plain-English setup step and a link to the GOV.UK guidance for each point.</p>
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">Done-for-you online setup</p>
+  <h1 id="hero-title">Get your subscription checkout ready for the new UK rules on 1 January 2027 — set up for you in 48 hours from £199</h1>
+  <p class="lead">One fixed price to set up your cancel flow, customer emails and checkout information.</p>
+  <div class="actions noprint">
+    <a class="btn" href="#quote">Get it set up</a>
+    <a class="btn secondary" href="#checker">Check my shop free first</a>
+  </div>
+  <p class="hero-note">The 48 hours start when we have received site access and your content. Prices as stated. VAT is not charged.</p>
+</section>
 
 <div class="disclaimer" role="note">
   <strong>Technical setup guidance, not legal advice.</strong>
   This is technical setup based on GOV.UK guidance on the subscription contracts rules. It isn't legal advice, and you remain responsible for your own terms. For advice on your business, speak to a solicitor.
 </div>
 
-<p class="muted">Private by design: your answers are worked out in your own browser. This page sets no cookies, uses no tracking, and sends nothing anywhere unless you choose to fill in and send the contact form at the end.</p>
+<section class="section" aria-labelledby="changing">
+  <h2 id="changing">What's changing and why it matters to you</h2>
+  <p>From 1 January 2027, new UK subscription sign-ups need clear pre-contract information, reminder notices and an easy way to cancel. The rules apply to subscription contracts entered into on or after 1 January 2027.</p>
+  <ul class="changes">
+    <li><strong>Reminder notices before renewals.</strong> Send customers written reminders before the renewals the guidance covers.</li>
+    <li><strong>An easy online way to cancel.</strong> Give customers who signed up online a straightforward way to end their subscription online.</li>
+    <li><strong>A cooling-off notice.</strong> Tell customers about their cooling-off rights, and send a separate cooling-off notice when a renewal cooling-off period starts.</li>
+    <li><strong>Pre-contract information at checkout.</strong> Show customers the key subscription details, such as price, renewals and how to cancel, before they sign up.</li>
+  </ul>
+  <p class="cite source-line">Source: <a href="https://www.gov.uk/government/publications/subscription-contracts" rel="noopener">GOV.UK guidance on the subscription contracts rules</a></p>
+  <div class="why"><p><strong>Why it matters:</strong> The Competition and Markets Authority (CMA) can enforce these consumer rules directly. <a href="https://www.legislation.gov.uk/ukpga/2024/13/part/3/chapter/4" rel="noopener">DMCCA 2024, Part 3, Chapter 4</a> <a href="https://www.legislation.gov.uk/ukpga/2024/13/schedule/16" rel="noopener">DMCCA 2024, Schedule 16</a></p></div>
+</section>
+
+<section class="section" aria-labelledby="what-we-do">
+  <h2 id="what-we-do">What we do for you</h2>
+  <ul class="deliverables">
+    <li><strong>Cancel flow.</strong> We set up or signpost an online way for customers to cancel.</li>
+    <li><strong>Reminder and cooling-off email templates.</strong> One reminder template on £199, with a guidance note on cooling-off; templates for each plan type plus cooling-off and end-of-contract templates on £299.</li>
+    <li><strong>Pre-contract information block.</strong> We add a subscription summary near your order button and a link to the full details.</li>
+    <li><strong>Checkout wording.</strong> We update your order button label and check what customers see during checkout.</li>
+    <li><strong>Before-and-after screenshots.</strong> You get a record of each change.</li>
+    <li><strong>Handover note.</strong> We tell you in writing what we changed and what remains with you.</li>
+  </ul>
+  <h3 class="tier-heading">Choose your setup</h3>
+  <div class="tiers">
+  <div class="tier">
+    <h4>One subscription product</h4>
+    <p class="tier-price">£199 <span>fixed</span></p>
+    <ul>
+      <li>Pre-contract information block and a link to the full details</li>
+      <li>Checkout wording and an online cancel flow</li>
+      <li>One reminder email template and a basic update to your confirmation email</li>
+      <li>A short guidance note on cooling-off and end-of-contract notices</li>
+      <li>Before-and-after screenshots and a short handover summary</li>
+    </ul>
+    <a class="btn noprint" href="#cta" data-tier="£199 setup">Ask for the £199 setup</a>
+  </div>
+  <div class="tier">
+    <h4>Up to three subscription products or plans</h4>
+    <p class="tier-price">£299 <span>fixed</span></p>
+    <ul>
+      <li>Pre-contract information block and a link to the full details, for each product</li>
+      <li>Checkout wording and an online cancel flow</li>
+      <li>Reminder email templates for each plan type, plus cooling-off and end-of-contract email templates</li>
+      <li>Confirmation email updated with the full pre-contract information for each product</li>
+      <li>Before-and-after screenshots and a full written handover note</li>
+    </ul>
+    <a class="btn noprint" href="#cta" data-tier="£299 setup">Ask for the £299 setup</a>
+  </div>
+</div>
+<p class="terms"><strong>Prices as stated. VAT is not charged.</strong> One-off service, not a subscription. The 48 hours start when we have received site access and your content. Paid apps or plugins, if needed, are bought by you separately.</p>
+</section>
+
+<section class="section who" aria-labelledby="who">
+  <h2 id="who">Who it's for</h2>
+  <p>Shopify, WooCommerce, Squarespace and Stripe shops selling subscriptions or memberships to UK consumers.</p>
+</section>
+
+<section class="section" aria-labelledby="check-title">
+  <h2 id="check-title">Subscription rules gap checker</h2>
+  <p>Answer 12 short questions about your subscription checkout and emails. You'll get a list of what your answers show, with a plain-English setup step and a link to the GOV.UK guidance for each point.</p>
+  <p class="muted">Private by design: your answers are worked out in your own browser. This page sets no cookies, uses no tracking, and sends nothing anywhere unless you choose to fill in and send the contact form at the end.</p>
+</section>
 
 <form id="checker" class="card" novalidate>
   <h2>About your subscriptions</h2>
@@ -93,13 +259,39 @@
 
 <section id="results" hidden aria-live="polite"></section>
 
-<section id="cta" class="card" hidden>
-  <h2>Want these set up for you?</h2>
+<section id="cta" class="card" aria-labelledby="cta-title">
+  <h2 id="cta-title" class="gap-line">Want these set up for you?</h2>
+  <p id="cta-detail" hidden></p>
   <p>NewCo Studio can do the technical setup on your site within 48 hours: a cancel page or flow, reminder email templates, a pre-contract information block and checkout wording placement, plus screenshots of each change.</p>
-  <p class="price">£199 fixed &nbsp;·&nbsp; £299 fixed</p>
-  <p>£199 covers one subscription product on one platform. £299 covers up to three subscription products or plans, the reminder, cooling-off and end-of-contract email templates, and a written handover note. Prices as stated. VAT is not charged. One-off service, not a subscription.</p>
-  <p class="muted">The 48 hours start when we have received site access and your content.</p>
+  <div class="tiers">
+  <div class="tier">
+    <h4>One subscription product</h4>
+    <p class="tier-price">£199 <span>fixed</span></p>
+    <ul>
+      <li>Pre-contract information block and a link to the full details</li>
+      <li>Checkout wording and an online cancel flow</li>
+      <li>One reminder email template and a basic update to your confirmation email</li>
+      <li>A short guidance note on cooling-off and end-of-contract notices</li>
+      <li>Before-and-after screenshots and a short handover summary</li>
+    </ul>
+    <a class="btn noprint" href="#quote" data-tier="£199 setup">Ask for the £199 setup</a>
+  </div>
+  <div class="tier">
+    <h4>Up to three subscription products or plans</h4>
+    <p class="tier-price">£299 <span>fixed</span></p>
+    <ul>
+      <li>Pre-contract information block and a link to the full details, for each product</li>
+      <li>Checkout wording and an online cancel flow</li>
+      <li>Reminder email templates for each plan type, plus cooling-off and end-of-contract email templates</li>
+      <li>Confirmation email updated with the full pre-contract information for each product</li>
+      <li>Before-and-after screenshots and a full written handover note</li>
+    </ul>
+    <a class="btn noprint" href="#quote" data-tier="£299 setup">Ask for the £299 setup</a>
+  </div>
+</div>
+<p class="terms"><strong>Prices as stated. VAT is not charged.</strong> One-off service, not a subscription. The 48 hours start when we have received site access and your content. Paid apps or plugins, if needed, are bought by you separately.</p>
 
+  <div class="quote" id="quote">
   <h3>Ask for a written quote</h3>
   <p class="muted">Optional. Nothing is sent unless you press "Send my quote request".</p>
   <form id="contact" action="https://api.web3forms.com/submit" method="POST">
@@ -122,16 +314,33 @@
     </select>
     <label class="block" for="c-msg">Anything we should know? <span class="muted">(optional)</span></label>
     <textarea id="c-msg" name="message" rows="3"></textarea>
-    <p><label><input type="checkbox" id="c-include" name="include_answers" value="yes"> Include my checklist answers and the pages I listed in this message</label></p>
+    <div class="check"><label><input type="checkbox" id="c-include" name="include_answers" value="yes" disabled> <span>Include my checklist answers and the pages I listed in this message</span></label><p id="include-note" class="muted cite">You can include your answers after you complete the free checker.</p></div>
     <input type="hidden" name="checklist_answers" id="c-answers" value="" disabled>
-    <p><label><input type="checkbox" id="c-gdpr" name="gdpr_consent" value="yes" required> I agree that NewCo Studio may use these details to reply to my request. See the <a href="https://studio.newcopacks.co.uk/privacy.html">privacy notice</a>.</label></p>
+    <div class="check"><label for="c-gdpr"><input type="checkbox" id="c-gdpr" name="gdpr_consent" value="yes" required> <span>I agree that NewCo Studio may use these details to reply to my request. See the <a href="https://studio.newcopacks.co.uk/privacy.html">privacy notice</a>.</span></label></div>
     <button class="btn" type="submit">Send my quote request</button>
     <p class="muted">We use your details only to reply to this request. <a href="https://studio.newcopacks.co.uk/privacy.html">Privacy notice</a>. Prices as stated. VAT is not charged.</p>
   </form>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <details>
+    <summary>Is this legal advice?</summary>
+    <p>No. This is technical setup based on GOV.UK guidance on the subscription contracts rules. It isn't legal advice, and you remain responsible for your own terms. For advice on your business, speak to a solicitor.</p>
+  </details>
+  <details>
+    <summary>How does access work?</summary>
+    <p>You invite us with a staff or collaborator login, which you can remove afterwards. We never need your passwords.</p>
+  </details>
+  <details>
+    <summary>What happens after I send the form?</summary>
+    <p>We reply in writing with a fixed quote. There are no calls: everything is done online.</p>
+  </details>
 </section>
 
 <footer>
-  <p>Sources: <a href="https://www.gov.uk/government/publications/subscription-contracts" rel="noopener">GOV.UK guidance on the subscription contracts rules</a>; <a href="https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2" rel="noopener">DMCCA 2024, Part 4, Chapter 2</a>; <a href="https://www.legislation.gov.uk/uksi/2026/1365/made" rel="noopener">Commencement No. 4 Regulations 2026 (SI 2026/1365)</a>; <a href="https://www.legislation.gov.uk/uksi/2026/1275/made" rel="noopener">Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 (SI 2026/1275)</a>.</p>
+  <div><p style="margin-bottom:0">Sources:</p><ul class="sources"><li><a href="https://www.gov.uk/government/publications/subscription-contracts" rel="noopener">GOV.UK guidance on the subscription contracts rules</a></li><li><a href="https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2" rel="noopener">DMCCA 2024, Part 4, Chapter 2</a></li><li><a href="https://www.legislation.gov.uk/uksi/2026/1365/made" rel="noopener">Commencement No. 4 Regulations 2026 (SI 2026/1365)</a></li><li><a href="https://www.legislation.gov.uk/uksi/2026/1275/made" rel="noopener">Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 (SI 2026/1275)</a></li><li><a href="https://www.legislation.gov.uk/ukpga/2024/13/part/3/chapter/4" rel="noopener">DMCCA 2024, Part 3, Chapter 4 (direct enforcement powers of the CMA)</a></li><li><a href="https://www.legislation.gov.uk/ukpga/2024/13/schedule/16" rel="noopener">DMCCA 2024, Schedule 16</a></li></ul></div>
   <p>The rules apply to subscription contracts entered into on or after 1 January 2027. This checker records what your own answers say. It does not assess your business.</p>
   <p>NewCo Studio · Online only · <a href="mailto:keith@newcopacks.co.uk">keith@newcopacks.co.uk</a> · <a href="https://studio.newcopacks.co.uk/privacy.html">Privacy</a></p>
 </footer>
@@ -271,10 +480,38 @@
     res.innerHTML = html; res.hidden = false;
     document.getElementById("cta").hidden = false;
 
+    var n = review.length, lead, detail = [];
+    if(scope === "no"){
+      lead = (n ? "You have " + n + (n === 1 ? " gap" : " gaps") + " based on your answers. " : "No gaps found from your answers. ") + "Want to check whether this setup is right for your shop?";
+    } else if(n === 1){
+      lead = "You have 1 gap. We can set it up in 48 hours.";
+    } else if(n > 1){
+      lead = "You have " + n + " gaps. We can set all of them up in 48 hours.";
+    } else if(unsure.length){
+      lead = "No gaps found from your answers — want help checking the points you were not sure about?";
+    } else {
+      lead = "No gaps found from your answers — want a second pair of eyes?";
+    }
+    if(unsure.length) detail.push("You were not sure about " + unsure.length + (unsure.length === 1 ? " point" : " points") + ", which " + (unsure.length === 1 ? "is" : "are") + (unsure.length === 1 ? " not counted as a gap." : " not counted as gaps."));
+    if(scope !== "no" && n > 0) detail.push("Some points, such as cooling-off and end-of-contract email templates, are included in the £299 setup. We will confirm in your written quote what your chosen setup covers.");
+    detail.push("The 48 hours start when we have received site access and your content.");
+    document.getElementById("cta-title").textContent = lead;
+    var cd = document.getElementById("cta-detail");
+    cd.textContent = detail.join(" ");
+    cd.hidden = false;
+    document.getElementById("c-include").disabled = false;
+    document.getElementById("include-note").hidden = true;
+
     lastSummary = "Date: " + date + "\nPlatform: " + (platform || "not given") + "\nSells auto-renewing consumer subscriptions: " + scope + "\n" +
       Q.map(function(q,i){ return (i+1) + ". " + q.area + ": " + val(q.id); }).join("\n") +
       (urls.length ? "\nPages listed:\n" + urls.join("\n") : "");
-    res.scrollIntoView({behavior:"smooth", block:"start"});
+    res.scrollIntoView({behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  });
+
+  document.querySelectorAll("[data-tier]").forEach(function(link){
+    link.addEventListener("click", function(){
+      document.getElementById("c-tier").value = link.getAttribute("data-tier");
+    });
   });
 
   var inc = document.getElementById("c-include"), ans = document.getElementById("c-answers");
