@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free UK checker for the new subscription contract rules starting 1 January 2027. Answer 12 yes/no questions to see setup gaps in your online subscription checkout. Technical setup guidance, not legal advice.">
+<link rel="canonical" href="https://studio.newcopacks.co.uk/tools/subscription-gap-checker/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewCo Studio">
+<meta property="og:title" content="Subscription rules gap checker | NewCo Studio">
+<meta property="og:url" content="https://studio.newcopacks.co.uk/tools/subscription-gap-checker/">
+<meta property="og:locale" content="en_GB">
+<title>Subscription rules gap checker | NewCo Studio</title>
+<style>
+  :root{--ink:#1d2433;--muted:#4b5565;--line:#d9dee7;--bg:#f7f8fb;--card:#fff;--brand:#1f4e79;--accent:#b45309;--ok:#1f6b3a;--soft:#fff7ed}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+  header.top{background:var(--brand);color:#fff;padding:10px 16px;font-weight:600}
+  h1{font-size:1.8rem;line-height:1.2;margin:.6em 0 .3em}
+  h2{font-size:1.3rem;margin:1.4em 0 .4em}
+  h3{font-size:1.05rem;margin:0 0 .3em}
+  .disclaimer{border:2px solid var(--accent);background:var(--soft);padding:12px 14px;border-radius:8px;margin:14px 0}
+  .disclaimer strong{display:block;margin-bottom:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+  fieldset{border:0;padding:0;margin:0 0 18px}
+  legend{font-weight:600;padding:0;margin-bottom:6px}
+  .q small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:#fff}
+  .opts input{margin-right:6px}
+  .opts label:has(input:checked){border-color:var(--brand);background:#e8f0f8}
+  label.block{display:block;font-weight:600;margin:10px 0 4px}
+  input[type=text],input[type=email],input[type=url],select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+  .btn.secondary{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .muted{color:var(--muted)}
+  .item{border-left:4px solid var(--accent);padding:8px 12px;margin:12px 0;background:#fff}
+  .item.ok{border-left-color:var(--ok)}
+  .item p{margin:.3em 0}
+  .cite{font-size:.9rem;color:var(--muted)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .price{font-size:1.15rem;font-weight:700}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;color:var(--muted);font-size:.92rem}
+  ul.urls{padding-left:20px;word-break:break-all}
+  @media print{header.top,.btn,form#contact,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">NewCo Studio</header>
+<main>
+<h1>Subscription rules gap checker</h1>
+<p>From 1 January 2027, new UK subscription sign-ups need clear pre-contract information, reminder notices and an easy way to cancel. Answer 12 short questions about your subscription checkout and emails. You'll get a list of what your answers show, with a plain-English setup step and a link to the GOV.UK guidance for each point.</p>
+
+<div class="disclaimer" role="note">
+  <strong>Technical setup guidance, not legal advice.</strong>
+  This is technical setup based on GOV.UK guidance on the subscription contracts rules. It isn't legal advice, and you remain responsible for your own terms. For advice on your business, speak to a solicitor.
+</div>
+
+<p class="muted">Private by design: your answers are worked out in your own browser. This page sets no cookies, uses no tracking, and sends nothing anywhere unless you choose to fill in and send the contact form at the end.</p>
+
+<form id="checker" class="card" novalidate>
+  <h2>About your subscriptions</h2>
+  <label class="block" for="platform">Which platform is your shop on?</label>
+  <select id="platform" name="platform">
+    <option value="">Choose one</option>
+    <option>Shopify</option>
+    <option>WooCommerce</option>
+    <option>Squarespace</option>
+    <option>Stripe Billing (own site or payment links)</option>
+    <option>Other / not sure</option>
+  </select>
+
+  <fieldset class="q" style="margin-top:16px">
+    <legend>Do you sell subscriptions to UK consumers that renew automatically, or keep going until the customer ends them?<small>The rules cover business-to-consumer subscription contracts entered into on or after 1 January 2027. Some contracts are excluded, for example utilities, financial products, telecoms and some charity memberships.</small></legend>
+    <div class="opts">
+      <label><input type="radio" name="scope" value="yes">Yes</label>
+      <label><input type="radio" name="scope" value="no">No</label>
+      <label><input type="radio" name="scope" value="unsure">Not sure</label>
+    </div>
+  </fieldset>
+
+  <div id="questions"></div>
+
+  <label class="block" for="urls">Pages you looked at while answering <span class="muted">(optional, one web address per line)</span></label>
+  <textarea id="urls" rows="3" placeholder="https://yourshop.example/products/monthly-box&#10;https://yourshop.example/account"></textarea>
+
+  <p id="err" role="alert" style="color:#9b1c1c"></p>
+  <button class="btn" type="submit">Show my results</button>
+</form>
+
+<section id="results" hidden aria-live="polite"></section>
+
+<section id="cta" class="card" hidden>
+  <h2>Want these set up for you?</h2>
+  <p>NewCo Studio can do the technical setup on your site within 48 hours: a cancel page or flow, reminder email templates, a pre-contract information block and checkout wording placement, plus screenshots of each change.</p>
+  <p class="price">£199 fixed &nbsp;·&nbsp; £299 fixed</p>
+  <p>£199 covers one subscription product on one platform. £299 covers up to three subscription products or plans, the reminder, cooling-off and end-of-contract email templates, and a written handover note. Prices as stated. VAT is not charged. One-off service, not a subscription.</p>
+  <p class="muted">The 48 hours start when we have received site access and your content.</p>
+
+  <h3>Ask for a written quote</h3>
+  <p class="muted">Optional. Nothing is sent unless you press "Send my quote request".</p>
+  <form id="contact" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="7d1b464a-34b7-421f-9262-3d87ccdfbcb6">
+    <input type="hidden" name="subject" value="Subscription rules setup: quote request (gap checker)">
+    <input type="hidden" name="from_name" value="NewCo Studio site">
+    <input type="hidden" name="redirect" value="https://studio.newcopacks.co.uk/thanks.html?src=subscription-gap-checker">
+    <div class="hp" aria-hidden="true"><label for="botcheck">Leave this empty</label><input id="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+    <label class="block" for="c-name">Your name</label>
+    <input id="c-name" name="name" type="text" autocomplete="name" required>
+    <label class="block" for="c-email">Email</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" required>
+    <label class="block" for="c-shop">Shop web address <span class="muted">(optional)</span></label>
+    <input id="c-shop" name="shop_url" type="url" placeholder="https://">
+    <label class="block" for="c-tier">Which setup are you interested in?</label>
+    <select id="c-tier" name="setup">
+      <option>£199 setup</option>
+      <option>£299 setup</option>
+      <option>Not sure yet</option>
+    </select>
+    <label class="block" for="c-msg">Anything we should know? <span class="muted">(optional)</span></label>
+    <textarea id="c-msg" name="message" rows="3"></textarea>
+    <p><label><input type="checkbox" id="c-include" name="include_answers" value="yes"> Include my checklist answers and the pages I listed in this message</label></p>
+    <input type="hidden" name="checklist_answers" id="c-answers" value="" disabled>
+    <p><label><input type="checkbox" id="c-gdpr" name="gdpr_consent" value="yes" required> I agree that NewCo Studio may use these details to reply to my request. See the <a href="https://studio.newcopacks.co.uk/privacy.html">privacy notice</a>.</label></p>
+    <button class="btn" type="submit">Send my quote request</button>
+    <p class="muted">We use your details only to reply to this request. <a href="https://studio.newcopacks.co.uk/privacy.html">Privacy notice</a>. Prices as stated. VAT is not charged.</p>
+  </form>
+</section>
+
+<footer>
+  <p>Sources: <a href="https://www.gov.uk/government/publications/subscription-contracts" rel="noopener">GOV.UK guidance on the subscription contracts rules</a>; <a href="https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2" rel="noopener">DMCCA 2024, Part 4, Chapter 2</a>; <a href="https://www.legislation.gov.uk/uksi/2026/1365/made" rel="noopener">Commencement No. 4 Regulations 2026 (SI 2026/1365)</a>; <a href="https://www.legislation.gov.uk/uksi/2026/1275/made" rel="noopener">Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 (SI 2026/1275)</a>.</p>
+  <p>The rules apply to subscription contracts entered into on or after 1 January 2027. This checker records what your own answers say. It does not assess your business.</p>
+  <p>NewCo Studio · Online only · <a href="mailto:keith@newcopacks.co.uk">keith@newcopacks.co.uk</a> · <a href="https://studio.newcopacks.co.uk/privacy.html">Privacy</a></p>
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var G = "https://www.gov.uk/government/publications/subscription-contracts";
+  var Q = [
+    {id:"q1", obs:"a key subscription information block shown together, close to the order button, that the customer can read without clicking a link", area:"Before sign-up", t:"Is the key subscription information shown together, close to the order button, where the customer can read it without clicking a link?",
+     h:"For example: that the plan renews automatically, how often and how much they pay, any minimum term, how to end it, and when reminders are sent.",
+     fix:"Add a short 'Subscription summary' block directly above the order button. Keep it together, set apart from other text, and visible without clicking anything. Include: automatic renewal and ongoing payments, any minimum term, payment frequency and amount (plus the monthly equivalent if not monthly), the minimum total the customer will pay, any terms that let you change price or frequency, how to end the subscription and any notice needed, when reminder notices are sent, and a short summary of the cooling-off rights.",
+     cite:"DMCCA 2024 s.256 and Schedule 23 Part 1; GOV.UK guidance s.4.1 and Annex A"},
+    {id:"q2", obs:"the fuller subscription information on the sign-up page, or a clear, direct link to it that the customer can see before signing up", area:"Before sign-up", t:"Is the fuller subscription information on the sign-up page, or reachable through a clear, direct link the customer can see before they sign up?",
+     h:"For example: your business name and contact details, product details, delivery and payment arrangements, complaints policy, and full cooling-off details.",
+     fix:"Put the full information on the sign-up page, or add a clearly labelled link such as 'Full subscription details' next to the summary. It should add your business name and contact details, the main characteristics of the product, extra charges, delivery and payment arrangements, your complaints policy, full details of the initial and any renewal cooling-off rights, and a reminder of the customer's statutory rights.",
+     cite:"DMCCA 2024 s.256(5)-(6) and Schedule 23 Part 2; GOV.UK guidance s.4.2 and Annex B"},
+    {id:"q3", obs:"the full subscription information being sent to the customer in writing, for example by email, after sign-up and before supply starts", area:"After sign-up", t:"After sign-up, do you send the customer the full subscription information in writing, for example by email, before you start supplying?",
+     h:"This applies when the full information was only shown on the page or behind a link, rather than sent to them.",
+     fix:"Add the full subscription information to your order or subscription confirmation email, and send it as soon as you can after sign-up and before the first delivery or the start of the service.",
+     cite:"DMCCA 2024 s.257(9); GOV.UK guidance s.4.2"},
+    {id:"q4", obs:"a final order button that makes clear the customer will have to pay, with delivery restrictions and accepted payment methods visible during checkout", area:"Checkout", t:"Does the final order button make clear that the customer will have to pay, for example 'Subscribe and pay' or 'Order with obligation to pay'?",
+     h:"Also check that any delivery restrictions and the payment methods you accept are visible during checkout without an extra click.",
+     fix:"Change the final button label so it clearly shows the customer is agreeing to pay, for example 'Subscribe and pay £X a month'. Show delivery restrictions and accepted payment methods on the checkout page itself.",
+     cite:"DMCCA 2024 s.257(1)-(5); GOV.UK guidance s.4.3"},
+    {id:"q5", obs:"written reminder notices sent before the renewals the guidance covers", area:"Reminders", t:"Do you send written reminder notices before the renewals the guidance covers?",
+     h:"Roughly every 6 months on weekly or monthly rolling plans; before a free or discounted period ends; and before a renewal of 12 months or more, with an extra earlier reminder.",
+     fix:"Set up a reminder email (or letter or SMS the customer can keep) for each renewal the guidance covers. Give it a clear subject line, keep the reminder details more prominent than any marketing, and include: that the plan will renew and the payment will be taken unless the customer ends it, the amount and date, the previous amount for comparison and any increase, any further payments, the minimum total if it renews, the next renewal date or end date, and how to end the subscription with the date by which to act.",
+     cite:"DMCCA 2024 ss.258-259 and Schedule 23 Part 3; SCRs 2026 reg.34; GOV.UK guidance s.4.4 and Annex C"},
+    {id:"q6", obs:"the information shown before sign-up saying when reminder notices will be sent", area:"Reminders", t:"Does the information shown before sign-up say when you will send reminder notices?",
+     h:"For example: 'We will email you a reminder 7 to 14 days before each renewal payment that needs one.'",
+     fix:"Add one line to the subscription summary saying the period in which you send reminder notices, and make sure your reminders actually go out within that period.",
+     cite:"DMCCA 2024 s.259; Schedule 23 Part 1; GOV.UK guidance s.4.4.2 and Annex A"},
+    {id:"q7", obs:"an online way to end the subscription, such as a clearly labelled button or a simple web form", area:"Ending the subscription", t:"Can a customer who signed up online end the subscription online, using a clearly labelled button or a simple web form?",
+     h:"The guidance says it does not consider that offering an email address meets the criteria for a straightforward online exit route.",
+     fix:"Add an online way to end the subscription, such as a 'Cancel subscription' button in the customer account or a simple cancellation form on your site. Keep the steps to those reasonably needed, and let customers end it at any time, including straight after signing up.",
+     cite:"DMCCA 2024 s.260; SCRs 2026 reg.32; GOV.UK guidance s.4.5.2-4.5.3"},
+    {id:"q8", obs:"instructions for ending the subscription online, shown where a customer looking to cancel is likely to find them", area:"Ending the subscription", t:"Are the instructions for ending the subscription online shown where a customer looking to cancel is likely to find them?",
+     h:"For example: in the account area, the subscription confirmation email, reminder emails and your help or FAQ page.",
+     fix:"Link to the cancel page or button from the customer account, the footer or help page, and the confirmation and reminder emails.",
+     cite:"DMCCA 2024 s.260; GOV.UK guidance s.4.5.3"},
+    {id:"q9", obs:"an exit the customer can finish without a compulsory feedback form, a phone call, or offers that get in the way", area:"Ending the subscription", t:"Can the customer finish ending the subscription without a compulsory feedback form, a phone call, or offers that get in the way?",
+     h:"Optional feedback is fine. Feedback or retention offers must not be required or hold up the exit.",
+     fix:"Make any feedback question optional, and keep any retention offer from blocking or lengthening the exit. The customer should be able to finish in a short time without contacting you more than once.",
+     cite:"DMCCA 2024 s.260; GOV.UK guidance s.4.5.2 and s.4.5.4"},
+    {id:"q10", obs:"a written confirmation, sent after a customer ends or cancels, stating the date the contract ended or will end", area:"Ending the subscription", t:"After a customer ends or cancels, do you send them a written confirmation stating the date the contract ended or will end?",
+     h:"Within 24 hours if they ended it online, or within 3 working days if they ended it another way.",
+     fix:"Set up an end-of-contract email with a clear subject line, stating the date the subscription ended or will end, sent within 24 hours of an online exit (3 working days otherwise).",
+     cite:"DMCCA 2024 s.261; SCRs 2026 reg.35; GOV.UK guidance s.4.6"},
+    {id:"q11", obs:"information before sign-up about the customer's 14-day initial cooling-off right to cancel", area:"Cooling-off", t:"Before sign-up, do you tell the customer about their 14-day initial cooling-off right to cancel?",
+     h:"A short summary goes in the key information, and the full details go in the full information.",
+     fix:"Add a short cooling-off summary to the subscription summary block, and the full details to the full information: when the 14 days start and end, how to cancel, when the right may be lost, and what happens to refunds and returns.",
+     cite:"DMCCA 2024 s.265 and Schedule 23 para 21; SCRs 2026 reg.5; GOV.UK guidance s.6.1 and Annexes A-B"},
+    {id:"q12", obs:"a separate cooling-off notice sent when a renewal cooling-off period starts (after a trial ends, or when a plan renews for 12 months or more)", area:"Cooling-off", t:"If you offer a free or discounted trial, or a plan that renews for 12 months or more, do you send a separate cooling-off notice when that renewal cooling-off period starts?",
+     h:"Choose 'Not applicable' if you have no trials and no plans that renew for 12 months or more.",
+     na:true,
+     fix:"Send a cooling-off notice on the first day of the renewal cooling-off period (or as soon as you can after), separately from any other information. It should say the contract is continuing, that the customer has 14 days to cancel without penalty, when that period starts and ends, how to cancel, and what happens if they do, including refunds and returns.",
+     cite:"DMCCA 2024 s.266; SCRs 2026 reg.36; GOV.UK guidance s.6.3-6.4"}
+  ];
+
+  var box = document.getElementById("questions");
+  Q.forEach(function(q, i){
+    var fs = document.createElement("fieldset");
+    fs.className = "q";
+    var lg = document.createElement("legend");
+    lg.textContent = (i+1) + ". " + q.t;
+    if(q.h){ var sm = document.createElement("small"); sm.textContent = q.h; lg.appendChild(sm); }
+    fs.appendChild(lg);
+    var opts = document.createElement("div"); opts.className = "opts";
+    [["yes","Yes"],["no","No"],["unsure","Not sure"]].concat(q.na ? [["na","Not applicable"]] : []).forEach(function(o){
+      var l = document.createElement("label");
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = q.id; inp.value = o[0];
+      l.appendChild(inp); l.appendChild(document.createTextNode(o[1]));
+      opts.appendChild(l);
+    });
+    fs.appendChild(opts);
+    box.appendChild(fs);
+  });
+
+  function val(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function today(){ return new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}); }
+
+  var lastSummary = "";
+  document.getElementById("checker").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = document.getElementById("err");
+    var scope = val("scope");
+    var missing = [];
+    if(!scope) missing.push("the first question");
+    Q.forEach(function(q,i){ if(!val(q.id)) missing.push(String(i+1)); });
+    if(missing.length){ err.textContent = "Please answer every question. Still to answer: " + missing.join(", ") + "."; return; }
+    err.textContent = "";
+
+    var review = [], unsure = [], yes = [], na = [];
+    Q.forEach(function(q,i){
+      var v = val(q.id), item = {q:q, n:i+1};
+      if(v === "no") review.push(item); else if(v === "unsure") unsure.push(item); else if(v === "na") na.push(item); else yes.push(item);
+    });
+
+    var urls = document.getElementById("urls").value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+    var platform = document.getElementById("platform").value;
+    var date = today();
+    var html = '<div class="card"><h2>Your results</h2>';
+    html += '<p>Based on the answers you gave on ' + esc(date) + (platform ? ' for your ' + esc(platform) + ' shop' : '') + '.</p>';
+    if(scope === "no"){
+      html += '<p>You answered that you do not sell subscriptions to UK consumers that renew automatically. The subscription rules are aimed at those contracts, so some points below may not apply to you. If you are unsure, check the <a href="' + G + '" rel="noopener">GOV.UK guidance</a> or speak to a solicitor.</p>';
+    } else if(scope === "unsure"){
+      html += '<p>You were not sure whether your plans count as subscriptions that renew automatically. The list below may still help you look. The <a href="' + G + '" rel="noopener">GOV.UK guidance</a> explains which contracts are covered and which are excluded.</p>';
+    }
+    html += '<h3>Pages you listed</h3>';
+    html += urls.length ? '<ul class="urls">' + urls.map(function(u){return '<li>'+esc(u)+'</li>';}).join("") + '</ul>' : '<p class="muted">No pages listed.</p>';
+
+    function block(list, lead, cls){
+      if(!list.length) return "";
+      var s = "";
+      list.forEach(function(it){
+        s += '<div class="item ' + (cls||"") + '"><h3>' + it.n + '. ' + esc(it.q.area) + '</h3>';
+        s += '<p>' + lead + ' ' + esc(it.q.obs) + '.</p>';
+        if(cls !== "ok") s += '<p><strong>Setup step:</strong> ' + esc(it.q.fix) + '</p>';
+        s += '<p class="cite">Source: ' + esc(it.q.cite) + '. <a href="' + G + '" rel="noopener">GOV.UK guidance</a></p></div>';
+      });
+      return s;
+    }
+    html += '<h3>Points to look at (' + review.length + ')</h3>';
+    html += review.length ? block(review, "From your answers on " + esc(date) + ", we could not confirm") : '<p>Your answers did not flag any points here.</p>';
+    html += unsure.length ? '<h3>Points you were not sure about (' + unsure.length + ')</h3>' + block(unsure, "You were not sure about") : "";
+    html += '<h3>Points you answered yes to (' + yes.length + ')</h3>';
+    html += yes.length ? '<ul>' + yes.map(function(it){return '<li>' + it.n + '. ' + esc(it.q.t) + '</li>';}).join("") + '</ul>' : '<p class="muted">None.</p>';
+    html += na.length ? '<p class="muted">Marked not applicable: ' + na.map(function(it){return it.n;}).join(", ") + '.</p>' : "";
+    html += '<div class="disclaimer"><strong>Technical setup guidance, not legal advice.</strong>This is technical setup based on GOV.UK guidance on the subscription contracts rules. It isn\'t legal advice, and you remain responsible for your own terms. For advice on your business, speak to a solicitor.</div>';
+    html += '<p class="noprint"><button class="btn secondary" type="button" onclick="window.print()">Print or save these results</button></p></div>';
+
+    var res = document.getElementById("results");
+    res.innerHTML = html; res.hidden = false;
+    document.getElementById("cta").hidden = false;
+
+    lastSummary = "Date: " + date + "\nPlatform: " + (platform || "not given") + "\nSells auto-renewing consumer subscriptions: " + scope + "\n" +
+      Q.map(function(q,i){ return (i+1) + ". " + q.area + ": " + val(q.id); }).join("\n") +
+      (urls.length ? "\nPages listed:\n" + urls.join("\n") : "");
+    res.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  var inc = document.getElementById("c-include"), ans = document.getElementById("c-answers");
+  inc.addEventListener("change", function(){ ans.disabled = !inc.checked; ans.value = inc.checked ? lastSummary : ""; });
+  document.getElementById("contact").addEventListener("submit", function(){ if(inc.checked){ ans.value = lastSummary; } });
+})();
+</script>
+</body>
+</html>
